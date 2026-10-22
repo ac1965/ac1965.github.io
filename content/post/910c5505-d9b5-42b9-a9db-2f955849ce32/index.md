@@ -2,9 +2,11 @@
 title = "PHPはまだ現役だった? 脆弱性ニュースと置き換え候補をAIに聞いてみた"
 author = ["YAMASHITA Takao"]
 date = 2026-10-22T22:40:00+09:00
-lastmod = 2026-10-22T22:40:49+09:00
+lastmod = 2026-10-22T23:07:45+09:00
 tags = ["PHP", "Security", "TypeScript", "Go", "Rust", "Elixir", "WebAssembly", "AI"]
+categories = ["Tech"]
 draft = false
+cover = ""
 +++
 
 PHPの重大な脆弱性のニュースをきっかけに、「PHPはまだ現役なのか」「置き換える言語は何か」

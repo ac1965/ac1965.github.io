@@ -2,7 +2,7 @@
 title = "What Blog?"
 author = ["YAMASHITA Takao"]
 date = 2016-06-18T11:14:00+09:00
-lastmod = 2026-10-22T22:40:47+09:00
+lastmod = 2026-10-22T23:07:43+09:00
 tags = ["Tweet", "ブログ"]
 categories = ["Meta"]
 draft = false
