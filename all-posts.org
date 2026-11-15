@@ -10930,7 +10930,7 @@ PHPとの違いは、次のようにまとめられている。
 
 この2つでは、注目すべき技術がかなり変わってくるそうだ。
 
-** DONE サイバー攻撃を「出典付きの台帳」で追う  :trac_kcyberattack:スキルとIDCフロンティア事案:サイバーセキュリティ:
+** DONE サイバー攻撃を追う :track_cyberattack:cyberattack:
 CLOSED: [2026-11-15 Sun 21:57]
 :fPROPERTIES:
 :EXPORT_HUGO_BUNDLE: c2f910c3-046b-446d-bc33-fc15fb4ca086

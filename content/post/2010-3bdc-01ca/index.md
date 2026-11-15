@@ -2,7 +2,7 @@
 title = "USB Encrypt for Backtrack"
 author = ["YAMASHITA Takao"]
 date = 2010-04-04T17:50:00+09:00
-lastmod = 2026-11-15T22:32:24+09:00
+lastmod = 2026-11-15T22:53:09+09:00
 tags = ["Backtrack"]
 categories = ["Tech"]
 draft = false

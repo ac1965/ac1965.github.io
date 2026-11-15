@@ -2,7 +2,7 @@
 title = "Claude on Safari"
 author = ["YAMASHITA Takao"]
 date = 2026-07-05T16:38:00+09:00
-lastmod = 2026-11-15T22:32:26+09:00
+lastmod = 2026-11-15T22:53:10+09:00
 tags = ["Safari", "Claude"]
 categories = ["Tech"]
 draft = false

@@ -2,7 +2,7 @@
 title = "このブログについて"
 author = ["YAMASHITA Takao"]
 date = 2026-03-21T13:42:00+09:00
-lastmod = 2026-11-15T22:32:26+09:00
+lastmod = 2026-11-15T22:53:10+09:00
 tags = ["Blog", "Hugo", "Emacs", "Org-Mode"]
 categories = ["Meta"]
 draft = false

@@ -2,7 +2,7 @@
 title = "emacs:libgccjit:'libgcc_s.1.1.dylib' no such file"
 author = ["YAMASHITA Takao"]
 date = 2024-05-12T16:48:00+09:00
-lastmod = 2026-11-15T22:32:25+09:00
+lastmod = 2026-11-15T22:53:10+09:00
 tags = ["Emacs", "Native-Compilation"]
 categories = ["Tech"]
 draft = false

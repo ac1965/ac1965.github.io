@@ -2,7 +2,7 @@
 title = "Git履歴の書き換えで肝を冷やした話 ── filter-repoとClaudeで760コミットのメッセージを直す"
 author = ["YAMASHITA Takao"]
 date = 2026-08-09T13:36:00+09:00
-lastmod = 2026-11-15T22:32:27+09:00
+lastmod = 2026-11-15T22:53:11+09:00
 tags = ["Git", "Claude-Code", "filter-repo"]
 categories = ["Tech"]
 draft = false
