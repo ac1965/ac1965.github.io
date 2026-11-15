@@ -2,7 +2,7 @@
 title = "Xmonad for Backtrack4"
 author = ["YAMASHITA Takao"]
 date = 2010-03-08T08:23:00+09:00
-lastmod = 2026-10-22T23:07:42+09:00
+lastmod = 2026-11-15T22:07:05+09:00
 tags = ["Xmonad", "Backtrack4"]
 categories = ["Tech"]
 draft = false
