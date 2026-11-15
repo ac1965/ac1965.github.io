@@ -2,7 +2,7 @@
 title = "自分像を見る"
 author = ["YAMASHITA Takao"]
 date = 2026-09-26T22:35:00+09:00
-lastmod = 2026-11-15T22:53:12+09:00
+lastmod = 2026-11-15T23:05:55+09:00
 tags = ["Blog", "AI", "自己分析"]
 categories = ["Life", "Tech"]
 draft = false

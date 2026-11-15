@@ -2,7 +2,7 @@
 title = "Blowfish（Hugoテーマ）のショートコード使い方まとめ"
 author = ["YAMASHITA Takao"]
 date = 2026-07-27T21:57:00+09:00
-lastmod = 2026-11-15T22:53:11+09:00
+lastmod = 2026-11-15T23:05:54+09:00
 tags = ["Hugo", "Blowfish", "Ox-Hugo", "Shortcode"]
 categories = ["Tech"]
 draft = false

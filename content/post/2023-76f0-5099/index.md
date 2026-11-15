@@ -2,7 +2,7 @@
 title = "ひさしぶりに"
 author = ["YAMASHITA Takao"]
 date = 2023-12-03T09:31:00+09:00
-lastmod = 2026-11-15T22:53:09+09:00
+lastmod = 2026-11-15T23:05:53+09:00
 tags = ["Things"]
 categories = ["Life"]
 draft = false

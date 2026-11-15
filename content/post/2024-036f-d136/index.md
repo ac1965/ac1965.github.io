@@ -2,7 +2,7 @@
 title = "このサイトのデプロイについて"
 author = ["YAMASHITA Takao"]
 date = 2024-03-30T14:52:00+09:00
-lastmod = 2026-11-15T22:53:10+09:00
+lastmod = 2026-11-15T23:05:53+09:00
 tags = ["Hugo", "GitHubPages", "Deploy"]
 categories = ["Tech"]
 draft = false

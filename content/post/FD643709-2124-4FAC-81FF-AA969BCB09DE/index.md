@@ -2,7 +2,7 @@
 title = "org-capture 中に ox-hugo の記事をブラウザでプレビューできるようにした"
 author = ["YAMASHITA Takao"]
 date = 2026-08-11T09:55:00+09:00
-lastmod = 2026-11-15T22:53:11+09:00
+lastmod = 2026-11-15T23:05:54+09:00
 tags = ["Emacs", "Ox-Hugo", "Org-Capture", "Markdown-Preview-Mode"]
 categories = ["Tech"]
 draft = false

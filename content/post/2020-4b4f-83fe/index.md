@@ -2,7 +2,7 @@
 title = "iPhone 12 Pro"
 author = ["YAMASHITA Takao"]
 date = 2020-11-15T08:53:00+09:00
-lastmod = 2026-11-15T22:53:09+09:00
+lastmod = 2026-11-15T23:05:52+09:00
 tags = ["iPhone"]
 categories = ["Life"]
 draft = false

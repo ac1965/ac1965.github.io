@@ -2,7 +2,7 @@
 title = "ThemaをBlowfishにした"
 author = ["YAMASHITA Takao"]
 date = 2024-04-17T22:49:00+09:00
-lastmod = 2026-11-15T22:53:10+09:00
+lastmod = 2026-11-15T23:05:53+09:00
 tags = ["Hugo", "Blowfish"]
 categories = ["Tech"]
 draft = false
