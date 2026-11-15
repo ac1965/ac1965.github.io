@@ -2,7 +2,7 @@
 title = "貝殻喫茶室"
 author = ["YAMASHITA Takao"]
 date = 2021-02-28T19:50:00+09:00
-lastmod = 2026-11-15T22:07:06+09:00
+lastmod = 2026-11-15T22:32:25+09:00
 tags = ["貝殻喫茶室"]
 categories = ["Life"]
 draft = false

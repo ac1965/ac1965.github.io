@@ -2,7 +2,7 @@
 title = "GNU Machのソースコードを、素人が興味本位で読んでみた話"
 author = ["YAMASHITA Takao"]
 date = 2026-07-20T18:43:00+09:00
-lastmod = 2026-11-15T22:07:07+09:00
+lastmod = 2026-11-15T22:32:26+09:00
 tags = ["Hurd", "GNUMach", "カーネル", "コードリーディング", "OS自作"]
 categories = ["Tech"]
 draft = false

@@ -2,7 +2,7 @@
 title = "Hexo でハロー"
 author = ["YAMASHITA Takao"]
 date = 2015-04-28T08:49:00+09:00
-lastmod = 2026-11-15T22:07:05+09:00
+lastmod = 2026-11-15T22:32:25+09:00
 tags = ["Hexo"]
 categories = ["Tech"]
 draft = false

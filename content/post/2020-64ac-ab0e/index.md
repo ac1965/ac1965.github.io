@@ -2,7 +2,7 @@
 title = "Hugo"
 author = ["YAMASHITA Takao"]
 date = 2020-10-27T22:46:00+09:00
-lastmod = 2026-11-15T22:07:06+09:00
+lastmod = 2026-11-15T22:32:25+09:00
 tags = ["Hugo"]
 categories = ["Tech"]
 draft = false
