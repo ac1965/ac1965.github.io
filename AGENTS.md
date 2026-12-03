@@ -27,7 +27,9 @@ push まで一括で行う旧方式）ではなく、GitHub Actions
   ここを直接編集してコミットしないこと
 - `config/_default/` — Hugo / Blowfish の設定ファイル一式（管理方針は下記
   「Config 管理方針」参照）
-- `themes/blowfish/` — Blowfish テーマ（Git submodule、`branch = main` を追跡）
+- `themes/blowfish/` — Blowfish テーマ（Git submodule。**リリースタグ
+  （`vX.Y.Z`）に固定**して運用する。`.gitmodules` の `branch = main` は
+  取得元の指定で、追随先ではない）
 - `prepare-content.sh` — `content/post/` 生成後の後処理スクリプト（zsh）。
   画像同期（`sync_post_assets`）とカバー画像の自動配置（`place_covers`）を
   行う。ビルドや git 操作は行わない
@@ -144,6 +146,11 @@ README.md 非記載の別経路であり、正規手順ではない点に注意�
   ローカルとのビルド結果の差に注意する。手順は README.md の
   「Hugo 更新時の確認」参照。版数の正本は `themes/blowfish/config.toml`
   で、README.md・`pages.yml` の記載は転記
+- **テーマはタグ固定**。更新は `git -C themes/blowfish fetch --tags --depth=50`
+  のあと `git -C themes/blowfish checkout vX.Y.Z` で行い、
+  `git submodule update --remote`（`main` の先頭に進む）は使わない。
+  現在の版は `git submodule status themes/blowfish` で確認できる。
+  手順は README.md「Blowfish テーマを最新に更新する手順」参照
 - Blowfish テーマ更新時は `themes/blowfish/config.toml` の
   `[module.hugoVersion]`（min/max）を確認し、ローカルの Hugo バージョンと
   CI（`.github/workflows/pages.yml` の `HUGO_VERSION`）の両方を追随させる。

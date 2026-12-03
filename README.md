@@ -77,10 +77,10 @@ M-: (featurep 'ox-hugo)  ; => t
 
 # Submodule 管理
 
-（変更なし。以下省略せず既存のまま維持）
-
-Blowfish テーマは Git submodule として管理されています（`.gitmodules` で
-`branch = main` を追跡。Hugo Modules（`go.mod`）は使用していません）。
+Blowfish テーマは Git submodule として管理されています。**運用上は
+リリースタグ（`vX.Y.Z`）に固定**します（下記）。`.gitmodules` には
+`branch = main` が書かれていますが、これはタグ取得時の取得元の指定で、
+更新の追随先ではありません。Hugo Modules（`go.mod`）は使用していません。
 リポジトリを clone した直後や、テーマ更新時は以下を実行します。
 
 ## 初回 clone 時（submodule を含める）
@@ -99,10 +99,13 @@ git submodule update --init --recursive
 ## Blowfish テーマを最新に更新する手順
 
 Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミットに直接
-打つ運用（別リリースブランチは存在しない）です。本リポジトリの
-`.gitmodules` はタグではなく `branch = main` を追跡しているため、
-実質的に「最新タグ」を追随することになりますが、タグ固定はしていない
-点に注意し、更新時は「取得して終わり」ではなく以下の順番で確認します。
+打つ運用（別リリースブランチは存在しない）です。本リポジトリでは
+**`main` の先頭ではなく、リリースタグを指定して更新**します。親
+リポジトリが記録するのはコミットなので、タグに checkout して commit
+すれば、どの版かが `git submodule status` の `(vX.Y.Z)` で分かり、
+切り戻しの起点にもなります。`git submodule update --remote` は
+`main` の先頭（未リリースのコミットを含む）に進むため、テーマの更新には
+使いません。
 
 > `.gitmodules` は `shallow = true` のため、タグや古いコミットが手元に
 > ないことがあります。タグ確認・切り戻しの前に
@@ -111,14 +114,21 @@ Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミッ�
 ### 1. 現在のバージョンを記録（切り戻し用）
 
 ```bash
-git -C themes/blowfish rev-parse HEAD > /tmp/blowfish-before.rev
+git submodule status themes/blowfish   # 例: ... themes/blowfish (v3.11.0)
+git -C themes/blowfish describe --tags
 ```
 
-### 2. submodule を最新に更新
+### 2. 新しいタグを確認して checkout
 
 ```bash
-git submodule update --remote --merge themes/blowfish
+git -C themes/blowfish fetch --tags --depth=50 origin main
+git -C themes/blowfish tag --sort=-v:refname | head -5   # 最新タグを確認
+git -C themes/blowfish checkout v3.12.0                  # 例。選んだタグ
+git -C themes/blowfish describe --tags                   # 意図したタグか確認
 ```
+
+リリースノート（[Changelog](https://github.com/nunocoracao/blowfish/releases)）
+も確認し、破壊的変更がないかを見ます。
 
 ### 3. 設定ファイルの差分を確認
 
@@ -167,10 +177,11 @@ git add themes/blowfish config/_default
 git commit -m "chore: update blowfish theme"
 ```
 
-問題があれば、記録しておいた commit に戻します：
+問題があれば、手順 1 で控えた元のタグに戻します（コミットを作る前なら
+`git -C themes/blowfish checkout <元のタグ>` だけで足ります）：
 
 ```bash
-cd themes/blowfish && git checkout $(cat /tmp/blowfish-before.rev) && cd ../..
+git -C themes/blowfish checkout v3.11.0   # 元のタグ
 git add themes/blowfish
 git commit -m "revert: rollback blowfish theme update"
 ```
@@ -199,8 +210,12 @@ grep HUGO_VERSION .github/workflows/pages.yml
 
 ## すべての submodule を更新
 
+本リポジトリの submodule は `themes/blowfish` だけです。**`--remote` は
+付けないこと**（テーマが `main` の先頭に進み、タグ固定が崩れます）。
+親リポジトリが記録しているコミットに合わせるだけなら次のとおりです。
+
 ```bash
-git submodule update --remote --recursive
+git submodule update --init --recursive
 ```
 
 ## Submodule 状態確認
@@ -351,13 +366,14 @@ Hugo 向けの高機能テーマ。本サイトでは `themes/blowfish` に Git 
 ## バージョン運用上の注意
 
 Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミットに直接
-打つ運用です。本リポジトリの `.gitmodules` ではタグではなく
-`branch = main` を追跡しているため、実質的に最新タグを追随しますが、
-タグへの pin はしていません。
+打つ運用です。本リポジトリでは、テーマを**リリースタグに固定**して
+運用します（更新は `git -C themes/blowfish checkout vX.Y.Z`）。
 
-- 「最新版」を取り込む＝`main` の最新コミットを取り込むことを意味し、
-  タグ固定によるロールバック起点が無い点に注意（切り戻し手順は
+- 現在の版は `git submodule status themes/blowfish` の `(vX.Y.Z)` で
+  分かる。タグがそのまま切り戻しの起点になる（手順は
   [Submodule 管理](#submodule-管理) の更新手順内に記載）
+- `git submodule update --remote` は `main` の先頭（未リリースを含む）に
+  進むので使わない
 - Hugo の min/max バージョンは `themes/blowfish/config.toml` の
   `[module.hugoVersion]` で管理される（旧 `config/_default/module.toml` は
   v3 以降空ファイルで未使用）。更新の都度、ローカルとCI（[Deploy](#deploy) の
