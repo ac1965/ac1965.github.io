@@ -1,14 +1,13 @@
 # GitHub Pages への自動デプロイ(案A: content/post/ を Git 管理下に置く前提)
 #
-# 前提条件(この状態になるまでは動作しない):
+# 前提条件(2026-12-04 時点で両方とも満たしている):
 #   1. .gitignore から `content/post` の除外を外し、ox-hugo が生成した
 #      content/post/ を main ブランチにコミットしていること
 #      (このワークフローは Emacs/ox-hugo を実行しない。content/ が
 #      既に生成・コミット済みであることを前提に Hugo ビルドのみ行う)
 #   2. リポジトリの Settings > Pages > Build and deployment > Source を
-#      「GitHub Actions」に切り替えていること(現状は「Deploy from a
-#      branch(deploy)」のままなので、切り替えるまではこのワークフローが
-#      成功してもサイトには反映されない)
+#      「GitHub Actions」に切り替えていること(切り替え済み。
+#      戻すと、このワークフローが成功してもサイトには反映されない)
 #
 # Hugo バージョンは themes/blowfish/config.toml の [module.hugoVersion]
 # の範囲内で固定する(これが正本。以下は転記: min 0.167.0 / max 0.170.1)。

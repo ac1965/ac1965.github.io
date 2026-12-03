@@ -380,18 +380,11 @@ Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミッ�
 
 # Deploy
 
-```html
-{{< alert >}}
-2026-09-21、公開の仕組みをローカル手動デプロイ（`deploy.sh` が
-ビルドから `deploy` ブランチへの push まで一括で行う方式）から、
-GitHub Actions によるビルド・公開へ移行する作業に着手した。
-以下は新方式の設計・実装を反映しているが、*まだ本番切り替えは
-完了していない*: `content/post/` の初回コミット・push、および
-リポジトリの Settings > Pages > Source を「GitHub Actions」へ
-切り替える作業がこれから必要。それまでは現行の `deploy` ブランチ
-（legacy branch deploy）が実際の公開経路のまま。
-{{< /alert >}}
-```
+> 2026-09-21、公開の仕組みをローカル手動デプロイ（`deploy.sh` が
+> ビルドから `deploy` ブランチへの push まで一括で行う方式）から、
+> GitHub Actions によるビルド・公開へ移行した。2026-12-04 時点で、
+> Pages の Source は「GitHub Actions」（Pages API の `build_type` が
+> `workflow`）に切り替え済みで、`main` への push で公開される。
 
 ## 新方式の全体像
 
@@ -404,8 +397,8 @@ GitHub Actions によるビルド・公開へ移行する作業に着手した�
    起動し、Hugo でビルドして GitHub Pages へ直接デプロイする
 
 旧方式にあった `PROJECTS_ROOT`・`PUBLIC_DIR`（`deploy/` という別
-ワークツリー）・`deploy` ブランチへの手動 push という概念は、本番切り替え
-完了後は不要になる。
+ワークツリー）・`deploy` ブランチへの手動 push という概念は、切り替え
+完了により不要になった。
 
 ## GitHub Actions（`.github/workflows/pages.yml`）
 
@@ -461,10 +454,9 @@ jobs:
 （[Submodule 管理](#submodule-管理) 参照）。放置すると
 ローカルビルドは通るのに CI だけ失敗する原因になります。
 
-このワークフローが実際に機能するには、リポジトリの
-Settings > Pages > Build and deployment > Source を
-「GitHub Actions」に切り替える必要がある（現状は「Deploy from a
-branch（`deploy`）」のまま）。
+このワークフローが公開として機能するには、リポジトリの
+Settings > Pages > Build and deployment > Source が「GitHub Actions」で
+ある必要がある（切り替え済み）。
 
 ## 手動ビルド（ローカルでの確認用）
 
@@ -507,8 +499,7 @@ git commit -m "content: ..."
 git push
 ```
 
-push すると GitHub Actions が起動し、ビルドと公開が走る
-（Pages の Source 切り替え後に限る）。
+push すると GitHub Actions が起動し、ビルドと公開が走る。
 
 ### オプション
 

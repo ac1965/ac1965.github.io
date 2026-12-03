@@ -11,14 +11,12 @@
 [ox-hugo](https://ox-hugo.scripter.co/) により Markdown へ変換して Hugo で
 ビルド・公開する。
 
-**移行中の注意(2026-09-21〜)**: 公開方式をローカル手動デプロイ
-（`deploy.sh` がビルドから `deploy` ブランチへの push まで一括で行う方式）
-から GitHub Actions（`.github/workflows/pages.yml`）によるビルド・公開へ
-移行する作業に着手した。本ファイルの記述は新方式を前提に更新済みだが、
-まだ本番切り替えは完了していない: `content/post/` の初回コミット・push、
-およびリポジトリの Settings > Pages > Source を「GitHub Actions」へ
-切り替える作業が残っている。それまでは現行の `deploy` ブランチが
-実際の公開経路のまま。
+**公開方式(2026-09-21 に移行開始、2026-12-04 時点で切り替え済みを確認)**:
+公開はローカル手動デプロイ（`deploy.sh` がビルドから `deploy` ブランチへの
+push まで一括で行う旧方式）ではなく、GitHub Actions
+（`.github/workflows/pages.yml`）によるビルド・公開である。Pages の Source は
+「GitHub Actions」（Pages API の `build_type` が `workflow`）に切り替え済みで、
+`main` への push で公開される。旧 `deploy` ブランチは公開経路ではない。
 
 ## リポジトリ構成
 
@@ -39,8 +37,7 @@
   へ移した。`content/` の commit・push は自動化せず、意図的に手動のまま
 - `.github/workflows/pages.yml` — push (`main`) をトリガーに Hugo でビルドし
   GitHub Pages へデプロイする GitHub Actions ワークフロー。動作させるには
-  リポジトリの Pages Source を「GitHub Actions」に切り替える必要がある
-  （まだ未実施、上記「移行中の注意」参照）
+  リポジトリの Pages Source は「GitHub Actions」に切り替え済み
 - `public/` — Hugo のビルド出力（Git 管理対象外）
 - `org2hugo.py` / `Makefile` — `all-posts.org` から `content/post/` を
   Python スクリプトで生成するツール。**README.md には記載がなく、正規の
@@ -124,8 +121,7 @@ git add content && git commit -m "..." && git push  # 手動。push後にGitHub 
 スキップする対象が無くなったため)。
 
 Hugo ビルドと GitHub Pages への公開は、`content/` を含む push をトリガーに
-GitHub Actions が行う(Pages の Source を「GitHub Actions」に切り替え済みの
-場合に限る。上記「移行中の注意」参照)。`Makefile` の `make deploy` 等は
+GitHub Actions が行う(Pages の Source は「GitHub Actions」に切り替え済み)。`Makefile` の `make deploy` 等は
 README.md 非記載の別経路であり、正規手順ではない点に注意。
 
 ## 変更時の注意事項
