@@ -22,7 +22,7 @@ Hugo + Blowfish テーマで構築された個人ブログ
 
 | ツール | バージョン | 備考 |
 | --- | --- | --- |
-| [Hugo](https://gohugo.io/installation/) | 0.162.0〜0.165.0 extended（テーマの `min`/`max`、[Blowfish テーマについて](#blowfish-テーマについて) 参照） | `brew install hugo` |
+| [Hugo](https://gohugo.io/installation/) | `themes/blowfish/config.toml` の `[module.hugoVersion]`（`min`〜`max`）の範囲内の extended 版。現行は 0.162.0〜0.165.0（[Hugo 更新時の確認](#hugo-更新時の確認) 参照） | `brew install hugo` |
 | [Git](https://git-scm.com/) | 任意 | submodule 管理用 |
 | [Emacs](https://www.gnu.org/software/emacs/) | ≥ 29 | 記事執筆用 |
 | [ox-hugo](https://ox-hugo.scripter.co/) | 最新 | Org → Hugo Markdown |
@@ -41,7 +41,7 @@ git init
 **重要**: サイトのルートディレクトリは *iCloud Drive
 （「デスクトップと書類フォルダ」の同期対象、すなわち `$HOME/Documents` や
 `$HOME/Desktop` 配下）に置かないこと。過去にこれが原因で同期競合コピー
-（例: `cover 2.jpg`）が自動生成され、`deploy.sh` の既存ファイル判定を
+（例: `cover 2.jpg`）が自動生成され、`prepare-content.sh` の既存ファイル判定を
 すり抜けて画像が壊れる事故が発生している（詳細は
 [Known Issues](#known-issues) を参照）。`$HOME/Projects/<repo>/mysite`
 のような、iCloud同期対象外の場所に置くこと。
@@ -103,6 +103,10 @@ Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミッ�
 `.gitmodules` はタグではなく `branch = main` を追跡しているため、
 実質的に「最新タグ」を追随することになりますが、タグ固定はしていない
 点に注意し、更新時は「取得して終わり」ではなく以下の順番で確認します。
+
+> `.gitmodules` は `shallow = true` のため、タグや古いコミットが手元に
+> ないことがあります。タグ確認・切り戻しの前に
+> `git -C themes/blowfish fetch --tags --depth=50` を実行してください。
 
 ### 1. 現在のバージョンを記録（切り戻し用）
 
@@ -171,6 +175,28 @@ git add themes/blowfish
 git commit -m "revert: rollback blowfish theme update"
 ```
 
+## Hugo 更新時の確認
+
+`brew upgrade` などで **Hugo 本体を先に上げる場合**は、テーマの許容範囲を
+先に確認します（テーマ更新時の確認は上記「Blowfish テーマを最新に更新する
+手順」の 4）。Hugo はテーマの `max` を超えても警告なくビルドできてしまう
+ことがあり、気づかないまま範囲外で運用しがちです。
+
+1. 上げる前に `themes/blowfish/config.toml` の `min`/`max` を確認する
+2. 新しい Hugo が `max` を超える場合は、テーマ側が対応版を出すまで
+   上げない（`brew pin hugo` で固定、または `brew upgrade` の対象から外す）
+3. すでに範囲外になっている場合は、CI の `HUGO_VERSION` を範囲内に固定
+   したまま、ローカルの `hugo --minify` と CI のビルド結果に差が出ないか
+   確認する（`hugo version` で現状を把握）
+4. 範囲内で上げた場合は、`hugo version`・`HUGO_VERSION`・Requirements の
+   版数を揃える
+
+```bash
+cat themes/blowfish/config.toml
+hugo version
+grep HUGO_VERSION .github/workflows/pages.yml
+```
+
 ## すべての submodule を更新
 
 ```bash
@@ -229,7 +255,7 @@ content/ (ox-hugo または org2hugo.py により生成。2026-09-21以降 Git �
 └── post/
     └── <slug>/
         ├── index.md          ← 記事本体（Page Bundle）
-        ├── cover.jpg         ← deploy.sh/prepare-content.sh が自動配置
+        ├── cover.jpg         ← prepare-content.sh が自動配置
         └── (記事内の画像等)   ← Page Resource として正しく認識される
 ```
 
@@ -253,7 +279,7 @@ Page Resource 機構（`.Resources.ByType "image"` 等）から認識される�
 ```html
 {{< alert >}}
 front matter の `date`／`publishDate` は、単なる表示用メタデータでは
-なく `deploy.sh` のカバー画像ローテーション判定にも使われる
+なく `prepare-content.sh` のカバー画像ローテーション判定にも使われる
 （[Deploy](#deploy) 参照）。`EXPORT_DATE` を空にしたまま公開すると、
 そのファイルはカバー画像配置の対象からスキップされる。
 {{< /alert >}}
@@ -324,8 +350,6 @@ Hugo 向けの高機能テーマ。本サイトでは `themes/blowfish` に Git 
 
 ## バージョン運用上の注意
 
-（変更なし、既存のまま）
-
 Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミットに直接
 打つ運用です。本リポジトリの `.gitmodules` ではタグではなく
 `branch = main` を追跡しているため、実質的に最新タグを追随しますが、
@@ -337,14 +361,16 @@ Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミッ�
 - Hugo の min/max バージョンは `themes/blowfish/config.toml` の
   `[module.hugoVersion]` で管理される（旧 `config/_default/module.toml` は
   v3 以降空ファイルで未使用）。更新の都度、ローカルとCI（[Deploy](#deploy) の
-  `hugo-version`）の両方を `min`〜`max` の範囲に収める必要がある
+  `HUGO_VERSION`）の両方を `min`〜`max` の範囲に収める必要がある。
+  **この `config.toml` を唯一の正本**とし、他の文書・ワークフロー内の
+  版数表記は転記なので、テーマ更新時に一緒に直す
 
 ## 本サイトで使用している主な機能
 
 | 機能 | 設定/実体 |
 | --- | --- |
 | カラースキーム・レイアウト | `config/_default/params.toml` |
-| 記事カバー画像 | 各記事ディレクトリの `cover.*`（`deploy.sh` が自動配置。真の Page Bundle ではないため Blowfish 標準の自動検出は非対応） |
+| 記事カバー画像 | 各記事ディレクトリの `cover.*`（`prepare-content.sh` が自動配置。真の Page Bundle ではないため Blowfish 標準の自動検出は非対応） |
 | `carousel` 等の shortcode | `themes/blowfish/layouts/shortcodes/` 内蔵ショートコード |
 | 多言語設定の土台 | `config/_default/languages.en.toml`（英語のみ運用） |
 

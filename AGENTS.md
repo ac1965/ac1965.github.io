@@ -1,8 +1,8 @@
 # AGENTS.md
 
 このファイルは、このリポジトリで作業する AI コーディングエージェント向けの
-ガイドです。詳細な運用手順は [README.org](README.org) を正とするため、
-矛盾があれば README.org を優先してください。
+ガイドです。詳細な運用手順は [README.md](README.md) を正とするため、
+矛盾があれば README.md を優先してください。
 
 ## プロジェクト概要
 
@@ -43,12 +43,12 @@
   （まだ未実施、上記「移行中の注意」参照）
 - `public/` — Hugo のビルド出力（Git 管理対象外）
 - `org2hugo.py` / `Makefile` — `all-posts.org` から `content/post/` を
-  Python スクリプトで生成するツール。**README.org には記載がなく、正規の
+  Python スクリプトで生成するツール。**README.md には記載がなく、正規の
   執筆ワークフロー（下記）とは別系統**。ox-hugo の出力と完全に一致する
   保証はないため、使う場合は `make org2hugo-check`（dry-run）で差分を
   確認してから使うこと
 
-## 執筆ワークフロー(README.org 準拠)
+## 執筆ワークフロー(README.md 準拠)
 
 記事は Org-mode（`all-posts.org`）で作成し、Emacs 上で ox-hugo により
 `content/` へ変換するのが正規の経路。
@@ -105,7 +105,8 @@ AI エージェントは通常 Emacs を操作できないため、`content/` �
 **「自サイトの `config/_default/` が正、テーマ更新時は差分だけを選んで
 取り込む」**という向きで運用する。エージェントがテーマ更新やトラブル対応で
 `config/_default/` を触る際は、この向きを逆転させないこと（詳細は
-README.org の「Submodule 管理」参照）。
+README.md の「Submodule 管理」参照。`.gitmodules` は `shallow = true` のため、
+タグ確認・切り戻し前に `git -C themes/blowfish fetch --tags --depth=50`）。
 
 ## よく使うコマンド
 
@@ -125,7 +126,7 @@ git add content && git commit -m "..." && git push  # 手動。push後にGitHub 
 Hugo ビルドと GitHub Pages への公開は、`content/` を含む push をトリガーに
 GitHub Actions が行う(Pages の Source を「GitHub Actions」に切り替え済みの
 場合に限る。上記「移行中の注意」参照)。`Makefile` の `make deploy` 等は
-README.org 非記載の別経路であり、正規手順ではない点に注意。
+README.md 非記載の別経路であり、正規手順ではない点に注意。
 
 ## 変更時の注意事項
 
@@ -136,19 +137,26 @@ README.org 非記載の別経路であり、正規手順ではない点に注意
 - 記事本体は2026-07-30の移行以降 `content/post/<slug>/index.md` という
   **真のPage Bundle**として出力される（それ以前の「flat file」という記述は
   古い情報なので参照しないこと）。カバー画像は `prepare-content.sh` が
-  front matter の日付等を基に機械的に配置している（詳細は README.org の
+  front matter の日付等を基に機械的に配置している（詳細は README.md の
   Writing Workflow / Deploy 参照）。
 - 画像ファイルは拡張子と実データ形式を一致させること。不一致があると
   Hugo の `.Resize` 処理がビルド全体を失敗させる。
+- **Hugo 本体を更新する前**に `themes/blowfish/config.toml` の
+  `[module.hugoVersion]` の `max` を確認する。新しい Hugo が `max` を超える
+  場合は上げない（範囲外でも警告なしでビルドできてしまうため、気づきにくい）。
+  すでに範囲外のときは CI の `HUGO_VERSION` を範囲内に固定したまま、
+  ローカルとのビルド結果の差に注意する。手順は README.md の
+  「Hugo 更新時の確認」参照。版数の正本は `themes/blowfish/config.toml`
+  で、README.md・`pages.yml` の記載は転記
 - Blowfish テーマ更新時は `themes/blowfish/config.toml` の
   `[module.hugoVersion]`（min/max）を確認し、ローカルの Hugo バージョンと
   CI（`.github/workflows/pages.yml` の `HUGO_VERSION`）の両方を追随させる。
 - リポジトリは **iCloud Drive 同期対象外**（`$HOME/Projects` 配下など）に
   置くこと。過去に iCloud の同期競合コピー生成が原因で記事画像が広範囲に
-  破損した事故がある（README.org の Known Issues 参照）。
+  破損した事故がある（README.md の Known Issues 参照）。
 - 記事を大きく編集した後は、Hugo のビルド成功だけでは画像参照切れを
   検出できないため、実際に公開ページを目視で確認すること。
-- **カスタムドメインのDNS設定（2026-09-21修正済み、詳細はREADME.orgの
+- **カスタムドメインのDNS設定（2026-09-21修正済み、詳細はREADME.mdの
   Known Issues参照）**: `www.ty07.net` は `ac1965.github.io` へのCNAME、
   apex（`ty07.net`）は GitHub Pages公式の4つのA レコード
   （`185.199.108/109/110/111.153`）で構成されており、どちらもCloudflareの
