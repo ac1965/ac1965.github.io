@@ -11,9 +11,9 @@
 #      成功してもサイトには反映されない)
 #
 # Hugo バージョンは themes/blowfish/config.toml の [module.hugoVersion]
-# の範囲内で固定する(これが正本。以下は転記: min 0.162.0 / max 0.165.0)。
+# の範囲内で固定する(これが正本。以下は転記: min 0.167.0 / max 0.170.1)。
 # ローカルの Hugo が上限を超えていても CI は追随させず、レンジ内の
-# 0.165.0 に固定する。テーマ更新時は HUGO_VERSION も見直すこと。
+# 0.170.1 に固定する。テーマ更新時は HUGO_VERSION も見直すこと。
 
 name: Deploy to GitHub Pages
 
@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HUGO_VERSION: "0.165.0"
+  HUGO_VERSION: "0.170.1"
 
 jobs:
   build:

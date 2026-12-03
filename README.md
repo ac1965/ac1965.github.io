@@ -22,7 +22,7 @@ Hugo + Blowfish テーマで構築された個人ブログ
 
 | ツール | バージョン | 備考 |
 | --- | --- | --- |
-| [Hugo](https://gohugo.io/installation/) | `themes/blowfish/config.toml` の `[module.hugoVersion]`（`min`〜`max`）の範囲内の extended 版。現行は 0.162.0〜0.165.0（[Hugo 更新時の確認](#hugo-更新時の確認) 参照） | `brew install hugo` |
+| [Hugo](https://gohugo.io/installation/) | `themes/blowfish/config.toml` の `[module.hugoVersion]`（`min`〜`max`）の範囲内の extended 版。現行は 0.167.0〜0.170.1（[Hugo 更新時の確認](#hugo-更新時の確認) 参照） | `brew install hugo` |
 | [Git](https://git-scm.com/) | 任意 | submodule 管理用 |
 | [Emacs](https://www.gnu.org/software/emacs/) | ≥ 29 | 記事執筆用 |
 | [ox-hugo](https://ox-hugo.scripter.co/) | 最新 | Org → Hugo Markdown |
@@ -427,7 +427,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HUGO_VERSION: "0.165.0"
+  HUGO_VERSION: "0.170.1"
 
 jobs:
   build:
