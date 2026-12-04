@@ -8662,7 +8662,7 @@ markdown-preview--send-preview-to: Wrong type argument: number-or-marker-p, nil
     (keymap-set org-capture-mode-map "C-c C-p" #'orgx-auto-hugo-preview-capture))
 #+end_src
 
-** DONE dev-ai.el の Touch ID 二重認証エラーを直した話 :Emacs:auth_source:touchid:aidermacs:
+** DONE dev-ai.el の Touch ID 二重認証エラーを直した話 :Emacs:auth_source:TouchID:aidermacs:
 CLOSED: [2026-08-15 Sat 17:01]
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: DDD7A836-8978-4352-93CC-ADEC2E85A275

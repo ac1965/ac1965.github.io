@@ -26,7 +26,7 @@ smartTOC                      = true
 smartTOCHideUnfocusedChildren = true
 
 giteaDefaultServer   = "https://git.fsfe.org"        # [ADD] sharingLinksでgitea使用時の既定サーバ
-forgejoDefaultServer = "https://v11.next.forgejo.org" # [ADD] 同上forgejo版
+forgejoDefaultServer = "https://codeberg.org"      # [ADD] 同上forgejo版（テーマ v3.11 の既定値に追随）
 
 # -------------------------
 # Language Redirect          [ADD] 多言語サイト用クライアント側リダイレクト
