@@ -2,8 +2,6 @@
 # https://blowfish.page/docs/getting-started/
 # https://gohugo.io/configuration/all/
 
-# NOTE: Remove 'theme' when using Hugo Modules (go.mod). Keep for git submodule installs.
-theme                  = "blowfish"
 baseURL                = "https://www.ty07.net/"
 defaultContentLanguage = "en"
 

@@ -10,7 +10,7 @@ Hugo + Blowfish テーマで構築された個人ブログ
 # 目次
 - [Requirements](#requirements)
 - [Installation](#installation)
-- [Submodule 管理](#submodule-管理)
+- [テーマ管理（Hugo Modules）](#テーマ管理hugo-modules)
 - [Writing Workflow](#writing-workflow)
 - [Local Development](#local-development)
 - [Configuration](#configuration)
@@ -22,8 +22,9 @@ Hugo + Blowfish テーマで構築された個人ブログ
 
 | ツール | バージョン | 備考 |
 | --- | --- | --- |
-| [Hugo](https://gohugo.io/installation/) | `themes/blowfish/config.toml` の `[module.hugoVersion]`（`min`〜`max`）の範囲内の extended 版。現行は 0.167.0〜0.170.1（[Hugo 更新時の確認](#hugo-更新時の確認) 参照） | `brew install hugo` |
-| [Git](https://git-scm.com/) | 任意 | submodule 管理用 |
+| [Hugo](https://gohugo.io/installation/) | テーマの `config.toml` の `[module.hugoVersion]`（`min`〜`max`）の範囲内の extended 版。現行は 0.167.0〜0.170.1（[Hugo 更新時の確認](#hugo-更新時の確認) 参照） | `brew install hugo` |
+| [Go](https://go.dev/) | 最新 | Hugo Modules（テーマ取得）に必要。`brew install go` |
+| [Git](https://git-scm.com/) | 任意 | バージョン管理 |
 | [Emacs](https://www.gnu.org/software/emacs/) | ≥ 29 | 記事執筆用 |
 | [ox-hugo](https://ox-hugo.scripter.co/) | 最新 | Org → Hugo Markdown |
 | [mmdc](https://github.com/mermaid-js/mermaid-cli) | 任意 | Mermaid 図の生成 |
@@ -46,20 +47,31 @@ git init
 [Known Issues](#known-issues) を参照）。`$HOME/Projects/<repo>/mysite`
 のような、iCloud同期対象外の場所に置くこと。
 
-## 2. Blowfish テーマを submodule として追加
+## 2. Blowfish テーマを Hugo Modules として追加
 
 ```bash
-git submodule add -b main https://github.com/nunocoracao/blowfish.git themes/blowfish
+hugo mod init github.com/<user>/<repo>
+hugo mod get github.com/nunocoracao/blowfish/v3@vX.Y.Z   # リリースタグを指定
+```
+
+`config/_default/module.toml` に import を書きます（`hugo.toml` の `theme`
+は書かない）。
+
+```toml
+[[imports]]
+  path = "github.com/nunocoracao/blowfish/v3"
 ```
 
 ## 3. テーマ設定ファイルのコピー
 
 ```bash
-cp themes/blowfish/config/_default/* config/_default/
+THEME_DIR=$(hugo config mounts | grep '"dir"' | grep blowfish | sed -E 's/.*"dir": "([^"]*)".*/\1/')
+cp "$THEME_DIR"/config/_default/{hugo,params,languages.en,menus.en,markup}.toml config/_default/
 ```
 
+（`module.toml` はコピーしない。上記の import 設定を使う。）
 このコピーは初回セットアップ時のみです。テーマ更新時の設定反映は
-[Submodule 管理](#submodule-管理) を参照してください。
+[テーマ管理](#テーマ管理hugo-modules) を参照してください。
 
 ## 4. Emacs パッケージのインストール
 
@@ -75,56 +87,56 @@ ox-hugo がロードされていることを確認
 M-: (featurep 'ox-hugo)  ; => t
 ```
 
-# Submodule 管理
+# テーマ管理（Hugo Modules）
 
-Blowfish テーマは Git submodule として管理されています。**運用上は
-リリースタグ（`vX.Y.Z`）に固定**します（下記）。`.gitmodules` には
-`branch = main` が書かれていますが、これはタグ取得時の取得元の指定で、
-更新の追随先ではありません。Hugo Modules（`go.mod`）は使用していません。
-リポジトリを clone した直後や、テーマ更新時は以下を実行します。
+Blowfish テーマは **Hugo Modules（`go.mod`）** で管理されています。
+テーマの版は `go.mod`（版）と `go.sum`（ハッシュ検証）が正本で、
+`themes/` ディレクトリや Git submodule は使いません（2026-12 に submodule から
+移行。移行前は `themes/blowfish` をリリースタグに固定した submodule でした）。
+テーマ本体は Hugo が自分のキャッシュ（`hugo config` の `cachedir`）に取得します。
 
-## 初回 clone 時（submodule を含める）
+- `go.mod` / `go.sum` — テーマの版。**コミットする**
+- `config/_default/module.toml` — テーマを import する設定
+- Go が必要（ローカル・CI とも）。`brew install go`
+
+## 初回 clone 時
 
 ```bash
-git clone --recursive https://github.com/<your-repo>.git
+git clone https://github.com/<your-repo>.git
 cd <your-repo>
+hugo mod get        # go.mod に従ってテーマを取得（hugo の実行時にも自動取得）
 ```
 
-すでに clone 済みの場合：
+## テーマ本体のファイルを見る場所
+
+テーマの `config.toml` や `exampleSite/` を読みたいときは、Hugo が取得した
+テーマのディレクトリを参照します（版ごとに別ディレクトリ）。
 
 ```bash
-git submodule update --init --recursive
+THEME_DIR=$(hugo config mounts | grep '"dir"' | grep blowfish | sed -E 's/.*"dir": "([^"]*)".*/\1/')
+echo "$THEME_DIR"
+cat "$THEME_DIR/config.toml"
 ```
 
 ## Blowfish テーマを最新に更新する手順
 
 Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミットに直接
-打つ運用（別リリースブランチは存在しない）です。本リポジトリでは
-**`main` の先頭ではなく、リリースタグを指定して更新**します。親
-リポジトリが記録するのはコミットなので、タグに checkout して commit
-すれば、どの版かが `git submodule status` の `(vX.Y.Z)` で分かり、
-切り戻しの起点にもなります。`git submodule update --remote` は
-`main` の先頭（未リリースのコミットを含む）に進むため、テーマの更新には
-使いません。
+打つ運用です。本リポジトリでは**リリースタグを指定して更新**します
+（`@main` や `-u`（最新）は、未リリースのコミットに進むので使いません）。
 
-> `.gitmodules` は `shallow = true` のため、タグや古いコミットが手元に
-> ないことがあります。タグ確認・切り戻しの前に
-> `git -C themes/blowfish fetch --tags --depth=50` を実行してください。
-
-### 1. 現在のバージョンを記録（切り戻し用）
+### 1. 現在の版を記録（切り戻し用）
 
 ```bash
-git submodule status themes/blowfish   # 例: ... themes/blowfish (v3.11.0)
-git -C themes/blowfish describe --tags
+grep blowfish go.mod        # 例: github.com/nunocoracao/blowfish/v3 v3.11.0
 ```
 
-### 2. 新しいタグを確認して checkout
+### 2. 新しいタグを確認して更新
 
 ```bash
-git -C themes/blowfish fetch --tags --depth=50 origin main
-git -C themes/blowfish tag --sort=-v:refname | head -5   # 最新タグを確認
-git -C themes/blowfish checkout v3.12.0                  # 例。選んだタグ
-git -C themes/blowfish describe --tags                   # 意図したタグか確認
+# 取得可能なタグ（新しい順）
+git ls-remote --tags --refs --sort=-v:refname https://github.com/nunocoracao/blowfish.git | head -5
+hugo mod get github.com/nunocoracao/blowfish/v3@v3.12.0   # 例。選んだタグ
+grep blowfish go.mod                                       # 意図した版か確認
 ```
 
 リリースノート（[Changelog](https://github.com/nunocoracao/blowfish/releases)）
@@ -135,21 +147,25 @@ git -C themes/blowfish describe --tags                   # 意図したタグか
 テーマ側 `config/_default/` に新しいキーが増えていないか必ず diff します。
 差分があれば自サイトの `config/_default/` に手動でマージしてください
 （上書きコピーはしないこと。ローカルのカスタマイズが失われます）。
+`module.toml` は本サイト固有（テーマの import 設定）なので、テーマ側と
+差があって当然です。
 
 ```bash
-diff -ru config/_default/ themes/blowfish/config/_default/
+THEME_DIR=$(hugo config mounts | grep '"dir"' | grep blowfish | sed -E 's/.*"dir": "([^"]*)".*/\1/')
+diff -ru config/_default/ "$THEME_DIR/config/_default/"
 ```
 
 ### 4. Hugo バージョン要件を確認
 
-Hugo の min/max バージョン要件は `themes/blowfish/config.toml` の
-`[module.hugoVersion]` で管理されています
-（`themes/blowfish/config/_default/module.toml` は v3 以降空ファイルになり
-使われていません）。`min` が上がっていないか、ローカルの Hugo が `max` を
-超えていないかの両方を確認し、必要ならローカルの Hugo と CI 側を追随させます。
+Hugo の min/max バージョン要件は、テーマの `config.toml` の
+`[module.hugoVersion]` で管理されています。`min` が上がっていないか、
+ローカルの Hugo が `max` を超えていないかの両方を確認し、必要ならローカルの
+Hugo と CI 側を追随させます。範囲外だと `hugo` 実行時に
+`Module "github.com/nunocoracao/blowfish/v3" is not compatible with this Hugo version`
+という警告が出ます。
 
 ```bash
-cat themes/blowfish/config.toml
+cat "$THEME_DIR/config.toml"
 hugo version
 ```
 
@@ -173,27 +189,26 @@ hugo server --buildDrafts --disableFastRender
 問題なければコミットします：
 
 ```bash
-git add themes/blowfish config/_default
+git add go.mod go.sum config/_default
 git commit -m "chore: update blowfish theme"
 ```
 
-問題があれば、手順 1 で控えた元のタグに戻します（コミットを作る前なら
-`git -C themes/blowfish checkout <元のタグ>` だけで足ります）：
+問題があれば、手順 1 で控えた版に戻します（`go.mod` / `go.sum` を
+コミット前の状態に戻すだけです）：
 
 ```bash
-git -C themes/blowfish checkout v3.11.0   # 元のタグ
-git add themes/blowfish
-git commit -m "revert: rollback blowfish theme update"
+git restore go.mod go.sum          # まだコミットしていない場合
+# コミット済みなら: git revert <そのコミット>
 ```
 
 ## Hugo 更新時の確認
 
 `brew upgrade` などで **Hugo 本体を先に上げる場合**は、テーマの許容範囲を
-先に確認します（テーマ更新時の確認は上記「Blowfish テーマを最新に更新する
-手順」の 4）。Hugo はテーマの `max` を超えても警告なくビルドできてしまう
-ことがあり、気づかないまま範囲外で運用しがちです。
+先に確認します（テーマ更新時の確認は上記の手順 4）。Hugo はテーマの `max` を
+超えても警告だけでビルドできてしまうことがあり、気づかないまま範囲外で
+運用しがちです。
 
-1. 上げる前に `themes/blowfish/config.toml` の `min`/`max` を確認する
+1. 上げる前にテーマの `config.toml` の `min`/`max` を確認する
 2. 新しい Hugo が `max` を超える場合は、テーマ側が対応版を出すまで
    上げない（`brew pin hugo` で固定、または `brew upgrade` の対象から外す）
 3. すでに範囲外になっている場合は、CI の `HUGO_VERSION` を範囲内に固定
@@ -203,45 +218,29 @@ git commit -m "revert: rollback blowfish theme update"
    版数を揃える
 
 ```bash
-cat themes/blowfish/config.toml
 hugo version
 grep HUGO_VERSION .github/workflows/pages.yml
 ```
 
-## すべての submodule を更新
-
-本リポジトリの submodule は `themes/blowfish` だけです。**`--remote` は
-付けないこと**（テーマが `main` の先頭に進み、タグ固定が崩れます）。
-親リポジトリが記録しているコミットに合わせるだけなら次のとおりです。
+## 状態確認
 
 ```bash
-git submodule update --init --recursive
-```
-
-## Submodule 状態確認
-
-```bash
-git submodule status
-```
-
-## Submodule を強制的に同期
-
-リモートURL変更などがあった場合：
-
-```bash
-git submodule sync --recursive
-git submodule update --init --recursive
+hugo mod graph      # 取り込んでいるモジュールと版
+grep blowfish go.mod
 ```
 
 ## よくあるトラブル対処
 
-submodule が壊れた場合：
+モジュールの取得に失敗する、キャッシュが壊れた場合：
 
 ```bash
-git submodule deinit -f themes/blowfish
-rm -rf .git/modules/themes/blowfish
-git submodule update --init --recursive
+hugo mod clean --all   # Hugo のモジュールキャッシュを削除
+hugo mod get           # 再取得
 ```
+
+`go.sum` の不一致（`checksum mismatch`）が出た場合は、テーマのタグが
+付け替えられた可能性があるため、**原因を確認するまで `go.sum` を
+上書きしない**こと。
 
 # Writing Workflow
 
@@ -321,7 +320,7 @@ hugo server --buildDrafts --disableFastRender
 
 Open: <http://localhost:1313>
 
-テーマ（Blowfish）の更新手順は [Submodule 管理](#submodule-管理) に統一しています。
+テーマ（Blowfish）の更新手順は [テーマ管理](#テーマ管理hugo-modules) に統一しています。
 
 ## よく使う Hugo コマンド
 
@@ -351,8 +350,8 @@ hugo version
 # Blowfish テーマについて
 
 [Blowfish](https://blowfish.page/) は [Nuno Coração](https://nunocoracao.github.io/) が開発する
-Hugo 向けの高機能テーマ。本サイトでは `themes/blowfish` に Git submodule として
-組み込んでいます（導入・更新手順は [Submodule 管理](#submodule-管理) を参照）。
+Hugo 向けの高機能テーマ。本サイトでは Hugo Modules（`go.mod`）で
+取り込んでいます（導入・更新手順は [テーマ管理](#テーマ管理hugo-modules) を参照）。
 
 ## リンク
 
@@ -367,16 +366,16 @@ Hugo 向けの高機能テーマ。本サイトでは `themes/blowfish` に Git 
 
 Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミットに直接
 打つ運用です。本リポジトリでは、テーマを**リリースタグに固定**して
-運用します（更新は `git -C themes/blowfish checkout vX.Y.Z`）。
+運用します（更新は `hugo mod get github.com/nunocoracao/blowfish/v3@vX.Y.Z`）。
 
-- 現在の版は `git submodule status themes/blowfish` の `(vX.Y.Z)` で
-  分かる。タグがそのまま切り戻しの起点になる（手順は
-  [Submodule 管理](#submodule-管理) の更新手順内に記載）
-- `git submodule update --remote` は `main` の先頭（未リリースを含む）に
-  進むので使わない
-- Hugo の min/max バージョンは `themes/blowfish/config.toml` の
-  `[module.hugoVersion]` で管理される（旧 `config/_default/module.toml` は
-  v3 以降空ファイルで未使用）。更新の都度、ローカルとCI（[Deploy](#deploy) の
+- 現在の版は `go.mod` で分かる。`go.mod` / `go.sum` を git で戻せば
+  そのまま切り戻しになる（手順は
+  [テーマ管理](#テーマ管理hugo-modules) の更新手順内に記載）
+- `hugo mod get -u` や `@main` は、未リリースのコミットに進むので使わない
+- Hugo の min/max バージョンは、テーマの `config.toml` の
+  `[module.hugoVersion]` で管理される（テーマ側の
+  `config/_default/module.toml` は v3 以降空ファイルで未使用。本サイトの
+  `config/_default/module.toml` はテーマの import 設定で、別物）。更新の都度、ローカルとCI（[Deploy](#deploy) の
   `HUGO_VERSION`）の両方を `min`〜`max` の範囲に収める必要がある。
   **この `config.toml` を唯一の正本**とし、他の文書・ワークフロー内の
   版数表記は転記なので、テーマ更新時に一緒に直す
@@ -387,11 +386,12 @@ Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミッ�
 | --- | --- |
 | カラースキーム・レイアウト | `config/_default/params.toml` |
 | 記事カバー画像 | 各記事ディレクトリの `cover.*`（`prepare-content.sh` が自動配置。真の Page Bundle ではないため Blowfish 標準の自動検出は非対応） |
-| `carousel` 等の shortcode | `themes/blowfish/layouts/shortcodes/` 内蔵ショートコード |
+| `carousel` 等の shortcode | テーマの `layouts/shortcodes/` 内蔵ショートコード |
 | 多言語設定の土台 | `config/_default/languages.en.toml`（英語のみ運用） |
 
 新しい Blowfish の機能（追加ショートコード・新規 params 項目など）を使う場合は、
-テーマ更新後に `themes/blowfish/exampleSite/` 配下のサンプル設定を参照すると
+テーマ更新後にテーマの `exampleSite/` 配下のサンプル設定（場所は
+[テーマ管理](#テーマ管理hugo-modules) 参照）を参照すると
 該当する `params.toml` のキーを確認しやすい。
 
 # Deploy
@@ -443,8 +443,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
         with:
-          submodules: recursive
+          go-version-file: go.mod
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: ${{ env.HUGO_VERSION }}
@@ -465,9 +466,9 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-`HUGO_VERSION` はテーマ更新時に変わる `themes/blowfish/config.toml` の
+`HUGO_VERSION` はテーマ更新時に変わる、テーマの `config.toml` の
 `[module.hugoVersion]` の `min`〜`max` 要件に必ず追随させること
-（[Submodule 管理](#submodule-管理) 参照）。放置すると
+（[テーマ管理](#テーマ管理hugo-modules) 参照）。放置すると
 ローカルビルドは通るのに CI だけ失敗する原因になります。
 
 このワークフローが公開として機能するには、リポジトリの
@@ -546,7 +547,7 @@ push すると GitHub Actions が起動し、ビルドと公開が走る。
 
 途中でエラーが出た場合、実行は各ステップの `abort` で即座に中断されます
 （`set -euo pipefail`）。`carousel` shortcode 未検出のようなビルドエラーは
-[Submodule 管理](#submodule-管理) の「Blowfish テーマを最新に更新する手順」で
+[テーマ管理](#テーマ管理hugo-modules) の「Blowfish テーマを最新に更新する手順」で
 案内している設定差分確認が漏れているケースが多いので、あわせて確認してください。
 
 # Known Issues / 運用上の注意

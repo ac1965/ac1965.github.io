@@ -1,0 +1,4 @@
+# Blowfish テーマは Hugo Modules で取り込む（go.mod / go.sum が版の正本）。
+# 更新: hugo mod get github.com/nunocoracao/blowfish/v3@vX.Y.Z
+[[imports]]
+  path = "github.com/nunocoracao/blowfish/v3"

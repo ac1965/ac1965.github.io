@@ -9,7 +9,7 @@
 #      「GitHub Actions」に切り替えていること(切り替え済み。
 #      戻すと、このワークフローが成功してもサイトには反映されない)
 #
-# Hugo バージョンは themes/blowfish/config.toml の [module.hugoVersion]
+# Hugo バージョンは テーマ(Hugo Modules)の config.toml の [module.hugoVersion]
 # の範囲内で固定する(これが正本。以下は転記: min 0.167.0 / max 0.170.1)。
 # ローカルの Hugo が上限を超えていても CI は追随させず、レンジ内の
 # 0.170.1 に固定する。テーマ更新時は HUGO_VERSION も見直すこと。
@@ -41,8 +41,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
         with:
-          submodules: recursive
+          go-version-file: go.mod
+          cache: false
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3

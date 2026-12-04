@@ -27,9 +27,11 @@ push まで一括で行う旧方式）ではなく、GitHub Actions
   ここを直接編集してコミットしないこと
 - `config/_default/` — Hugo / Blowfish の設定ファイル一式（管理方針は下記
   「Config 管理方針」参照）
-- `themes/blowfish/` — Blowfish テーマ（Git submodule。**リリースタグ
-  （`vX.Y.Z`）に固定**して運用する。`.gitmodules` の `branch = main` は
-  取得元の指定で、追随先ではない）
+- `go.mod` / `go.sum` — Blowfish テーマの版の正本（**Hugo Modules**。
+  **リリースタグ（`vX.Y.Z`）に固定**して運用する）。テーマ本体は
+  リポジトリ内には置かず、Hugo のキャッシュに取得される（`themes/` や
+  Git submodule は使わない。2026-12 に submodule から移行）。import は
+  `config/_default/module.toml`。ローカル・CI とも Go が必要
 - `prepare-content.sh` — `content/post/` 生成後の後処理スクリプト（zsh）。
   画像同期（`sync_post_assets`）とカバー画像の自動配置（`place_covers`）を
   行う。ビルドや git 操作は行わない
@@ -66,7 +68,7 @@ AI エージェントは通常 Emacs を操作できないため、`content/` �
 ## Config 管理方針(config/_default/)
 
 `config/_default/` は Blowfish テーマの初回セットアップ時に
-`themes/blowfish/config/_default/` から**コピーして自サイト用にカスタマイズ
+テーマ（Hugo Modules）の `config/_default/` から**コピーして自サイト用にカスタマイズ
 したもの**であり、テーマ更新のたびに上書きされる派生物ではない。
 各ファイルの役割は以下の通り。
 
@@ -78,34 +80,37 @@ AI エージェントは通常 Emacs を操作できないため、`content/` �
 | `menus.en.toml`       | ナビゲーション                     |
 | `markup.toml`         | Markdown / syntax highlight        |
 
-**テーマ(`themes/blowfish`)が更新されても、このディレクトリの「方向性」
+**テーマが更新されても、このディレクトリの「方向性」
 （サイト固有のカスタマイズ）を失わないための鉄則:**
 
-1. **`themes/blowfish/config/_default/*` を `config/_default/` へ丸ごと
+1. **テーマの `config/_default/*` を `config/_default/` へ丸ごと
    上書きコピーしてはいけない。** ローカルのカスタマイズが失われる。
    丸ごとコピーが許されるのは初回セットアップ時のみ。
 2. テーマ更新後は必ず両者を diff し、増えたキー・変更されたデフォルト値
    だけを手動でマージする。
 
    ```bash
-   diff -ru config/_default/ themes/blowfish/config/_default/
+   THEME_DIR=$(hugo config mounts | grep '"dir"' | grep blowfish | sed -E 's/.*"dir": "([^"]*)".*/\1/')
+   diff -ru config/_default/ "$THEME_DIR/config/_default/"
    ```
-3. Hugo の min/max バージョン要件は `config/_default/module.toml` ではなく
-   `themes/blowfish/config.toml` の `[module.hugoVersion]` で管理されている
-   （旧 `config/_default/module.toml` は v3 以降空ファイルで未使用）。
+   （`module.toml` は本サイト固有のテーマ import 設定なので差があって当然）
+3. Hugo の min/max バージョン要件は、テーマの `config.toml` の
+   `[module.hugoVersion]` で管理されている（テーマ側の
+   `config/_default/module.toml` は v3 以降空ファイルで未使用。本サイトの
+   `config/_default/module.toml` はテーマの import 設定で別物）。
    テーマ更新時は必ずここを確認し、ローカルの Hugo バージョンと CI
    （`.github/workflows/pages.yml` の `HUGO_VERSION`）の両方を範囲内に
    追随させる。
 4. 新しい Blowfish の機能（追加ショートコード・新規 params 項目など）を
-   使いたい場合は、`themes/blowfish/exampleSite/` 配下のサンプル設定を
+   使いたい場合は、テーマの `exampleSite/` 配下のサンプル設定を
    参照して該当キーを `params.toml` 等に追記する。
 
 つまり「テーマの設定が正、自サイトの設定はその都度追随させる」のではなく、
 **「自サイトの `config/_default/` が正、テーマ更新時は差分だけを選んで
 取り込む」**という向きで運用する。エージェントがテーマ更新やトラブル対応で
 `config/_default/` を触る際は、この向きを逆転させないこと（詳細は
-README.md の「Submodule 管理」参照。`.gitmodules` は `shallow = true` のため、
-タグ確認・切り戻し前に `git -C themes/blowfish fetch --tags --depth=50`）。
+README.md の「テーマ管理（Hugo Modules）」参照。テーマ本体の場所は
+`hugo config mounts` の `dir`）。
 
 ## よく使うコマンド
 
@@ -139,19 +144,20 @@ README.md 非記載の別経路であり、正規手順ではない点に注意�
   Writing Workflow / Deploy 参照）。
 - 画像ファイルは拡張子と実データ形式を一致させること。不一致があると
   Hugo の `.Resize` 処理がビルド全体を失敗させる。
-- **Hugo 本体を更新する前**に `themes/blowfish/config.toml` の
+- **Hugo 本体を更新する前**にテーマの `config.toml` の
   `[module.hugoVersion]` の `max` を確認する。新しい Hugo が `max` を超える
   場合は上げない（範囲外でも警告なしでビルドできてしまうため、気づきにくい）。
   すでに範囲外のときは CI の `HUGO_VERSION` を範囲内に固定したまま、
   ローカルとのビルド結果の差に注意する。手順は README.md の
-  「Hugo 更新時の確認」参照。版数の正本は `themes/blowfish/config.toml`
+  「Hugo 更新時の確認」参照。版数の正本はテーマの `config.toml`
   で、README.md・`pages.yml` の記載は転記
-- **テーマはタグ固定**。更新は `git -C themes/blowfish fetch --tags --depth=50`
-  のあと `git -C themes/blowfish checkout vX.Y.Z` で行い、
-  `git submodule update --remote`（`main` の先頭に進む）は使わない。
-  現在の版は `git submodule status themes/blowfish` で確認できる。
-  手順は README.md「Blowfish テーマを最新に更新する手順」参照
-- Blowfish テーマ更新時は `themes/blowfish/config.toml` の
+- **テーマはタグ固定**。更新は
+  `hugo mod get github.com/nunocoracao/blowfish/v3@vX.Y.Z` で行い、
+  `-u` や `@main`（未リリースに進む）は使わない。現在の版は `go.mod`
+  で分かり、切り戻しは `go.mod` / `go.sum` を git で戻す。**`go.sum` の
+  `checksum mismatch` は原因を確認するまで上書きしない**。手順は README.md
+  「Blowfish テーマを最新に更新する手順」参照
+- Blowfish テーマ更新時はテーマの `config.toml` の
   `[module.hugoVersion]`（min/max）を確認し、ローカルの Hugo バージョンと
   CI（`.github/workflows/pages.yml` の `HUGO_VERSION`）の両方を追随させる。
 - リポジトリは **iCloud Drive 同期対象外**（`$HOME/Projects` 配下など）に
