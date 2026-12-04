@@ -156,7 +156,12 @@ README.md 非記載の別経路であり、正規手順ではない点に注意�
   2026-12-04 時点で 0.170.1）。Homebrew 版の hugo は uninstall 済み
   なので、`brew install hugo` で入れ直さないこと（最新版が入り、テーマの
   `max` を超えて警告が出る）。更新手順は README.md
-  「Hugo 更新時の確認」参照
+  「Hugo 更新時の確認」参照。最新版・テーマの min/max・互換性の確認は
+  `make update-check`（読み取りのみ）、更新は `make update`（Blowfish の
+  最新タグ + Hugo の目標版 + 版数の転記 + ビルド確認 + テーマ設定の差分
+  表示。commit はしない）。テーマ設定の差分（`make update-config`）は旧タグ対
+  新タグで比べて表示するだけで、`config/_default` への反映（★＝サイトが旧
+  既定値のまま）は人が判断する。自動で書き換えないこと
 - **テーマはタグ固定**。更新は
   `hugo mod get github.com/nunocoracao/blowfish/v3@vX.Y.Z` で行い、
   `-u` や `@main`（未リリースに進む）は使わない。現在の版は `go.mod`

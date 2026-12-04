@@ -24,13 +24,18 @@ TZ_OFFSET    ?= +09:00
 PYTHON       ?= python3
 DEPLOY_FLAGS ?=
 
-.PHONY: help deps org2hugo-check org2hugo deploy-check deploy check clean-content
+.PHONY: help deps update-check update-config update-blowfish update-hugo update org2hugo-check org2hugo deploy-check deploy check clean-content
 
 .DEFAULT_GOAL := help
 
 help:
 	@echo "利用可能なターゲット:"
 	@echo "  make deps            - hugo/go/git/rsync/zsh/pandoc の有無を確認する"
+	@echo "  make update-check    - Hugo/Blowfishの最新版とテーマのmin/max・互換性を確認する（読み取りのみ）"
+	@echo "  make update-config   - テーマのconfig/_defaultの差分を確認する（FROM=旧版 TO=新版、既定は現在→最新）"
+	@echo "  make update-blowfish - Blowfishを最新タグへ更新する（go.mod/go.sum）"
+	@echo "  make update-hugo     - Hugoを目標版（最新とテーマmaxの小さい方）へ更新する（~/.local/bin）"
+	@echo "  make update          - 上記2つ + pages.yml/README.mdの版数転記 + ビルド確認（commitはしない）"
 	@echo "  make org2hugo-check  - org2hugo.py を --dry-run で実行（書き込みなし）"
 	@echo "  make org2hugo        - org2hugo.py を実行して $(OUTDIR) を生成"
 	@echo "  make deploy-check    - org2hugo実行後、prepare-content.sh を実行し、"
@@ -71,6 +76,32 @@ deps:
 	@command -v zsh >/dev/null 2>&1 \
 		&& echo "zsh:    OK ($$(zsh --version))" \
 		|| echo "zsh: NOT FOUND（deploy.shはzshスクリプトのため必須）"
+
+## --- Hugo / Blowfish の更新 ------------------------------------------------
+
+# 実体は update-tools.sh。方針: Blowfish は最新リリースタグへ、Hugo はテーマの
+# [module.hugoVersion] の範囲内（最新とテーマ max の小さい方）へ。
+# いずれも commit・push はしない（git diff で確認し、config/_default の差分確認も
+# 手動で行ってから commit する）。
+
+# 読み取りのみ。最新版・テーマの min/max・現在の互換性を表示する。
+update-check:
+	./update-tools.sh check
+
+# テーマの config/_default の差分確認のみ（旧タグ vs 新タグ。サイトの設定と突き合わせる）。
+# 例: make update-config FROM=3.6.0 TO=3.11.0（既定は 現在 → 最新）
+update-config:
+	./update-tools.sh config $(FROM) $(TO)
+
+update-blowfish:
+	./update-tools.sh blowfish
+
+update-hugo:
+	./update-tools.sh hugo
+
+# blowfish → hugo → pages.yml/README.md の版数転記 → hugo --minify の確認。
+update:
+	./update-tools.sh all
 
 ## --- org2hugo.py -------------------------------------------------------
 
