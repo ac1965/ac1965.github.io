@@ -121,8 +121,9 @@ do_hugo() {
     rm -rf -- "${stage:?}"; abort "Hugo のビルドに失敗しました（${dest} は変更していません）"
   fi
   built_ver="$("${stage}/hugo" version 2>/dev/null | sed -n 's/^hugo v\([0-9.]*\).*/\1/p')"
-  if [[ "${built_ver}" != "${TARGET_HUGO}" ]] || ! "${stage}/hugo" version | grep -q extended; then
-    rm -rf -- "${stage:?}"; abort "ビルドした版が ${TARGET_HUGO}（extended）ではありません（${dest} は変更していません）"
+  # 版の表記に +extended は付かないことがある（0.170.1 など）ので、版数だけで検証する
+  if [[ "${built_ver}" != "${TARGET_HUGO}" ]]; then
+    rm -rf -- "${stage:?}"; abort "ビルドした版が ${TARGET_HUGO} ではありません（${dest} は変更していません）"
   fi
   if [[ -e "${dest}" || -L "${dest}" ]]; then
     cp -p "${dest}" "${dest}.bak" 2>/dev/null || mv -f "${dest}" "${dest}.bak"
