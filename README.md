@@ -22,7 +22,7 @@ Hugo + Blowfish テーマで構築された個人ブログ
 
 | ツール | バージョン | 備考 |
 | --- | --- | --- |
-| [Hugo](https://gohugo.io/installation/) | テーマの `config.toml` の `[module.hugoVersion]`（`min`〜`max`）の範囲内の extended 版。現行は 0.167.0〜0.170.1（[Hugo 更新時の確認](#hugo-更新時の確認) 参照） | `brew install hugo` |
+| [Hugo](https://gohugo.io/installation/) | テーマの `config.toml` の `[module.hugoVersion]`（`min`〜`max`）の範囲内の extended 版。現行は 0.167.0〜0.170.1（[Hugo 更新時の確認](#hugo-更新時の確認) 参照） | `brew install hugo`（範囲外になる場合は「Hugo 更新時の確認」の手順で特定版を入れる） |
 | [Go](https://go.dev/) | 最新 | Hugo Modules（テーマ取得）に必要。`brew install go` |
 | [Git](https://git-scm.com/) | 任意 | バージョン管理 |
 | [Emacs](https://www.gnu.org/software/emacs/) | ≥ 29 | 記事執筆用 |
@@ -210,7 +210,16 @@ git restore go.mod go.sum          # まだコミットしていない場合
 
 1. 上げる前にテーマの `config.toml` の `min`/`max` を確認する
 2. 新しい Hugo が `max` を超える場合は、テーマ側が対応版を出すまで
-   上げない（`brew pin hugo` で固定、または `brew upgrade` の対象から外す）
+   上げない（`brew pin hugo` で Homebrew 側の自動更新を止める）。
+   Homebrew は最新版しか入れられないので、範囲内の特定版が要るときは
+   Go でビルドして `~/.local/bin` に入れる（extended 版。ビルドに数分かかる）。
+   `hugo` がどちらを指すかは `PATH` の順で決まる（`which -a hugo` で確認し、
+   `~/.local/bin` を `/opt/homebrew/bin` より前に置く）
+
+   ```bash
+   CGO_ENABLED=1 GOBIN=$HOME/.local/bin go install -tags extended github.com/gohugoio/hugo@v0.170.1
+   ~/.local/bin/hugo version
+   ```
 3. すでに範囲外になっている場合は、CI の `HUGO_VERSION` を範囲内に固定
    したまま、ローカルの `hugo --minify` と CI のビルド結果に差が出ないか
    確認する（`hugo version` で現状を把握）
