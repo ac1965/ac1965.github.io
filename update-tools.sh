@@ -14,7 +14,7 @@
 #        ./update-tools.sh hugo     # Hugo を目標版へ（go install）
 #        ./update-tools.sh all      # blowfish → hugo → 版数の転記更新 → ビルド確認
 #
-# 変更するファイル: go.mod, go.sum, ~/.local/bin/hugo,
+# 変更するファイル: go.mod, go.sum, ~/.local/bin/hugo（一時ビルド→検証→置換。旧版は hugo.bak）,
 #   .github/workflows/pages.yml（HUGO_VERSION と min/max の転記）,
 #   README.md（版数の転記）。commit・push は行わない（差分を確認して手動で）。
 #
@@ -110,10 +110,27 @@ do_hugo() {
     info "Hugo は目標版です（${CUR_HUGO}）"; return
   fi
   command -v go >/dev/null || abort "Go が必要です（brew install go）"
-  info "Hugo ${TARGET_HUGO}（extended）を ${HUGO_BIN_DIR} へビルドします（数分かかります）"
+  info "Hugo ${TARGET_HUGO}（extended）をビルドします（数分かかります）"
   mkdir -p "${HUGO_BIN_DIR}"
-  (cd "${TMPDIR:-/tmp}" && CGO_ENABLED=1 GOBIN="${HUGO_BIN_DIR}" go install -tags extended "github.com/gohugoio/hugo@v${TARGET_HUGO}")
-  [[ "$("${HUGO_BIN_DIR}/hugo" version | sed -n 's/^hugo v\([0-9.]*\).*/\1/p')" == "${TARGET_HUGO}" ]] || abort "インストール後の版が ${TARGET_HUGO} ではありません"
+  # 既存の hugo を壊さないため、一時ディレクトリへビルドし、版を検証してから置き換える。
+  # 途中で失敗しても ${HUGO_BIN_DIR}/hugo は無傷。置き換えは同一ファイルシステム上の
+  # mv（原子的）で行い、旧版は hugo.bak に残す（戻すには mv hugo.bak hugo）。
+  local stage built_ver dest="${HUGO_BIN_DIR}/hugo"
+  stage="$(mktemp -d "${HUGO_BIN_DIR}/.hugo-stage.XXXXXX")"
+  if ! (cd "${TMPDIR:-/tmp}" && CGO_ENABLED=1 GOBIN="${stage}" go install -tags extended "github.com/gohugoio/hugo@v${TARGET_HUGO}"); then
+    rm -rf -- "${stage:?}"; abort "Hugo のビルドに失敗しました（${dest} は変更していません）"
+  fi
+  built_ver="$("${stage}/hugo" version 2>/dev/null | sed -n 's/^hugo v\([0-9.]*\).*/\1/p')"
+  if [[ "${built_ver}" != "${TARGET_HUGO}" ]] || ! "${stage}/hugo" version | grep -q extended; then
+    rm -rf -- "${stage:?}"; abort "ビルドした版が ${TARGET_HUGO}（extended）ではありません（${dest} は変更していません）"
+  fi
+  if [[ -e "${dest}" || -L "${dest}" ]]; then
+    cp -p "${dest}" "${dest}.bak" 2>/dev/null || mv -f "${dest}" "${dest}.bak"
+    info "旧版を ${dest}.bak に退避しました"
+  fi
+  mv -f "${stage}/hugo" "${dest}"
+  rm -rf -- "${stage:?}"
+  info "${dest} を ${built_ver} に更新しました"
   [[ "$(command -v hugo)" == "${HUGO_BIN_DIR}/hugo" ]] || warn "which hugo が ${HUGO_BIN_DIR}/hugo ではありません（PATH の順、または他の hugo を確認）"
 }
 
