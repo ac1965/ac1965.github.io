@@ -9,6 +9,10 @@ enableRobotsTXT        = true
 summaryLength          = 0
 hasCJKLanguage         = true
 
+# ページ描画の上限時間（既定 30s）。blowfish-shortcode-reference 等が外部サーバへ
+# ビルド時に取得するため、相手の応答が遅いとタイムアウトで CI が失敗する。
+timeout                = "120s"
+
 buildDrafts            = false
 buildFuture            = false
 

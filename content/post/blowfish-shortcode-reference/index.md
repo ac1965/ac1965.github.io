@@ -293,7 +293,7 @@ Chart.jsの設定をそのまま記述する。
 ```text
 #+begin_export hugo
 {{</* codeberg repo="forgejo/forgejo" */>}}
-{{</* forgejo server="https://v11.next.forgejo.org" repo="a/mastodon" */>}}
+{{</* forgejo server="https://code.forgejo.org" repo="forgejo/runner" */>}}
 {{</* gitea server="https://git.fsfe.org" repo="FSFE/fsfe-website" */>}}
 {{</* github repo="nunocoracao/blowfish" showThumbnail=true */>}}
 {{</* gitlab projectID="278964" */>}}
@@ -303,7 +303,7 @@ Chart.jsの設定をそのまま記述する。
 実際にレンダリングすると、こう表示される。
 
 {{< codeberg repo="forgejo/forgejo" >}}
-{{< forgejo server="https://v11.next.forgejo.org" repo="a/mastodon" >}}
+{{< forgejo server="https://code.forgejo.org" repo="forgejo/runner" >}}
 {{< gitea server="https://git.fsfe.org" repo="FSFE/fsfe-website" >}}
 {{< github repo="nunocoracao/blowfish" showThumbnail=true >}}
 {{< gitlab projectID="278964" >}}
