@@ -357,11 +357,18 @@ hugo version
 
 | ファイル | 用途 |
 | --- | --- |
-| `hugo.toml` | サイト全体設定 |
+| `hugo.toml` | サイト全体設定（`timeout = "120s"` を含む） |
+| `module.toml` | Blowfish テーマの import 設定（Hugo Modules。[テーマ管理](#テーマ管理hugo-modules) 参照） |
 | `params.toml` | Blowfish テーマ設定 |
 | `languages.en.toml` | 言語・著者情報 |
 | `menus.en.toml` | ナビゲーション |
 | `markup.toml` | Markdown / syntax highlight |
+
+`hugo.toml` の `timeout`（ページ描画の上限。既定 30s）は 120s にしています。
+`blowfish-shortcode-reference` 記事が `codeberg` / `forgejo` / `gitea` /
+`webcard` 等のショートコードでビルド時に外部サーバへ取得しに行くため、
+相手の応答が遅いと CI がタイムアウトで失敗するのを避ける目的です
+（取得に失敗しても警告のみでビルドは続きます）。
 
 # Blowfish テーマについて
 
@@ -462,6 +469,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+          cache: false
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: ${{ env.HUGO_VERSION }}

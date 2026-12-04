@@ -74,7 +74,8 @@ AI エージェントは通常 Emacs を操作できないため、`content/` �
 
 | ファイル              | 用途                              |
 |-----------------------|-----------------------------------|
-| `hugo.toml`           | サイト全体設定                    |
+| `hugo.toml`           | サイト全体設定（`timeout = "120s"`。外部取得の遅れで CI が落ちるのを避ける） |
+| `module.toml`         | Blowfish テーマの import 設定（Hugo Modules。コピー元はなく自サイト固有） |
 | `params.toml`         | Blowfish テーマ設定                |
 | `languages.en.toml`   | 言語・著者情報                     |
 | `menus.en.toml`       | ナビゲーション                     |

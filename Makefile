@@ -30,7 +30,7 @@ DEPLOY_FLAGS ?=
 
 help:
 	@echo "利用可能なターゲット:"
-	@echo "  make deps            - hugo/git/rsync/zsh/pandoc の有無を確認する"
+	@echo "  make deps            - hugo/go/git/rsync/zsh/pandoc の有無を確認する"
 	@echo "  make org2hugo-check  - org2hugo.py を --dry-run で実行（書き込みなし）"
 	@echo "  make org2hugo        - org2hugo.py を実行して $(OUTDIR) を生成"
 	@echo "  make deploy-check    - org2hugo実行後、prepare-content.sh を実行し、"
@@ -59,6 +59,9 @@ deps:
 	@command -v hugo >/dev/null 2>&1 \
 		&& echo "hugo:   OK ($$(hugo version))" \
 		|| echo "hugo: NOT FOUND"
+	@command -v go >/dev/null 2>&1 \
+		&& echo "go:     OK ($$(go version))" \
+		|| echo "go: NOT FOUND（Hugo Modules でテーマを取得するため必須）"
 	@command -v git >/dev/null 2>&1 \
 		&& echo "git:    OK" \
 		|| echo "git: NOT FOUND"

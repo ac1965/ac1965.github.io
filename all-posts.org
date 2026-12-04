@@ -5901,7 +5901,7 @@ Chart.jsの設定をそのまま記述する。
 #+begin_export hugo
 {{</* codeberg repo="forgejo/forgejo" */>}}
 {{</* forgejo server="https://code.forgejo.org" repo="forgejo/runner" */>}}
-{{</* gitea server="https://git.fsfe.org" repo="FSFE/fsfe-website" */>}}
+{{</* gitea server="https://codeberg.org" repo="forgejo/docs" */>}}
 {{</* github repo="nunocoracao/blowfish" showThumbnail=true */>}}
 {{</* gitlab projectID="278964" */>}}
 #+end_export
@@ -5912,7 +5912,7 @@ Chart.jsの設定をそのまま記述する。
 #+begin_export hugo
 {{< codeberg repo="forgejo/forgejo" >}}
 {{< forgejo server="https://code.forgejo.org" repo="forgejo/runner" >}}
-{{< gitea server="https://git.fsfe.org" repo="FSFE/fsfe-website" >}}
+{{< gitea server="https://codeberg.org" repo="forgejo/docs" >}}
 {{< github repo="nunocoracao/blowfish" showThumbnail=true >}}
 {{< gitlab projectID="278964" >}}
 #+end_export
