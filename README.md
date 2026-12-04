@@ -22,7 +22,7 @@ Hugo + Blowfish テーマで構築された個人ブログ
 
 | ツール | バージョン | 備考 |
 | --- | --- | --- |
-| [Hugo](https://gohugo.io/installation/) | テーマの `config.toml` の `[module.hugoVersion]`（`min`〜`max`）の範囲内の extended 版。現行は 0.167.0〜0.170.1（[Hugo 更新時の確認](#hugo-更新時の確認) 参照） | 本環境は Go でビルドした特定版を `~/.local/bin` に置いている（Homebrew 版は pin + unlink 済み。[Hugo 更新時の確認](#hugo-更新時の確認) 参照） |
+| [Hugo](https://gohugo.io/installation/) | テーマの `config.toml` の `[module.hugoVersion]`（`min`〜`max`）の範囲内の extended 版。現行は 0.167.0〜0.170.1（[Hugo 更新時の確認](#hugo-更新時の確認) 参照） | 本環境は Go でビルドした特定版を `~/.local/bin` に置いている（Homebrew 版の hugo は uninstall 済み。[Hugo 更新時の確認](#hugo-更新時の確認) 参照） |
 | [Go](https://go.dev/) | 最新 | Hugo Modules（テーマ取得）に必要。`brew install go` |
 | [Git](https://git-scm.com/) | 任意 | バージョン管理 |
 | [Emacs](https://www.gnu.org/software/emacs/) | ≥ 29 | 記事執筆用 |
@@ -203,19 +203,19 @@ git restore go.mod go.sum          # まだコミットしていない場合
 
 ## Hugo 更新時の確認
 
-`brew upgrade` などで **Hugo 本体を先に上げる場合**は、テーマの許容範囲を
+Hugo 本体を**先に上げる場合**は、テーマの許容範囲を
 先に確認します（テーマ更新時の確認は上記の手順 4）。Hugo はテーマの `max` を
 超えても警告だけでビルドできてしまうことがあり、気づかないまま範囲外で
 運用しがちです。
 
 1. 上げる前にテーマの `config.toml` の `min`/`max` を確認する
 2. 新しい Hugo が `max` を超える場合は、テーマ側が対応版を出すまで
-   上げない（`brew pin hugo` で Homebrew 側の自動更新を止める）。
-   Homebrew は最新版しか入れられないので、範囲内の特定版が要るときは
-   Go でビルドして `~/.local/bin` に入れる（extended 版。ビルドに数分かかる）。
-   `hugo` がどちらを指すかは `PATH` の順で決まる（`which -a hugo` で確認）。
-   Homebrew 版を残したままだと `/opt/homebrew/bin` が優先されるので、
-   `brew unlink hugo` でリンクを外し、`~/.local/bin` の版だけが見えるようにする
+   上げない。Homebrew は最新版しか入れられない（`brew install hugo` /
+   `brew upgrade` は範囲外の版になりうる）ので、本サイトでは Homebrew 版を
+   使わず、範囲内の特定版を Go でビルドして `~/.local/bin` に入れる
+   （extended 版。ビルドに数分かかる）。`which -a hugo` が
+   `~/.local/bin/hugo` だけを指すこと（Homebrew 版が残っていると
+   `/opt/homebrew/bin` が優先される）
 
    ```bash
    CGO_ENABLED=1 GOBIN=$HOME/.local/bin go install -tags extended github.com/gohugoio/hugo@v0.170.1
@@ -223,11 +223,10 @@ git restore go.mod go.sum          # まだコミットしていない場合
    ```
 
    **本環境の現状（2026-12-04）**: `~/.local/bin/hugo` が 0.170.1（extended）、
-   Homebrew 版（0.171.0）は `brew pin hugo` + `brew unlink hugo` 済み。
-   `which hugo` が `~/.local/bin/hugo` を指し、互換性の警告が出ないこと。
-   Homebrew 版へ戻すときは `brew unpin hugo && brew link hugo`（その際
-   `~/.local/bin/hugo` を削除するか PATH の順を確認する）。テーマが新しい
-   Hugo に対応したら、`go install` で新しい版を同じ場所に上書きする
+   Homebrew 版（0.171.0）は uninstall 済み。`which -a hugo` が
+   `~/.local/bin/hugo` だけを指し、互換性の警告が出ないこと。
+   テーマが新しい Hugo に対応したら、`go install` で新しい版を同じ場所に
+   上書きする。`~/.local/bin/hugo` を消すと `hugo` コマンド自体がなくなる
 3. すでに範囲外になっている場合は、CI の `HUGO_VERSION` を範囲内に固定
    したまま、ローカルの `hugo --minify` と CI のビルド結果に差が出ないか
    確認する（`hugo version` で現状を把握）

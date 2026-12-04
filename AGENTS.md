@@ -152,9 +152,9 @@ README.md 非記載の別経路であり、正規手順ではない点に注意�
   「Hugo 更新時の確認」参照。版数の正本はテーマの `config.toml`
   で、README.md・`pages.yml` の記載は転記
 - **ローカルの Hugo は Go でビルドした特定版**（`~/.local/bin/hugo`、
-  2026-12-04 時点で 0.170.1）。Homebrew 版は `brew pin` + `brew unlink`
-  済みなので、`brew upgrade hugo` や `brew link hugo` で戻さないこと
-  （戻すとテーマの `max` を超えて警告が出る）。更新手順は README.md
+  2026-12-04 時点で 0.170.1）。Homebrew 版の hugo は uninstall 済み
+  なので、`brew install hugo` で入れ直さないこと（最新版が入り、テーマの
+  `max` を超えて警告が出る）。更新手順は README.md
   「Hugo 更新時の確認」参照
 - **テーマはタグ固定**。更新は
   `hugo mod get github.com/nunocoracao/blowfish/v3@vX.Y.Z` で行い、
