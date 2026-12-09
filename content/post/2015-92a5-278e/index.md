@@ -2,7 +2,7 @@
 title = "Using Packer for Archassult"
 author = ["YAMASHITA Takao"]
 date = 2015-04-28T14:24:00+09:00
-lastmod = 2026-11-15T23:05:52+09:00
+lastmod = 2026-12-09T22:53:22+09:00
 tags = ["ArchAssault", "Packer"]
 categories = ["Tech"]
 draft = false

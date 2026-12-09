@@ -2,7 +2,7 @@
 title = "AIエージェント活用の現状と限界 —— 2026年、任せていい業務・危ない業務"
 author = ["YAMASHITA Takao"]
 date = 2026-08-02T11:01:00+09:00
-lastmod = 2026-11-15T23:05:54+09:00
+lastmod = 2026-12-09T22:53:24+09:00
 tags = ["AIエージェント", "DX", "ガバナンス", "生成AI", "ITコンサル"]
 categories = ["Strategy"]
 draft = false

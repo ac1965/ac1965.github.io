@@ -2,7 +2,7 @@
 title = "PDF化のつづき、Chromiumに全部任せることにした"
 author = ["YAMASHITA Takao"]
 date = 2026-08-23T13:08:00+09:00
-lastmod = 2026-11-15T23:05:55+09:00
+lastmod = 2026-12-09T22:53:24+09:00
 tags = ["narou-dl", "Playwright", "Chromium", "PDF"]
 categories = ["Tech"]
 draft = false

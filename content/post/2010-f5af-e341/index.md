@@ -2,7 +2,7 @@
 title = "Guruplug Std."
 author = ["YAMASHITA Takao"]
 date = 2010-02-18T20:00:00+09:00
-lastmod = 2026-11-15T23:05:52+09:00
+lastmod = 2026-12-09T22:53:19+09:00
 tags = ["Guruplug"]
 categories = ["Tech"]
 draft = false

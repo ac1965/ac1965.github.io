@@ -2,7 +2,7 @@
 title = "Xorg"
 author = ["YAMASHITA Takao"]
 date = 2010-06-01T07:39:00+09:00
-lastmod = 2026-11-15T23:05:52+09:00
+lastmod = 2026-12-09T22:53:22+09:00
 tags = ["Xorg"]
 categories = ["Tech"]
 draft = false
