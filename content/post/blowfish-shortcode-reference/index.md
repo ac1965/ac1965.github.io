@@ -139,10 +139,7 @@ This is an error!
 #+end_export
 ```
 
-実際にレンダリングすると、こう表示される。
-
-{{< ansible role="geerlingguy.docker" >}}
-{{< ansible collection="community.general" >}}
+実表示は省略する（取得先の Ansible Galaxy が応答しないと、サイト全体のビルドが失敗するため）。
 
 `role` または `collection` のどちらか一方を指定する（ビルド時に `resources.GetRemote` で取得、ブラウザ側では更新されない）。
 
