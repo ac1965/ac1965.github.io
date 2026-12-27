@@ -2,7 +2,7 @@
 title = "deploy.sh から push-and-watch.sh までの公開手順を読み解く"
 author = ["YAMASHITA Takao"]
 date = 2026-10-11T18:23:00+09:00
-lastmod = 2026-12-09T22:53:25+09:00
+lastmod = 2026-12-27T10:51:54+09:00
 tags = ["Hugo", "Git", "Deploy"]
 categories = ["Tech"]
 draft = false
