@@ -496,8 +496,7 @@ Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミッ�
 ## 公開の全体像
 
 1. Org-mode（`all-posts.org`）で執筆し、公開する見出しを `DONE` にします
-2. ox-hugo で `content/post/` を生成します（`org2hugo.py` は同じ出力になる
-   保証がない代替手段です）
+2. ox-hugo で `content/post/` を生成します
 3. `prepare-content.sh` で画像を同期し、カバー画像を配置します
 4. `all-posts.org` と `content/` を commit して push します（手動です。
    どちらも Git 管理下のファイルです）
@@ -690,11 +689,7 @@ apexには元々AレコードもAAAAレコードも一切存在せず、単純�
 2026-07-30 の Page Bundle 移行（[Writing Workflow](#writing-workflow) 参照）
 により、ox-hugo 経由で生成した記事では、記事本文中の `<file:foo.jpg>`
 のような画像参照も Page Resource として正しく認識されるようになりました。
-ただし `org2hugo.py` 側は「`<file:xxx.jpg>` を pandoc が単純に
-`![](xxx.jpg)` に変換するだけで、Page Bundle 化に伴うパスの付け替えまでは
-未検証」という既知の懸念がスクリプト自身のコメントに残っています
-（[Deploy](#deploy) や `org2hugo.py` 冒頭のコメント参照）。いずれの
-経路で生成した場合でも、`hugo` のビルドは画像参照切れをエラーとして
+ただし、`hugo` のビルドは画像参照切れをエラーとして
 検出しないため、*ビルドが成功したからといって画像が正しく表示されている
 とは限りません*。記事を大きく触った後は、実際に公開されたページを
 目視で確認してください。

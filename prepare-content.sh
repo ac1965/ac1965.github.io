@@ -8,7 +8,7 @@
 # ローカルで行う処理は「content/post/ を Hugo ビルド可能な状態に整える」
 # ところまでに縮小した。
 #
-# 前提: content/post/ が ox-hugo(または org2hugo.py) により
+# 前提: content/post/ が ox-hugo により
 #       既に生成済みであること。
 #
 # Usage: ./prepare-content.sh [--skip-cover] [--force]
@@ -247,7 +247,7 @@ preflight_checks() {
 	info "HUGO_DIR = ${HUGO_DIR}"
 	require_cmd rsync
 
-	[[ -d "${CONTENT_POST_DIR}" ]] || abort "content/post/ not found: ${CONTENT_POST_DIR} (ox-hugo等でexportを実行済みか確認してください)"
+	[[ -d "${CONTENT_POST_DIR}" ]] || abort "content/post/ not found: ${CONTENT_POST_DIR} (ox-hugoでexportを実行済みか確認してください)"
 
 	# iCloud等の同期デーモンが作る典型的な競合コピー名を検出する。
 	# 例: "cover 2.jpg" / "index 2.md" / "foo 3.png"

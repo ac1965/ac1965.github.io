@@ -26,7 +26,6 @@
 | `config/_default/` | Hugo / Blowfish の設定（下記「Config 管理方針」） |
 | `go.mod` / `go.sum` | Blowfish テーマの版はここで決まります（Hugo Modules、リリースタグに固定）。テーマ本体はリポジトリに置きません。ローカルと CI に Go が必要です |
 | `public/` | Hugo のビルド出力（Git 管理外） |
-| `org2hugo.py` | `all-posts.org` から `content/post/` を作る代替スクリプト。正規の経路ではありません |
 
 ## 記事生成から公開まで
 
@@ -47,7 +46,6 @@
 | 6. commit / push | 指示があったときだけ | `all-posts.org` と `content/` をコミットします | push 後、GitHub Actions が成功する |
 
 - エージェントは通常 Emacs で書き出しを操作できません。段階 3 は人に依頼します。
-  `org2hugo.py` は ox-hugo と同じ出力になる保証がないため、代わりにしません。
 - 保存時に自動で書き出す設定があれば、段階 3 の手動操作は不要です。
   新規記事は org-capture のテンプレート `b` からも作れます。
 - Hugo のビルドが成功しても、画像の参照切れは分かりません。段階 5 を省きません。
@@ -188,8 +186,6 @@ hugo server --buildDrafts --disableFastRender   # ローカル開発サーバ
 
 - `content/` を生成・更新したら、commit の前に必ず `./prepare-content.sh` を
   実行します（`make verify-build` は中で実行します）。
-- `make deploy` / `make deploy-check` は `org2hugo.py` を使う別経路で、
-  正規の手順ではありません。
 
 ## 変更時の注意事項
 
