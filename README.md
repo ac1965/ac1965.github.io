@@ -395,6 +395,13 @@ gh run view --log-failed
 直して commit し、もう一度 push します。成功するまで、公開中のサイトは前の版の
 ままです。成功したら、公開されたページを開いて表示を確認します。
 
+## 四季のカバー画像の差し替え
+
+Claude Code で `/seasonal-cover` を実行すると、`assets/img/cover/seasonal/` の
+画像を差し替えられます。手順は
+[.claude/commands/seasonal-cover.md](.claude/commands/seasonal-cover.md) に
+あります。引数で、画像のフォルダや希望する内容を指定できます。
+
 ## Export コマンド
 
 | 操作 | キーバインド | 説明 |
