@@ -21,7 +21,7 @@
 | `content/` | ox-hugo の生成物です。Git 管理下ですが、直接編集しません |
 | `Makefile` | 記事の検証（`verify` / `verify-build`）と、Hugo・テーマの更新 |
 | `prepare-content.sh` | 生成後の画像同期とカバー画像の配置。ビルドと git 操作はしません |
-| `deploy.sh` | `prepare-content.sh` を呼ぶだけのラッパーです |
+| `deploy.sh` | `prepare-content.sh` を呼んだあと、`hugo --minify` でビルドできるかを確認します。git 操作はしません |
 | `.github/workflows/pages.yml` | push をトリガーにしたビルドと公開 |
 | `config/_default/` | Hugo / Blowfish の設定（下記「Config 管理方針」） |
 | `go.mod` / `go.sum` | Blowfish テーマの版はここで決まります（Hugo Modules、リリースタグに固定）。テーマ本体はリポジトリに置きません。ローカルと CI に Go が必要です |
@@ -183,7 +183,7 @@
 make verify                                     # 記事の検証（書き出しの前）
 make verify-build                               # ビルド確認（書き出しの後）
 hugo server --buildDrafts --disableFastRender   # ローカル開発サーバ
-./prepare-content.sh                            # 画像同期とカバー配置（./deploy.sh も同じ）
+./prepare-content.sh                            # 画像同期とカバー配置（./deploy.sh はビルド確認も行う）
 ```
 
 - `content/` を生成・更新したら、commit の前に必ず `./prepare-content.sh` を

@@ -342,7 +342,7 @@ content/ （ox-hugo で生成。Git 管理下。直接編集しない）
 | 2 | Emacs で書き出し | `content/` を更新します |
 | 3 | `make verify-build` | `make verify`、`./prepare-content.sh`、Hugo ビルドの順に確認します |
 | 4 | `hugo server --buildDrafts --disableFastRender` | ブラウザで表示と画像を確認します |
-| 5 | `git add` → commit → push → CI の確認 | `main` への push で公開されます（[手順](#commitpushci-の確認)） |
+| 5 | ステージ → commit → push → CI の確認 | `main` への push で公開されます（[手順](#commitpushci-の確認)） |
 
 `make verify` は、次を調べます。
 
@@ -358,26 +358,25 @@ content/ （ox-hugo で生成。Git 管理下。直接編集しない）
 ## commit、push、CI の確認
 
 記事の元原稿（`all-posts.org`）と生成物（`content/`）は、同じコミットに
-まとめます。
+まとめます。次の 1 行で、ビルド確認から CI の確認まで進みます。
 
 ```bash
-git add all-posts.org content
+./deploy.sh && git add all-posts.org content && gen-commit-msg.sh --commit && ./push-and-watch.sh
 ```
 
-```bash
-git commit -m "docs: 記事を追加する"
-```
+| コマンド | 内容 |
+| --- | --- |
+| `./deploy.sh` | 画像の同期とカバー画像の配置をして、`hugo --minify` でビルドできるか確認します |
+| `git add all-posts.org content` | 記事の元原稿と生成物だけをステージします |
+| `gen-commit-msg.sh --commit` | ステージした差分からコミットメッセージを作り、コミットします |
+| `./push-and-watch.sh` | push して、GitHub Actions のビルドと公開が終わるまで見届けます |
 
-```bash
-git push origin main
-```
+`gen-commit-msg.sh` は、このリポジトリの外（`~/.local/bin`）にあるスクリプト
+です。何も指定しないとローカルの Magnitude を使うので、先に起動しておきます。
 
-push すると、GitHub Actions がビルドと公開を行います。次のコマンドで、
-実行中の処理を選んで結果を確認します（[Actions のページ](https://github.com/ac1965/ac1965.github.io/actions)でも確認できます）。
-
-```bash
-gh run watch
-```
+途中で失敗すると、そこで止まります。コミットする変更がないときは、
+`gen-commit-msg.sh` で止まります。CI の結果は
+[Actions のページ](https://github.com/ac1965/ac1965.github.io/actions)でも確認できます。
 
 失敗した場合は、次のコマンドで原因を確認します。
 
@@ -531,31 +530,24 @@ hugo --minify
 
 > 2026-09-21 に、ビルドと push まで行っていた一括スクリプトから、
 > `prepare-content.sh`（画像同期・カバー配置のみ）を分離しました。`deploy.sh` は
-> `prepare-content.sh` を呼ぶだけのラッパーで、Hugo ビルド、commit、push は
-> 行いません（`PROJECTS_ROOT`、`PUBLIC_DIR`、`--dry-run` は廃止しました）。
+> `prepare-content.sh` を呼んだあと、`hugo --minify` でビルドできるかを一時
+> ディレクトリで確認します。commit と push は行いません（`PROJECTS_ROOT`、
+> `PUBLIC_DIR`、`--dry-run` は廃止しました）。
 
-`content/post/` が生成済みであることを前提に、画像の同期とカバー画像の
-自動配置だけを行います。
+`prepare-content.sh` は、`content/post/` が生成済みであることを前提に、画像の
+同期とカバー画像の自動配置だけを行います。
 
 ### 使い方
 
 ```bash
 cd ~/Projects/<repo>/mysite
-./deploy.sh              # 実体は ./prepare-content.sh を呼ぶだけ
-# または直接
+./deploy.sh              # prepare-content.sh のあと、ビルドも確認する
+# 画像同期とカバー配置だけなら
 ./prepare-content.sh
 ```
 
-処理が終わったら、次を手動で行います（レビューを挟むため、自動 push は
-しません）。
-
-```bash
-git add all-posts.org content
-git commit -m "docs: ..."
-git push origin main
-```
-
-push すると GitHub Actions が起動し、ビルドと公開が行われます。
+処理が終わったあとの commit と push は、
+[commit、push、CI の確認](#commitpushci-の確認)の手順で行います。
 
 ### オプション
 
