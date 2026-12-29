@@ -4305,6 +4305,13 @@ Gartnerによると、2026年末までに世界の企業の80%以上がGenAI API
 - Deloitte の「シリコンベースの労働力」は、[[https://www.deloitte.com/content/dam/insights/articles/2025/us188546_tt-26/pdf/DI_Tech-trends-2026.pdf][Tech Trends 2026]]の表現。
 - Forrester は[[https://www.forrester.com/blogs/predictions-2026-trust-privacy-how-genai-deepfakes-and-privacy-tech-will-affect-trust-globally/][2026年の予測]]で、ディープフェイクが一般化し、脅威が評判の毀損から直接の金銭目的の悪用へ移るとしている。あわせて、検知技術への支出が2026年に40%増えると予測している。
 
+（追記 2026-12-29）本文で挙げた二つの仕様について、置き場所を補っておく。
+
+- MCP（Model Context Protocol）は、AIアプリケーションを外部のデータやツールにつなぐためのオープンな仕様だ（ [[https://modelcontextprotocol.io/docs/getting-started/intro][公式の説明]] ）。Anthropic は2025年12月に、MCP を Linux Foundation 傘下の [[https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation][Agentic AI Foundation へ寄贈]]している。
+- A2A（Agent2Agent）は、エージェント同士がやり取りするための仕様だ。Google が作り、2025年6月に [[https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents][Linux Foundation のプロジェクト]]になった。
+
+大まかに言えば、MCP は「エージェントと道具」、A2A は「エージェントと別のエージェント」の間をつなぐ。設計するときは、まずどちらの境界の話をしているのかを分けておくと、混乱しにくい。
+
 ** DONE .emacs.d を Literate Configuration で管理する :Emacs:Org_Mode:Literate_Programming:Ox_Hugo:Claude_APIs:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 626C0EF7-AA23-4120-9251-E01A0CF78C4A
@@ -4430,6 +4437,8 @@ ox-hugo のサブツリーエクスポートは =* blog= 直下にエントリ�
 
 Literate Configuration ＋ 階層アーキテクチャは、最初に組み上げるコストは高いけれど、長く使い続けるならやってよかったと思っている。「Emacs の設定が育てにくい」と感じている人の参考になれば嬉しい。
 
+（追記 2026-12-29）この記事を書いた後、構成は変わっている。現在は =README.org= が全体の説明を受け持ち、各層のモジュールは =org/<層>.org= に分かれている。層は =boot= ・ =core= ・ =ui= ・ =completion= ・ =orgx= ・ =auth= ・ =vcs= ・ =dev= ・ =tools= ・ =utils= ・ =personal= といった単位の文書になっていて、読み込みの順番はこれまでどおり =lisp/modules.el= の =my:modules= の並びで決まる。「下の層は上の層に依存しない」という考え方は変えていない。
+
 ** DONE このブログについて :Blog:Hugo:Emacs:Org_Mode:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 3131D2A3-87C7-4448-8287-00D2639E784F
@@ -4454,6 +4463,8 @@ Literate Configuration ＋ 階層アーキテクチャは、最初に組み上�
 ちなみに今のワークフローは、Emacs の Org-mode でざっくり書いて、ox-hugo で変換して Hugo でビルドする構成。キャプチャを確定すれば自動でエクスポートされるようになったので、だいぶ楽になった。以前は「書く気はあるのに、投稿するまでの手順が面倒」ということがあったけれど、今はそのあたりのフリクションがほとんどなくなっている。
 
 細々とでも続いているのは、自分のためのメモとして機能しているからだと思う。数年前に書いた設定を見返して「あー、こんなことをやっていたな」となるのが、意外と悪くない。誰かの役に立てばそれはそれで嬉しいけれど、まずは自分のための場所として、これからものんびり続けていくつもり。
+
+（追記 2026-12-29）現在の公開の流れも書いておく。記事の原稿は =all-posts.org= の一つのファイルにまとめてあり、Emacs の ox-hugo で =content/= の Markdown に書き出す。そのあと =prepare-content.sh= で画像の同期とカバー画像の配置をして、 =main= に push すると、GitHub Actions が Hugo でビルドして GitHub Pages に公開する。テーマは Blowfish だ。手元で確認したいときは =hugo server= を起動すれば、公開前の状態を見られる。
 
 ** DONE Claude on Safari :Safari:Claude:
 CLOSED: [2026-07-05 Sun 16:38]
@@ -4561,6 +4572,9 @@ macOS デスクトップアプリ版の Claude で、たまにチャット入力
    addEventListener('keydown', fn, true)の第3引数trueでキャプチャフェーズに登録する。これでclaude.ai本体のイベントリスナー（バブリングフェーズで動作）より先にこのスクリプトが実行され、event.stopImmediatePropagation()とevent.preventDefault()で送信処理そのものへの到達をブロックできる、という仕組み。
 {{</details>}}
 #+end_export
+
+（追記 2026-12-29）時間で区切る方法のほかに、 =keydown= の =event.keyCode= が =229= かどうかを見る方法もある。上の WebKit の不具合の報告には、Safari では確定の Enter で =isComposing= が =false= になるため、 =keyCode === 229= を比べるのが確実だ、というコメントがある。スクリプトに当てはめるなら、判定の条件に =event.isComposing || event.keyCode === 229= を足す形になる。ただし =keyCode= は非推奨とされている属性で、この形は自分の環境では試していない。
+
 ** DONE Emacs 31 は「自分で書いたコード」を減らすチャンスだ :Emacs:
 CLOSED: [2026-07-11 Sat 22:27]
 :PROPERTIES:
@@ -4944,6 +4958,12 @@ Emacs には昔から =hideshow= という「関数を折りたたむ」機能�
 新機能の正確な引数や挙動は、 =C-h f= で関数のドキュメントを引くのがいちばん早い。
 ブログ記事（この記事も含めて）を鵜呑みにせず、手元で確かめてほしい。
 
+（追記 2026-12-29）本文で触れた機能について、31.1 の =etc/NEWS= からもう少し補う。
+
+- =treesit-auto-install-grammar= には =ask= ・ =ask-dir= ・ =always= といった値を指定できる。文法の入れ先は、 =treesit-extra-load-path= の先頭のディレクトリが使われる。
+- 文法の取得元を書く =treesit-language-source-alist= は、キーワード指定に対応した。 =:commit= でコミットを固定できるので、ある日突然、文法側の更新で色分けが崩れる、という事態を避けやすい。
+- =if-let= と =when-let= の書き換え先は、 =if-let*= ・ =when-let*= ・ =and-let*= だ。廃止されるのは、特に =(if-let (SYMBOL SOMETHING) ...)= という、束縛を一つだけ書く古い形だ。
+
 ** DONE GNU Machのソースコードを、素人が興味本位で読んでみた話 :Hurd:GNUMach:カーネル:コードリーディング:OS自作:
 CLOSED: [2026-07-20 Mon 18:43]
 :PROPERTIES:
@@ -5234,6 +5254,9 @@ CVE番号が付くような華々しい脆弱性ではなく、開発者自身�
 
 気が向いたら、スケジューラ(~sched_prim.c~)のロードバランシング周りも
 続けて読んでみようと思う。
+
+（追記 2026-12-29）ポートの「権利」の種類は、 =include/mach/port.h= にまとまっている。送信権（ =SEND= ）、受信権（ =RECEIVE= ）、一度だけ送れる権利（ =SEND_ONCE= ）、複数のポートをまとめるポートセット（ =PORT_SET= ）、相手のポートが消えたあとに残る =DEAD_NAME= の五つだ。ヘッダのコメントには、一つの名前（番号）が複数の権利を表すことがあるので、種類を調べる関数はビットの組み合わせで返す、と書いてある。「番号は自分の空間のテーブルの添字」という本文の話は、その番号の先に権利の束がぶら下がっている、と言い換えてもいい。
+
 ** DONE evalの中身を覗いてみた ─ Emacsが40年抱えてきた矛盾の話 :Emacs:Elisp:
 CLOSED: [2026-07-21 Tue 23:19]
 :PROPERTIES:
@@ -5344,6 +5367,14 @@ Emacs Lispで何かを評価するとき、内部では ~eval_sub~ という関�
 こうして読んでいくと、Emacsが「正しい言語設計」より「既存コードを壊さないこと」を一貫して優先してきたのがよく分かる。1985年当時のダイナミックスコープ前提のコードを今も動かしながら、レキシカルスコープもネイティブコンパイルもバイトコードエンジンも生やしていく。1つの変数が「シンボル単位で動的かレキシカルかを選べる」というのも、1つのalistが「型によって2つの意味を持つ」というのも、本来なら言語設計としては褒められたものではないかもしれない。しかし、後方互換性という制約の中でここまで機能を積み増してきた継ぎ足しの跡が、そのまま設計として残っているのを見るのは素直に楽しい。
 
 次はバイトコードエンジン(~bytecode.c~)か、 ~condition-case~ / ~catch~-~throw~ の非局所脱出まわりを読んでみようと思っている。
+
+（追記 2026-12-29） =eval_sub= の入り口（Emacs 31.1 の =src/eval.c= ）も見ておく。シンボルなら、まずレキシカル環境の alist を引き、なければ =symbol-value= を返す。コンスセルでなければ、そのまま返す。コンスセルの場合は、関数を呼ぶ前に次の三つが挟まる。
+
+- =maybe_quit= ： =C-g= による中断を受け付ける
+- =maybe_gc= ：必要ならガベージコレクションを走らせる
+- 深さの確認：入れ子が =max-lisp-eval-depth= を超えると =excessive-lisp-nesting= のエラーを出す
+
+再帰を書き損ねたときに Emacs が落ちずにエラーで戻ってくるのは、この三つ目のおかげだ。評価のたびに通る道に、中断とメモリ管理と暴走止めがまとめて置いてある。
 
 ** DONE keyboxdのSQLiteエラーからTouch ID復号まで――GPGまわりを一日かけて掘った話 :Emacs:GnuPG:macOS:TouchID:GPG:
 CLOSED: [2026-07-25 Sat 10:09]
@@ -5499,6 +5530,8 @@ If a password entry is found but is not "owned" by the pinentry-touchid program 
 
 同じ沼にハマった人の参考になれば。
 
+（追記 2026-12-29）公開鍵が空になる理由を補っておく。GnuPG は、 =common.conf= で =use-keyboxd= が有効だと鍵束ファイルを使わず、公開鍵をすべて =keyboxd= のデータベースで管理する（ [[https://www.gnupg.org/documentation/manuals/gnupg/GPG-Configuration-Options.html][GnuPG のマニュアル]] ）。この行を消すと =pubring.kbx= に切り替わるので、データベース側の公開鍵は見えなくなる。こうした事態に備えて、読めるうちに =gpg --export --armor= で公開鍵を書き出しておくと、再インポートが楽になる。
+
 ** DONE 深追いしたら4ヶ月前の全記事画像消失にたどり着いた話 :Hugo:Git:Ox_Hugo:Deploy:
 CLOSED: [2026-07-25 Sat 19:56]
 :PROPERTIES:
@@ -5629,6 +5662,8 @@ grepが失敗する記事は全部「その日の月」に丸められる。結�
 
 すっきり直って、正直ほっとしている。次はもう少しこまめに見ておこうと思う。
 
+（追記 2026-12-29）同じ事故に早く気づくための確認を、二つ挙げておく。一つは =git log --diff-filter=D --stat= で、削除を含むコミットだけを並べる方法だ。大量の削除が一つのコミットに入っていれば、すぐ目に付く。もう一つは、月の取得に失敗したときの扱いだ。現在の =prepare-content.sh= は、front matter から公開月が取れないときは空を返して、その記事を処理しない。「実行した月で代用する」という、本文のバグの形はなくしている。分からないときは何もしない、という方向に倒した。
+
 ** DONE カバー画像を直したら、また別の穴が3つ出てきた話 :Hugo:Ox_Hugo:Emacs:
 CLOSED: [2026-07-26 Sun 15:25]
 :PROPERTIES:
@@ -5718,6 +5753,17 @@ Emacsのcaptureテンプレート側も同じ間違いをしていたので、�
 「1つ直したら、もぐら叩きみたいに次から次へと別の問題が顔を出す」タイプの話だった。
 機械的な分類、ページバンドルの優先順位、ox-hugoの仕様——それぞれは独立した小さな
 落とし穴なのだけど、1つの作業の中で3つ続けて踏むと、さすがに笑ってしまった。
+
+（追記 2026-12-29）現在の =prepare-content.sh= では、カバー画像を次の順で決めている。
+
+1. 記事のディレクトリに =cover.*= がすでにあれば、何もしない
+2. front matter の =cover= で指定した画像
+3. =assets/img/cover/tags/<タグ>/= の画像（記事名のハッシュで一枚に決まる）
+4. 季節ごとの画像
+5. 既定の =default.jpg=
+
+記事名が同じなら毎回同じ画像が選ばれるので、ビルドし直しても見た目が入れ替わらない。使った画像の履歴を別のファイルに持たなくてよいのも、この方式の利点だ。
+
 ** DONE Blowfish（Hugoテーマ）のショートコード使い方まとめ :Hugo:Blowfish:Ox_Hugo:Shortcode:
 CLOSED: [2026-07-27 Mon 21:57]
 :PROPERTIES:
@@ -6531,6 +6577,8 @@ Admonitionだけはショートコードではなく =render-blockquote.html= �
 
 ただし =#+begin_example= で囲むだけでは足りない。Hugoのショートコード展開はMarkdownのコードフェンスの中かどうかを見ずに、ファイル全体から波括弧2つのショートコード記法を探して実行してしまうため、例文として書いたつもりの =pageRef= や外部URL指定がそのまま実行されて =REF_NOT_FOUND= やfetch失敗の原因になることがある。=#+begin_example= の中に書くショートコード例は、開き括弧の直後と閉じ括弧の直前に「/* 」「 */」を挟むエスケープ記法（Hugo公式）で書いておく必要がある。
 
+（追記 2026-12-29）この記事で扱っていないショートコードもある。現在このサイトで使っている Blowfish v3.11.0 には、 =cta= ・ =feature= ・ =feature-grid= ・ =screenshot= ・ =stat= ・ =stats= ・ =step= ・ =steps= ・ =ltr= なども入っている。使えるショートコードはテーマの版で変わるので、書いたものが効かないときは、手元の版の =layouts/shortcodes/= に同じ名前のファイルがあるかを見るのが早い。
+
 ** DONE 画像消失を直しに行ったら、直すべき場所が4つあった話 :Hugo:Ox_Hugo:PageBundle:Deploy:夏:
 CLOSED: [2026-07-30 Thu 01:39]
 :PROPERTIES:
@@ -6706,6 +6754,8 @@ Hugoでは通常、1つのコンテンツファイル（`.md`）が1ページに
 {{< /accordion >}}
 #+end_export
 
+（追記 2026-12-29）この記事の時点から、公開の仕組みは変わっている。今は =main= に push すると GitHub Actions がビルドして公開する方式で、リモートに =deploy= ブランチはない。つまり、本文で命拾いした「ビルド後の画像が別の Git 履歴に残っている」という保険は、同じ形では使えない。いま頼れるのは、本文で作った =assets/img/post-assets/= の正本置き場だ。画像を足すときは =content/= ではなく、こちらに置く。
+
 ** DONE Makefile が自分自身を tangle する設定で、実機でしかハマらないバグを4連発踏んだ話 :Emacs:Org_Mode:Makefile:Graphviz:Mermaid:デバッグ:
 CLOSED: [2026-08-01 Sat 20:24]
 :PROPERTIES:
@@ -6799,6 +6849,8 @@ tangleの副作用範囲、leafマクロの内部実装、puppeteerのバージ�
 展開になった。実機で試してもらうまで確信が持てない類の不具合が、こんなに
 積み重なるとは思っていなかった。
 
+（追記 2026-12-29）本文の二つの落とし穴に補足する。 =.RECIPEPREFIX= が追加されたのは [[https://github.com/mirror/make/blob/master/NEWS][GNU Make 3.82]]（2010年）なので、手元の =/usr/bin/make= （3.81）では使えない。また、インデントを保ちたいブロックが一部だけなら、Org には src ブロックに =-i= スイッチを付けて、そのブロックのインデントを保つ指定もある（ [[https://orgmode.org/manual/Literal-Examples.html][Org のマニュアル]] ）。 =org-src-preserve-indentation= をグローバルに変える前に、こちらを試す手があった。ただし、この構成の tangle で =-i= を使う形は試していない。
+
 ** DONE AIエージェント活用の現状と限界 —— 2026年、任せていい業務・危ない業務 :AIエージェント:DX:ガバナンス:生成AI:ITコンサル:
 CLOSED: [2026-08-02 Sun 11:01]
 :PROPERTIES:
@@ -6856,6 +6908,8 @@ GMOインターネットグループの調査によると、グループ全体�
 - 本番稼働の割合は、調査によって大きく違う。初稿では「1割にも満たない」と書いたが、引いた記事の結論は「約9社に1社」だったので直した。
 - 77%と28%は、引いた記事がEYの調査として紹介している数字で、EYの原典は確認していない。
 
+（追記 2026-12-29）中止の予測について補っておく。[[https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027][Gartner の発表]]が理由に挙げているのは、費用の増大、事業上の価値が不明確なこと、リスク管理の不足の三つだ。あわせて、既存のチャットボットや RPA を「エージェント」と呼び替える「エージェント・ウォッシング」にも注意を促している。製品を選ぶときは、呼び名より、何を自律的に実行するのかを確かめたい。
+
 [fn:gmo] [[https://note.com/yuho_walker/n/n66c657015f01][【2026年版】AIエージェント業務活用の始め方｜完全ガイド（note）]]
 
 [fn:uravation-prod] [[https://uravation.com/media/ai-agent-production-reality-2026/][【2026年最新】AIエージェント本番運用｜72%がテスト止まり（株式会社Uravation）]]
@@ -6865,6 +6919,7 @@ GMOインターネットグループの調査によると、グループ全体�
 [fn:zenn-gov] [[https://zenn.dev/miyan/articles/ai-code-agent-governance-design-2026][AIエージェント時代のガバナンス設計 —— 禁止から段階的運用への5つの判断軸（Zenn）]]
 
 [fn:nsight] [[https://www.nsight.jp/blog/ai-agent-governance-risk/][社内AIエージェントのガバナンスとリスク管理（Nsight）]]
+
 ** DONE セキュリティ投資のROIを経営層に説明する —— AIエージェント時代の「防げた損失」の語り方 :セキュリティ:ROI:AIエージェント:ガバナンス:ITコンサル:
 CLOSED: [2026-08-02 Sun 11:51]
 :PROPERTIES:
@@ -6931,6 +6986,8 @@ MCPを統制するポリシーを持つ組織はわずか8%で、残りの92%は
 セキュリティ投資のROIを説明する力は、結局のところ「防いだ被害額」を見積る技術そのものだと思う。AIエージェントの導入が進むほど実行権限は増え、事故の被害規模も上がっていく。だからこそ、投資しなかった場合の相場観(業界の数字)、投資が展開速度に与える効果、そして期待損失の削減額という3つの語り方をセットで持っておくと、経営層への説明はぐっと通りやすくなるはずだ。
 
 ※ 「経営層に刺さる単位に変換する」の数値例（想定損失3,000万円、発生確率5%→1%など）はすべて説明用の仮設定であり、以下の出典を含むいかなる統計・調査にも基づかない架空の数字である。
+
+（追記 2026-12-29）経営層に説明するときの土台には、経済産業省と IPA の[[https://www.meti.go.jp/policy/netsecurity/downloadfiles/guide_v3.0.pdf][サイバーセキュリティ経営ガイドライン Ver3.0]]（2023年3月）が使える。経営者が認識すべき原則の一つ目は、サイバーセキュリティのリスクを経営の重要課題と捉え、経営者自身がリーダーシップを取って対策を進めることだ（ [[https://www.ipa.go.jp/security/economics/practices_navi/practice103.html][IPA の解説]] ）。期待損失の計算を見せる前に、これは現場だけの課題ではなく経営の課題だ、という前提をそろえておくと話が通りやすい。
 
 [fn:uravation-prod-roi] [[https://uravation.com/media/ai-agent-production-reality-2026/][【2026年最新】AIエージェント本番運用｜72%がテスト止まり（株式会社Uravation）]]
 
@@ -7020,6 +7077,8 @@ CLOSED: [2026-08-02 Sun 14:07]
 現時点で確定している方針としては、 *8月末にしこりを摘出する手術を胸腔鏡下* で行う予定となっている。具体的な術式については、まだ確認していない。
 
 今後、分かったことがあれば、また追記していきたい。
+
+（追記 2026-12-29）間質性肺炎の一般的な情報は、難病情報センターの[[https://www.nanbyou.or.jp/entry/302][特発性間質性肺炎（指定難病85）]]のページにまとまっている。上の一般知識は AI にまとめてもらったものなので、確かめるときはこうした公的な情報と主治医の説明を優先する。
 
 ** DONE Org インラインタグへの移行と Ox-Hugo 検証 :Emacs:Org_Mode:Ox_Hugo:Blog:
 CLOSED: [2026-08-03 Mon 22:46]
@@ -7166,6 +7225,8 @@ matter が移行前と同じ `tags = [...]` になっているか(特に `Ox-Hug
 が初めてだ。「・」が唯一の例外として残った点と、末尾に放置された空の
 =TODO aa= 見出しの存在は、次回の掃除タスクとして覚えておきたい。
 
+（追記 2026-12-29）「・」が通らなかった理由を補う。Org のタグに使える文字は、英数字などの文字、数字と、 =_= ・ =@= ・ =#= ・ =%= だ（ [[https://orgmode.org/manual/Tags.html][Org のマニュアル]] ）。ハイフンと空白は使えないので、ox-hugo は既定で、タグの =_= を一つならハイフンに、二つ続きなら空白の指定（有効にしている場合）として書き出す。アンダースコアそのものを出したいときは三つ重ねる（ [[https://ox-hugo.scripter.co/doc/tags-and-categories/][ox-hugo の説明]] ）。
+
 ** DONE narou_dl を Python だけで EPUB まで完結させる、という実験 :Python:EPUB:AozoraEpub3:Claude:
 CLOSED: [2026-08-08 Sat 10:18]
 :PROPERTIES:
@@ -7221,6 +7282,9 @@ CLOSED: [2026-08-08 Sat 10:18]
 #+end_export
 
 地味な作業の積み重ねだったが、「実機で確認しないと分からないバグ」がこれだけ出てくるのは、EPUB×縦書きという組み合わせの厄介さを改めて実感させられた。
+
+（追記 2026-12-29）縦書きの EPUB では、向きの指定が二つに分かれることを補っておく。文字を縦に組むのは CSS の =writing-mode= で、ページをめくる向きは EPUB のパッケージ文書の =spine= にある =page-progression-direction= 属性で指定する（ [[https://www.w3.org/TR/epub-33/][EPUB 3.3]] ）。本文で苦しんだ HTML の =dir="rtl"= は、右から左へ書く文字のための属性で、どちらの代わりにもならない。名前が似ているので混同しやすい。
+
 ** DONE macOSで「Claude環境が使っているパッケージ」を再現する :macOS:Python:Node_js:LibreOffice:
 CLOSED: [2026-08-08 Sat 20:03]
 :PROPERTIES:
@@ -7348,6 +7412,8 @@ xlwingsは以下2点でのみ必要になる。
 自分の環境(macOS Apple Silicon / WSL Ubuntu 22.04 / Emacs中心)であれば、 *コード資産をopenpyxl/pandas/LibreOfficeベースで統一しWSL側とも共通化* し、Excel本体でしかできない処理(マクロ呼び出し、UI連携)だけ xlwings 経由でmacOS側に残す、という構成が最も再現性・保守性が高くなる。
 
 （追記 2026-12-29）本文では、LibreOffice は =XLOOKUP= ・ =FILTER= ・ =UNIQUE= などに対応しないという趣旨で書いたが、これらの関数は[[https://wiki.documentfoundation.org/ReleaseNotes/24.8][LibreOffice 24.8]]（2024年8月）で追加されている。非互換の説明が当てはまるのは、それより前の版だ。結果が複数セルに広がる「スピル」の挙動が Excel と同じかは、確認していない。
+
+（追記 2026-12-29） =openpyxl= を使うときの注意を一つ足す。 =openpyxl= は数式を計算しない。 =load_workbook= の =data_only= を指定すると、数式の代わりに、Excel が最後に保存した計算結果を読む（ [[https://openpyxl.readthedocs.io/en/stable/tutorial.html][openpyxl の説明]] ）。 =openpyxl= で作っただけのファイルには、その値がまだ入っていない。LibreOffice による再計算が補助に入っているのは、この穴を埋めるためと考えると分かりやすい。
 
 ** DONE Git履歴の書き換えで肝を冷やした話 ── filter-repoとClaudeで760コミットのメッセージを直す :Git:Claude_Code:filter_repo:
 CLOSED: [2026-08-09 Sun 13:36]
@@ -8723,6 +8789,8 @@ echo "       不要なら: git remote remove $REMOTE_NAME" >&2
     {{< /details	 >}}
 #+end_src
 
+（追記 2026-12-29） =git filter-repo= の安全装置についても書いておく。新しく clone したもの以外で実行すると、手元にしかない履歴を失わないように中断する。本文の =--force= は、この安全装置を外す指定だ。また、書き換えのあとは =origin= が削除される。元の履歴をうっかり混ぜ戻さないための仕掛けで、本文で =git remote add origin= をやり直しているのはこのためだ（ [[https://github.com/newren/git-filter-repo/blob/main/Documentation/git-filter-repo.txt][git filter-repo の説明]] ）。
+
 ** DONE org-capture 中に ox-hugo の記事をブラウザでプレビューできるようにした :Emacs:Ox_Hugo:Org_Capture:Markdown_Preview_Mode:
 CLOSED: [2026-08-11 Tue 09:55]
 :PROPERTIES:
@@ -8799,6 +8867,8 @@ markdown-preview--send-preview-to: Wrong type argument: number-or-marker-p, nil
   (with-eval-after-load 'org-capture
     (keymap-set org-capture-mode-map "C-c C-p" #'orgx-auto-hugo-preview-capture))
 #+end_src
+
+（追記 2026-12-29） このプレビューで見えるのは Markdown に変換した段階の姿で、Hugo のビルドは通っていない。Blowfish のショートコードやテーマの見た目は反映されないので、そこまで確かめたいときは =hugo server= で表示する。書いている途中の確認はこのキー、公開前の確認は =hugo server=、と使い分けるとよい。
 
 ** DONE dev-ai.el の Touch ID 二重認証エラーを直した話 :Emacs:auth_source:TouchID:aidermacs:
 CLOSED: [2026-08-15 Sat 17:01]
@@ -9016,6 +9086,9 @@ macOS 側の制約で、実装のロジックエラーというより「認証�
 を「必要になるまで呼ばない」設計に変えたことで解消した。GPG 経由の秘密情報
 アクセスを Emacs Lisp から扱う際は、呼び出し回数そのものがコスト（かつ
 macOS 側の制約でエラー要因）になり得る、という点は覚えておきたい。
+
+（追記 2026-12-29） 本文では「 =auth-source-backends= は呼ぶたびに =~/.authinfo.gpg= を再復号する」と説明したが、Emacs 31.1 の =auth-source.el= を読むと、少し違って見える。netrc 形式のファイルは、読み込んだ内容をメモリに（読みにくい形にして）保持し、ファイルの更新時刻が変わらなければ再利用する作りになっている。検索結果のキャッシュ（ =auth-source-do-cache= 、既定の期限は =auth-source-cache-expiry= の7200秒）もある。二回認証を求められた原因が本文の説明どおりだったかは、確かめ直していない。検索を一回にまとめて遅延させる直し方そのものは、呼び出しを減らす手として有効だ。
+
 ** DONE 「手札が多めのビクトリア」シリーズを読んだ :Reading:Web_Novel:なろう系小説:
 CLOSED: [2026-08-16 Sun 10:13]
 :PROPERTIES:
@@ -9260,6 +9333,8 @@ parser.add_argument(
 参考: narou_dl はなろう小説をEPUB化するPython製ツール。ソースは GitHub (ac1965) で公開。
 #+end_quote
 
+（追記 2026-12-29） この落とし穴は、新しい Python では黙って通らなくなる。CPython の 3.14 系の =argparse= は、 =--no-= で始まる名前を =BooleanOptionalAction= に渡すと =ValueError= を出す（ [[https://github.com/python/cpython/blob/3.14/Lib/argparse.py][3.14 の argparse.py]] ）。3.13 以前にはこの検査がないので、本文のような往復テストは引き続き役に立つ。
+
 ** DONE py2appバンドルの署名が壊れる不具合を追いかけた顛末   :macOS:py2app:codesign:Python:
 CLOSED: [2026-08-23 Sun 10:29]
 :PROPERTIES:
@@ -9382,6 +9457,8 @@ py2app(というよりmacholibのMach-O書き換え処理)の落とし穴だっ�
 {{<figure src="screenshot_narou-dl.png" width="50%" height="50%">}}
 #+end_export
 
+（追記 2026-12-29） 署名まわりの道具についての注意を一つ。 =codesign= の =--deep= は、macOS 13.0 以降、署名の用途では非推奨になっている（ =man codesign= ）。中に入っている全部へ同じ指定が一律に適用されるので、意図と違う結果になりやすい。検証（ =--verify --deep --strict= ）で使う分には別の話だが、署名し直すときは、内側のファイルから順に一つずつ署名するほうが追いやすい。
+
 ** DONE PDF化のつづき、Chromiumに全部任せることにした :narou_dl:Playwright:Chromium:PDF:
 CLOSED: [2026-08-23 Sun 13:08]
 :PROPERTIES:
@@ -9469,6 +9546,9 @@ pipでのインストールに続けて =playwright install chromium= を実行�
 286話ある大作で、生成されたPDFは9586ページになった。これだけの規模でも
 最初から最後まで落ちずに変換できたのを見て、地に足の着いた設計に
 なったという手応えを感じた。
+
+（追記 2026-12-29） Playwright の =page.pdf= には =prefer_css_page_size= という指定がある。CSS の =@page= で宣言した判型を、引数の =width= ・ =height= ・ =format= より優先させるもので、既定は =false= だ（ [[https://playwright.dev/python/docs/api/class-page][Playwright の説明]] ）。「EPUB 側の指定を尊重する」という本文の方針には、この指定が関わる。
+
 ** DONE gh auth login が効かないと思ったら GITHUB_TOKEN に邪魔されていた話 :GitHub_CLI:Git:Shell:Authentication:
 CLOSED: [2026-09-13 Sun 09:41]
 :PROPERTIES:
@@ -9641,6 +9721,8 @@ GitHub 側のリソース(リポジトリ本体・PR・Issue・Actions)の作成
 
 （追記 2026-12-29）本文では「ファイングレイン PAT には必ず有効期限が設定される」と書いたが、これは正確ではなかった。2024年10月から、[[https://github.blog/changelog/2024-10-18-new-pat-rotation-policies-preview-and-optional-expiration-for-fine-grained-pats/][有効期限なしのファイングレイン PAT も作れる]]ようになっている。ただし組織や Enterprise のリソースを扱うトークンは、既定のポリシーで366日以内に制限される（管理者が変更できる）。
 
+（追記 2026-12-29） 優先順位も補っておく。github.com 向けのコマンドでは =GH_TOKEN= 、 =GITHUB_TOKEN= の順に読まれ、どちらも保存済みの認証情報より優先される（ [[https://cli.github.com/manual/gh_help_environment][gh の環境変数の説明]] ）。 =GITHUB_TOKEN= を消したのに状況が変わらないときは、 =GH_TOKEN= が残っていないかも見る。
+
 ** DONE dotfilesのGitHub操作スクリプトを gh 認証に寄せた :GitHub_CLI:zsh:dotfiles:認証:セキュリティ:
 CLOSED: [2026-09-13 Sun 11:25]
 :PROPERTIES:
@@ -9761,6 +9843,9 @@ echo '{"url":"abc"}' | jq '. as $item | (["x","abc","y"] | index($item.url))'
 最後にひとつ、運用面での学びを書いておく。手元の dotfiles は =~/.local/bin/= にシンボリックリンクを張る運用ではなく、 =dotfiles.zsh deploy= というコマンドでリポジトリから =$HOME= へファイルを同期する運用になっている。そのため、リポジトリ側のスクリプトを直しただけでは =$HOME= 上の実行ファイルには反映されない。
 
 最初のテストで「あれ、直したはずなのに GITHUB_TOKEN のエラーがまだ出る」と一瞬混乱した。原因は単純で、 =~/.local/bin/hub-repos.sh= が更新前の内容のまま残っていただけだった。 =./dotfiles.zsh deploy -n= でドライラン確認してから実際に deploy する、という手順を徹底することで解決した。地味だが、実行ファイルの実体がどこにあるかを見失うと、直したはずのバグがいつまでも直らないように見えてしまう、という良い教訓になった。
+
+（追記 2026-12-29） =gh api --paginate= は、ページごとに別々の JSON 配列（またはオブジェクト）を出力する。全ページを一つの配列にまとめて扱いたいときは =--slurp= を付けると、外側の配列に包んで返してくれる（ [[https://cli.github.com/manual/gh_api][gh api の説明]] ）。 =jq= で件数を数えたり差分を取ったりする前に、どちらの形で受けているかを確かめておくと安全だ。
+
 ** DONE ブログの公開をGitHub Actionsに移したら、10年前のDNSの古傷が出てきた話 :Hugo:GitHubPages:Cloudflare:DNS:Ox_Hugo:Deploy:
 CLOSED: [2026-09-21 Mon 14:27]
 :PROPERTIES:
@@ -9883,6 +9968,8 @@ flarectl dns create --zone=ty07.net --name=www --type=CNAME --content=ac1965.git
 作業に使った一時的なAPIトークンは、当然だけど用が済んだらすぐに失効させておいた。
 
 （追記 2026-12-29）その後、Blowfish は Hugo Modules で読み込む形（v3.11.0）に切り替え、CI の Hugo は =0.170.1= に固定している。本文の =0.165.0= と対応範囲は、移行当時の値だ。
+
+（追記 2026-12-29） 裸のドメインには、IPv6 用の AAAA レコードも設定できる。GitHub Pages の値は =2606:50c0:8000::153= 、 =2606:50c0:8001::153= 、 =2606:50c0:8002::153= 、 =2606:50c0:8003::153= で、GitHub は AAAA を使う場合も A レコードを併せて置くことを勧めている（ [[https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site][GitHub のドキュメント]] ）。
 
 ** DONE pushは成功したのにサイトが更新されない、を追いかけたら二重の教訓が出てきた :Hugo:GitHubActions:Ox_Hugo:Deploy:
 CLOSED: [2026-09-21 Mon 17:10]
@@ -10049,6 +10136,9 @@ pushが「転送」の成功でしかなく、その先のビルドとデプロ�
 同じ =\{</details>}}= という中括弧の抜けが、記事本文（生成物）とorgソースの両方に別々に存在していた点が今回は一番の学びだった。ox-hugoのような「ソースから生成物を作る」パイプラインでは、目の前のエラーが出ている場所（生成物）を直しただけで満足せず、そのソースまで遡って直したかを確認しないと、同じ不具合が何度でも復活する。
 
 もうひとつは、pushの成功とデプロイの成功が別レイヤーの話だという当たり前のことを、CIを挟む構成に変えた直後は忘れがちだという点だ。ローカルで一度も試さずpushする以上、ビルドが壊れているかどうかはCIが教えてくれるまで分からない。手元でCIと同じビルドコマンドを先に走らせておくのと、push後にその結果まで見届けておくのと、両方を仕組みにしておくくらいがちょうどいいのだと思う。
+
+（追記 2026-12-29） =gh run watch= には制限がある。ファイングレインの個人アクセストークンで認証している場合は使えない（ [[https://cli.github.com/manual/gh_run_watch][gh run watch の説明]] ）。前に書いた =GITHUB_TOKEN= の件のように、環境変数にそのトークンが入っていると、 =push-and-watch.sh= の監視の段階で失敗するはずだ。 =gh auth status= で、どの認証情報が使われているかを確かめておきたい。
+
 ** DONE AIエージェントと一緒に、攻撃側/防御側のセキュリティツールを作った遅めの夏休み :PownForge:RiskForge:AIエージェント:AGENTS_md:セキュリティ:
 CLOSED: [2026-09-25 Fri 16:30]
 :PROPERTIES:
@@ -10252,6 +10342,9 @@ Vulhubの実チェックアウトを対象にlog4j（CVE-2021-44228）で実機
 初めて表に出てきた。AGENTS.mdでスコープや連携範囲をどれだけ厳密に
 縛っても、その内側で「ちゃんと動いているか」は結局実機で確認する
 しかない、というのが今回の夏休み工作の実感だった。
+
+（追記 2026-12-29） =AGENTS.md= を置くだけでは、読まれるとは限らない点を補っておく。Claude Code の今の版は、作業ディレクトリとその上に =CLAUDE.md= や =CLAUDE.local.md= が無いときに =AGENTS.md= を読む。どこかにあると、既定では =CLAUDE.md= だけが読まれる（ [[https://code.claude.com/docs/en/memory][Claude Code の説明]] ）。両方を効かせたいときは、 =CLAUDE.md= から =@AGENTS.md= で取り込むか、設定を変える。守らせたい決まりは、実際に読み込まれているかまで確かめたい。
+
 ** DONE 肺がんの病理診断結果 :医療:呼吸器:メモ:闘病記:
 CLOSED: [2026-09-25 Fri 20:03]
 :PROPERTIES:
@@ -10327,6 +10420,9 @@ No metastasis, pN0
 診察の際に受け取ったメモには、ステージIBであることに加えて、5年生存率85%程度であること、再発予防の術後薬物療法について(薬剤名は判読しづらく、正確な名称は確認中)、その治療による上乗せ効果が5〜8%程度と説明された。要は、再発防止策をとるには今投薬しているリスクを考慮するととらない方がいいということなのだろう。
 
 今後、術後治療の方針が決まれば、また追記していきたい。
+
+（追記 2026-12-29） 病期や治療、生存率の一般的な情報は、国立がん研究センターがん情報サービスの[[https://ganjoho.jp/public/cancer/lung/index.html][肺がんのページ]]にまとまっている。上の一般知識は AI にまとめてもらったものなので、確かめるときはこうした公的な情報と主治医の説明を優先する。
+
 ** DONE 自分像を見る :Blog:AI:自己分析:
 CLOSED: [2026-09-26 Sat 22:35]
 :PROPERTIES:
@@ -10766,6 +10862,8 @@ obsolete な =Bcatch= と =Bcondition_case= は、この =internal_catch= と =i
 
 このあたりは、また気が向いたら掘ってみることにする。
 
+（追記 2026-12-29） upstream の様子も見ておいた。読んだ時点（ =2743882114c= ）から2026年12月24日の =6e3df2a4b3e= までの =src/eval.c= の変更に、 =SKIP_CONDITIONS= や =HANDLER_BIND= に触れるものは見当たらなかった。実行して再現を確かめ直したわけではない。報告するときは、 =M-x report-emacs-bug= を使うと、版やビルドの情報が自動で付く。
+
 ** DONE deploy.sh から push-and-watch.sh までの公開手順を読み解く :Hugo:Git:Deploy:
 CLOSED: [2026-10-11 Sun 18:23]
 :PROPERTIES:
@@ -10856,6 +10954,8 @@ flowchart LR
 *** 読んでいない部分
 
  =gen-commit-msg.sh= は 271 行ある。この記事では、ロックファイルによる排他などの後半部分は読んでいない。
+
+（追記 2026-12-29） 監視の段階には前提が一つある。 =gh run watch= は、ファイングレインの個人アクセストークンで認証していると使えない（ [[https://cli.github.com/manual/gh_run_watch][gh run watch の説明]] ）。 =GITHUB_TOKEN= を環境変数に入れているシェルから実行すると、push は通っても監視で止まるはずなので、 =gh auth status= で使われる認証情報を確かめておく。
 
 ** DONE 通常起動の Emacs だけ dark テーマの背景が崩れた話 :Emacs:Nano_Theme:Debug:
 CLOSED: [2026-10-12 Mon 07:48]
@@ -10957,6 +11057,9 @@ fbm=dark default bg="#2E3440" fg="#ECEFF4" enabled=(nano)
 - 最初の仮説(フレームの色パラメータ)は、原因の一部しか押さえていなかった。
 - 起動順序によって結果が変わる問題は、実際に起動して値を取ると、どの値が食い違っているかが一目で分かる。
 - 今回の食い違いは、フレームの色ではなく ~default~ フェイスにあった。
+
+（追記 2026-12-29） 直接の書き込みが残った理由を、Emacs の説明で補う。 =set-face-attribute= は、FRAME に =nil= を渡すと、今あるすべてのフレームと、これから作るフレームの既定の両方を書き換える。この指定はフェイスの定義（face spec）より優先され、関数の説明には主に内部で使うためのものだと書かれている（Emacs 31.1 の =faces.el= ）。だから、一度 light の色を直接書き込むと、テーマ側を切り替えても自然には戻らず、同じ方法で戻すか =unspecified= にする必要がある。
+
 ** DONE PHPはまだ現役だった? 脆弱性ニュースと置き換え候補をAIに聞いてみた :PHP:Security:TypeScript:Go:Rust:Elixir:WebAssembly:AI:
 CLOSED: [2026-10-22 Thu 22:40]
 :PROPERTIES:
@@ -11081,6 +11184,7 @@ PHPとの違いは、次のようにまとめられている。
 - 2024年に兆候が見つかっていたこと、対応の停滞を組織の失敗と認めたことは、[[https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/][PHP Foundation の説明]]のとおり。
 - 開発経験の割合は、[[https://survey.stackoverflow.co/2026/technology][Stack Overflow の2026年の調査]]の数字と一致する。
 - ENISA の呼びかけは確認していない。
+- 8.2 系のセキュリティ対応は2026年12月31日で終わる（ [[https://www.php.net/supported-versions.php][サポート中の版の一覧]] ）。8.2 を使っているなら、更新ではなく 8.3 以降への移行を考える時期だ。
 - その後、2026年12月17日に 8.5.14・8.4.29・8.3.38・8.2.37 のセキュリティ修正版が出ている。更新するときは、本文の版ではなく最新版を確認してほしい。
 
 ** DONE サイバー攻撃を追う :track_cyberattack:cyberattack:
@@ -11230,6 +11334,9 @@ IDCフロンティアの事案では、侵入原因も流出なしの結論も�
 - [[https://www.jreast.co.jp/press/2026/20261009_ho02.pdf][東日本旅客鉄道: メールアドレス等の漏えい可能性について（2026-10-09、10-15更新）]]
 - [[https://www.bleepingcomputer.com/news/security/ransomware-attack-disrupts-japans-idcf-cloud-used-by-govt-clients/][BleepingComputer: Ransomware attack disrupts Japan's IDCF Cloud]]
 - [[https://scan.netsecurity.ne.jp/article/2026/10/13/56428.html][ScanNetSecurity: JPCERT/CC注意喚起（2026-10-13）]]
+
+（追記 2026-12-29） 表に出てくる KEV は、CISA が「実際に悪用されている」と確認した脆弱性の[[https://www.cisa.gov/known-exploited-vulnerabilities-catalog][カタログ]]だ。載ったことは悪用があるという事実を示すが、自分の環境が狙われているかや、どの攻撃者が使っているかまでは示さない。台帳に入れるときは、「悪用の事実」と「帰属」を別の主張として分けておくと混ざらない。
+
 ** DONE iCloud のカスタムドメインを mbsync と mu4e で読み書きする :Emacs:mu4e:mbsync:iCloud:gpg:
 CLOSED: [2026-12-09 Wed 22:52]
 :PROPERTIES:
@@ -11439,6 +11546,9 @@ mu4e の既定は、控えを =Sent Messages= に保存する動きで、画面�
 - ty07 は受信専用の同期なので、送った控えはこの Mac の =Sent Messages= にしか残らず、iCloud には上がらない。
 - 時間切れ（初回の取得）と =Client host rejected= の原因は、調べていない。
 - 設定は、[[https://github.com/ac1965/.emacs.d][ac1965/.emacs.d]] の =org/personal.org= にある。受信の =~/.mbsyncrc= は、リポジトリの管理外だ。
+
+（追記 2026-12-29） Apple が公開している[[https://support.apple.com/en-us/102525][iCloud メールのサーバー設定]]も、IMAP は =imap.mail.me.com= の993番（SSL）、SMTP は =smtp.mail.me.com= の587番（STARTTLS か TLS）で、どちらもアプリ用パスワードを使う。ユーザー名の扱いは二つで違い、SMTP はメールアドレス全体、IMAP は通常 @ より前の部分で、つながらなければ全体を試す、と案内されている。これは =@icloud.com= を例にした説明なので、カスタムドメインでは本文の設定のように、実際につながる形を確かめるのがよい。
+
 ** DONE マイナンバーは「漏れない」より「漏れても使えない」で考える :MyNumber:Security:Privacy:
 CLOSED: [2026-12-27 Sun 10:51]
 :PROPERTIES:
