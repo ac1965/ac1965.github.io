@@ -9,13 +9,14 @@ OUTDIR       ?= content/post
 PYTHON       ?= python3
 DEPLOY_FLAGS ?=
 
-.PHONY: verify verify-export verify-build help deps update-check update-config update-blowfish update-hugo update check clean-content
+.PHONY: verify verify-export export verify-build help deps update-check update-config update-blowfish update-hugo update check clean-content
 
 .DEFAULT_GOAL := help
 
 help:
 	@echo "利用可能なターゲット:"
 	@echo "  make verify          - $(ORG_FILE) を検査し、HEAD より増えた指摘があれば失敗する（ox-hugo の前）"
+	@echo "  make export          - verify のあと、ox-hugo を batch で実行して $(OUTDIR) へ書き出す"
 	@echo "  make verify-export   - .git/ の中へ試しに書き出し、ox-hugo のエラーを調べる（verify に含む）"
 	@echo "  make verify-build    - ox-hugo の後に Hugo ビルドと画像の参照切れを確認する"
 	@echo "  make deps            - hugo/go/git/rsync/zsh の有無を確認する"
@@ -54,28 +55,43 @@ verify:
 	$(MAKE) -s verify-export || fail=1; \
 	test $$fail -eq 0 && echo "verify: ok"
 
+# ox-hugo を Emacs の batch モードで実行する。
+# LANG は en_US.UTF-8 にする。ja_JP だと ox-hugo が日本語の行をつなげて
+# 1 行にするため、Emacs の画面で書き出した結果と変わる。
+# 普段の Emacs の設定は読み込まないので、書き出しに影響する設定を加えたときは
+# ここにも反映する。
+STRAIGHT_BUILD ?= $(patsubst %/ox-hugo,%,$(lastword $(sort $(wildcard $(HOME)/.cache/emacs/straight/build-*/ox-hugo))))
+OX_HUGO_EMACS  := env -u LANGUAGE LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 emacs -Q --batch \
+	-L "$(STRAIGHT_BUILD)/ox-hugo" -L "$(STRAIGHT_BUILD)/tomelr" -l ox-hugo
+ox_hugo_export  = $(OX_HUGO_EMACS) --eval '(progn (prefer-coding-system (quote utf-8)) (setq org-id-locations-file (expand-file-name "$(1)")) (find-file "$(2)") (org-hugo-export-wim-to-md :all-subtrees))'
+CHECK_OX_HUGO   = for lib in ox-hugo tomelr; do \
+	test -d "$(STRAIGHT_BUILD)/$$lib" || { echo "$$lib がありません: $(STRAIGHT_BUILD)" >&2; exit 2; }; \
+	done
+
 # ox-hugo にチェック専用の機能はないので、$(VERIFY_EXPORT) へ全記事を書き出して
 # エラー（解決できないリンクなど）が出ないかを調べる。content/ は変えない。
-# 普段の Emacs の設定は読み込まないので、出力の中身は比べない。
 # 書き出し先は使い回し、次の実行で上書きする。
-STRAIGHT_BUILD ?= $(patsubst %/ox-hugo,%,$(lastword $(sort $(wildcard $(HOME)/.cache/emacs/straight/build-*/ox-hugo))))
 VERIFY_EXPORT  := .git/verify-export
+EXPORT_LOG     := .git/export.log
 
 verify-export:
-	@for lib in ox-hugo tomelr; do \
-		test -d "$(STRAIGHT_BUILD)/$$lib" || { echo "$$lib がありません: $(STRAIGHT_BUILD)" >&2; exit 2; }; \
-	done
+	@$(CHECK_OX_HUGO)
 	@mkdir -p $(VERIFY_EXPORT) && cp $(ORG_FILE) $(VERIFY_EXPORT)/all-posts.org && cp -R assets static $(VERIFY_EXPORT)/
-	@cd $(VERIFY_EXPORT) && emacs -Q --batch -L "$(STRAIGHT_BUILD)/ox-hugo" -L "$(STRAIGHT_BUILD)/tomelr" -l ox-hugo \
-		--eval '(progn (setq org-id-locations-file (expand-file-name "org-id-locations")) (find-file "all-posts.org") (org-hugo-export-wim-to-md :all-subtrees))' >log 2>&1 \
+	@cd $(VERIFY_EXPORT) && $(call ox_hugo_export,org-id-locations,all-posts.org) >log 2>&1 \
 		|| { echo "[export] 書き出しに失敗しました（全文: $(VERIFY_EXPORT)/log）:"; grep -m1 '^Error:' log | cut -c1-300; exit 1; }
+
+# 検証してから、全記事を $(OUTDIR) へ書き出す。全記事の lastmod が更新される。
+export: verify
+	@$(call ox_hugo_export,.git/org-id-locations,$(ORG_FILE)) >$(EXPORT_LOG) 2>&1 \
+		|| { echo "[export] 書き出しに失敗しました（全文: $(EXPORT_LOG)）:"; grep -m1 '^Error:' $(EXPORT_LOG) | cut -c1-300; exit 1; }
+	@grep -m1 'Exported' $(EXPORT_LOG)
 
 # ox-hugo で書き出した後の検証。deploy.sh の中の prepare-content.sh は content/ を
 # 更新する。Hugo の出力は一時ディレクトリに作り、public/ は書き換えない。
 # CHECK_IMAGES=1 で、出力した HTML の画像の参照切れも調べる。
 verify-build: verify
 	@test -z "$$(git status --porcelain -- $(ORG_FILE))" -o -n "$$(find $(OUTDIR) -name index.md -newer $(ORG_FILE) | head -1)" \
-		|| { echo "$(ORG_FILE) を直したあと、書き出されていません。ox-hugo で書き出してください" >&2; exit 1; }
+		|| { echo "$(ORG_FILE) を直したあと、書き出されていません。make export を実行してください" >&2; exit 1; }
 	CHECK_IMAGES=1 ./deploy.sh $(DEPLOY_FLAGS)
 
 ## --- 依存ツールの確認 -------------------------------------------------

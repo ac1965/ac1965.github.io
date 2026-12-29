@@ -32,7 +32,7 @@
 次の順に進めます。失敗した段階があれば、そこで止めて報告します。
 
 ```text
-素材 → 1. 記事生成 → 2. 検証（make verify） → 3. ox-hugo で書き出し
+素材 → 1. 記事生成 → 2. 検証（make verify） → 3. make export
      → 4. ビルド確認（make verify-build） → 5. 表示確認 → 6. commit / push
 ```
 
@@ -40,12 +40,13 @@
 |------|------|------|--------------|
 | 1. 記事生成 | エージェント | 下記「記事生成ルール」に従い、`all-posts.org` の `* blog` 直下に追加します | — |
 | 2. 検証 | エージェント | `make verify` | `verify: ok` |
-| 3. 書き出し | 人（Emacs） | `C-c C-e H H`（記事だけ）または `C-c C-e H A`（全体） | `content/post/<slug>/index.md` が更新される |
+| 3. 書き出し | エージェント | `make export`（人は Emacs の `C-c C-e H H` / `H A` でもできます） | `content/post/<slug>/index.md` が更新される |
 | 4. ビルド確認 | エージェント | `make verify-build` | 終了コード 0 |
 | 5. 表示確認 | 人 | `hugo server --buildDrafts --disableFastRender`（http://localhost:1313） | 画像と表示に問題がない |
 | 6. commit / push | 指示があったときだけ | `all-posts.org` と `content/` をコミットします | push 後、GitHub Actions が成功する |
 
-- エージェントは通常 Emacs で書き出しを操作できません。段階 3 は人に依頼します。
+- `make export` は、Emacs を画面なしで動かして全記事を書き出します。全記事の
+  `lastmod` が更新されます。
 - 保存時に自動で書き出す設定があれば、段階 3 の手動操作は不要です。
   新規記事は org-capture のテンプレート `b` からも作れます。
 - Hugo のビルドが成功しても、画像の参照切れは分かりません。`make verify-build` は
@@ -118,7 +119,7 @@
 
 試し書き出しは、全記事を `.git/verify-export/` に書き出します。`content/` は
 変えません。普段の Emacs の設定は読み込まないので、出力の中身は段階 3 の
-書き出しと同じとは限りません。段階 3 の代わりにはしないでください。
+書き出しと同じとは限りません。`content/` を更新するのは段階 3 です。
 ox-hugo は `~/.cache/emacs/straight/build-*` のものを使います。場所を変える
 ときは `make verify STRAIGHT_BUILD=<ディレクトリ>` とします。
 
@@ -189,6 +190,7 @@ ox-hugo は `~/.cache/emacs/straight/build-*` のものを使います。場所�
 
 ```bash
 make verify                                     # 記事の検証（書き出しの前）
+make export                                     # 検証して content/ へ書き出し
 make verify-build                               # ビルド確認（書き出しの後）
 hugo server --buildDrafts --disableFastRender   # ローカル開発サーバ
 ./prepare-content.sh                            # 画像同期とカバー配置（./deploy.sh はビルド確認も行う）

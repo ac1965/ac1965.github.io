@@ -339,7 +339,7 @@ content/ （ox-hugo で生成。Git 管理下。直接編集しない）
 | 順 | 操作 | 内容 |
 | --- | --- | --- |
 | 1 | `make verify` | `all-posts.org` を検査します（書き出しの前） |
-| 2 | Emacs で書き出し | `content/` を更新します |
+| 2 | `make export` | `make verify` のあと、`content/` へ書き出します |
 | 3 | `make verify-build` | `make verify`、`./deploy.sh`（画像の同期と Hugo ビルド）、画像の参照切れの順に確認します |
 | 4 | `hugo server --buildDrafts --disableFastRender` | ブラウザで表示と画像を確認します |
 | 5 | ステージ → commit → push → CI の確認 | `main` への push で公開されます（[手順](#commitpushci-の確認)） |
@@ -354,6 +354,9 @@ content/ （ox-hugo で生成。Git 管理下。直接編集しない）
 最後の項目は、全記事を `.git/verify-export/` へ試しに書き出して調べます
 （`make verify-export` で単独でも実行できます）。`content/` は変えないので、
 公開前の書き出し（順 2）は別に必要です。
+
+`make export` は、Emacs を画面なしで動かして全記事を書き出すので、全記事の
+`lastmod` が更新されます。
 
 古い記事には指摘が残っているため、失敗にするのは **HEAD の内容より増えた指摘**
 だけです。そのため、記事はコミットする前に検証します。`.emacs.d` の場所を
@@ -399,6 +402,8 @@ gh run view --log-failed
 | 新規投稿作成 | `C-c c b` 相当 | org-capture で投稿作成（テンプレート `b`） |
 | サブツリー export | `C-c C-e H H` | 現在の subtree を export |
 | 全体 export | `C-c C-e H A` | Org ファイル全体を export |
+
+ターミナルからは `make export` で全体を書き出せます。
 
 保存時（または capture 確定時）に `org-hugo-export-wim-to-md` が自動実行される
 設定になっている場合は、手動の export は不要です。
