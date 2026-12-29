@@ -113,6 +113,13 @@
 | `.emacs.d/scripts/check_emphasis.py` | 効かない Org 強調記法 |
 | `org-lint`（Org 標準） | ドロワー、リンク、脚注、ブロックなどの Org の指摘 |
 | `grep` と `uniq` | `EXPORT_HUGO_BUNDLE` の重複 |
+| ox-hugo（`make verify-export`） | 試しに書き出して出るエラー（解決できないリンクなど） |
+
+試し書き出しは、全記事を `.git/verify-export/` に書き出します。`content/` は
+変えません。普段の Emacs の設定は読み込まないので、出力の中身は段階 3 の
+書き出しと同じとは限りません。段階 3 の代わりにはしないでください。
+ox-hugo は `~/.cache/emacs/straight/build-*` のものを使います。場所を変える
+ときは `make verify STRAIGHT_BUILD=<ディレクトリ>` とします。
 
 古い記事には指摘が残っているため、`make verify` は **HEAD の内容より増えた
 指摘** だけを失敗にします。コミット済みの内容は検査の基準になるので、記事は

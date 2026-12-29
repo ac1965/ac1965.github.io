@@ -9,13 +9,14 @@ OUTDIR       ?= content/post
 PYTHON       ?= python3
 DEPLOY_FLAGS ?=
 
-.PHONY: verify verify-build help deps update-check update-config update-blowfish update-hugo update check clean-content
+.PHONY: verify verify-export verify-build help deps update-check update-config update-blowfish update-hugo update check clean-content
 
 .DEFAULT_GOAL := help
 
 help:
 	@echo "利用可能なターゲット:"
 	@echo "  make verify          - $(ORG_FILE) を検査し、HEAD より増えた指摘があれば失敗する（ox-hugo の前）"
+	@echo "  make verify-export   - .git/ の中へ試しに書き出し、ox-hugo のエラーを調べる（verify に含む）"
 	@echo "  make verify-build    - ox-hugo の後に prepare-content.sh と Hugo ビルドで確認する"
 	@echo "  make deps            - hugo/go/git/rsync/zsh の有無を確認する"
 	@echo "  make update-check    - Hugo/Blowfishの最新版とテーマのmin/max・互換性を確認する（読み取りのみ）"
@@ -50,7 +51,24 @@ verify:
 	done; \
 	dup=$$(grep '^:EXPORT_HUGO_BUNDLE:' $(ORG_FILE) | sort | uniq -d); \
 	if [ -n "$$dup" ]; then echo "[bundle] 重複:"; printf '%s\n' "$$dup"; fail=1; fi; \
+	$(MAKE) -s verify-export || fail=1; \
 	test $$fail -eq 0 && echo "verify: ok"
+
+# ox-hugo にチェック専用の機能はないので、$(VERIFY_EXPORT) へ全記事を書き出して
+# エラー（解決できないリンクなど）が出ないかを調べる。content/ は変えない。
+# 普段の Emacs の設定は読み込まないので、出力の中身は比べない。
+# 書き出し先は使い回し、次の実行で上書きする。
+STRAIGHT_BUILD ?= $(patsubst %/ox-hugo,%,$(lastword $(sort $(wildcard $(HOME)/.cache/emacs/straight/build-*/ox-hugo))))
+VERIFY_EXPORT  := .git/verify-export
+
+verify-export:
+	@for lib in ox-hugo tomelr; do \
+		test -d "$(STRAIGHT_BUILD)/$$lib" || { echo "$$lib がありません: $(STRAIGHT_BUILD)" >&2; exit 2; }; \
+	done
+	@mkdir -p $(VERIFY_EXPORT) && cp $(ORG_FILE) $(VERIFY_EXPORT)/all-posts.org && cp -R assets static $(VERIFY_EXPORT)/
+	@cd $(VERIFY_EXPORT) && emacs -Q --batch -L "$(STRAIGHT_BUILD)/ox-hugo" -L "$(STRAIGHT_BUILD)/tomelr" -l ox-hugo \
+		--eval '(progn (setq org-id-locations-file (expand-file-name "org-id-locations")) (find-file "all-posts.org") (org-hugo-export-wim-to-md :all-subtrees))' >log 2>&1 \
+		|| { echo "[export] 書き出しに失敗しました（全文: $(VERIFY_EXPORT)/log）:"; grep -m1 '^Error:' log | cut -c1-300; exit 1; }
 
 # ox-hugo で書き出した後の検証。prepare-content.sh は content/ を更新する。
 # Hugo の出力はメモリ上に作り、public/ は書き換えない。

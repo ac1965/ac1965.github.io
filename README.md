@@ -349,6 +349,11 @@ content/ （ox-hugo で生成。Git 管理下。直接編集しない）
 - 効かない Org 強調記法（`~/.emacs.d/scripts/check_emphasis.py`）
 - Org の指摘（`org-lint`）
 - `EXPORT_HUGO_BUNDLE` の重複
+- ox-hugo の書き出しエラー（解決できないリンクなど）
+
+最後の項目は、全記事を `.git/verify-export/` へ試しに書き出して調べます
+（`make verify-export` で単独でも実行できます）。`content/` は変えないので、
+公開前の書き出し（順 2）は別に必要です。
 
 古い記事には指摘が残っているため、失敗にするのは **HEAD の内容より増えた指摘**
 だけです。そのため、記事はコミットする前に検証します。`.emacs.d` の場所を
