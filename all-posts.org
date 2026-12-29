@@ -4300,6 +4300,11 @@ Gartnerによると、2026年末までに世界の企業の80%以上がGenAI API
 
 引き続き、キャッチアップを続けていきたい。
 
+（追記 2026-12-29）本文で名前を挙げた予測の出どころを確認した。
+- Gartner の「80%以上」は、[[https://www.gartner.com/en/newsroom/press-releases/2023-10-11-gartner-says-more-than-80-percent-of-enterprises-will-have-used-generative-ai-apis-or-deployed-generative-ai-enabled-applications-by-2026][2023年10月のプレスリリース]]にある。対象は「生成AIの API やモデルを使う、または生成AI対応アプリを本番環境に導入した」企業だ。
+- Deloitte の「シリコンベースの労働力」は、[[https://www.deloitte.com/content/dam/insights/articles/2025/us188546_tt-26/pdf/DI_Tech-trends-2026.pdf][Tech Trends 2026]]の表現。
+- Forrester は[[https://www.forrester.com/blogs/predictions-2026-trust-privacy-how-genai-deepfakes-and-privacy-tech-will-affect-trust-globally/][2026年の予測]]で、ディープフェイクが一般化し、脅威が評判の毀損から直接の金銭目的の悪用へ移るとしている。あわせて、検知技術への支出が2026年に40%増えると予測している。
+
 ** DONE .emacs.d を Literate Configuration で管理する :Emacs:Org_Mode:Literate_Programming:Ox_Hugo:Claude_APIs:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 626C0EF7-AA23-4120-9251-E01A0CF78C4A
@@ -4389,7 +4394,7 @@ Emacs の設定は、放っておくと本当にカオスになってしまう�
 
 **** ブログ記事キャプチャテンプレート（Fix AN）
 
-=C-c c b= で新しい記事のスケルトンを作れるようにした。
+=org-capture= でテンプレート =b= を選ぶと、新しい記事のスケルトンを作れるようにした。
 
 ox-hugo のサブツリーエクスポートは =* blog= 直下にエントリがないと動かないので、テンプレートのターゲットは =(file+olp my:f:capture-blog-file "blog")= にしてある。
 
@@ -4397,7 +4402,7 @@ ox-hugo のサブツリーエクスポートは =* blog= 直下にエントリ�
 
 | プロパティ                 | 値                              |
 |--------------------------+---------------------------------|
-| =EXPORT_FILE_NAME=       | UUID（=org-id-new=）             |
+| =EXPORT_FILE_NAME=       | UUID（ =org-id-new= ）             |
 | =EXPORT_DATE=            | 現在時刻                         |
 | =EXPORT_HUGO_TAGS=       | インタラクティブ入力                |
 | =EXPORT_HUGO_CATEGORIES= | インタラクティブ入力                |
@@ -4405,36 +4410,19 @@ ox-hugo のサブツリーエクスポートは =* blog= 直下にエントリ�
 
 デフォルトの =blog.org= は実際には存在しないので、 =personal/ac1965.el= で =my:f:capture-blog-file= を =all-posts.org= にオーバーライドしている。これをやっておかないと、キャプチャ時に =org-find-olp: Heading not found= というエラーが出てしまう。
 
-**** 保存時に自動で ox-hugo エクスポート（Fix AO）
+**** キャプチャ確定時に自動で ox-hugo エクスポート（Fix AO）
 
-=orgx/orgx-auto-hugo.el= を追加して、 =all-posts.org= を保存したら =org-hugo-export-wim-to-md :all-subtrees= が自動で走るようにした。
+=orgx/orgx-auto-hugo.el= を追加して、 =all-posts.org= への =org-capture= が確定したら =org-hugo-export-wim-to-md :all-subtrees= が自動で走るようにした。
 
-=orgx-auto-tangle.el= と同じパターンで実装している。
+=orgx-auto-tangle.el= と同じパターンを基礎にしているが、トリガーは =after-save-hook= ではなく =org-capture-after-finalize-hook= に登録している。保存のたびに走ると、未完成のエントリが部分的にエクスポートされてしまうためだ。
 
-- *適格性述語* =orgx-auto-hugo--eligible-p= ： =file-truename= でシンボリックリンクも解決する
-- *ガードフラグ* =defvar-local orgx-auto-hugo--in-progress= ：ox-hugo が内部でバッファ保存を再トリガーして無限ループになるのを防ぐ
-- *ワーカー* =orgx-auto-hugo--maybe= ： =condition-case= 内で実行する
-- *フック登録* =orgx-auto-hugo--install-hook= ： =org-mode-hook= からバッファローカルに =after-save-hook= を設置する
+- *適格性述語* =orgx-auto-hugo--blog-capture-p= ： =org-capture-last-stored-marker= が指すバッファのファイル名を =file-truename= で解決し、 =my:f:capture-blog-file= と一致するか確認する。シンボリックリンクも正しく扱え、無関係なキャプチャ（Todo・Note・Journal など）では発火しない
+- *ガードフラグ* =orgx-auto-hugo--in-progress= ：ox-hugo が内部でバッファ保存を再トリガーして無限ループになるのを防ぐ
+- *ワーカー* =orgx-auto-hugo--on-capture-finalize= ：中断（ =C-c C-k= ）したときは =org-note-abort= を見てスキップし、確定（ =C-c C-c= ）したときだけ =condition-case= 内でエクスポートする
 
-これで「 =C-c c b= でスケルトン作成 → 書く → 保存」だけで Hugo へのエクスポートまで完結するようになった。この記事自体も、そのフローで書いている。
+これで「 =org-capture= でスケルトン作成 → 書く → =C-c C-c= で確定」だけで Hugo へのエクスポートまで完結するようになった。この記事自体も、そのフローで書いている。
 
-#+begin_export HUGO
-{{< alert >}}
-訂正点：
-orgx/orgx-auto-hugo.el を追加して、all-posts.org への org-capture が確定したら org-hugo-export-wim-to-md :all-subtrees が自動で走るようにした。
-orgx-auto-tangle.el と同じパターンを基礎としているが、トリガーは after-save-hook ではなく org-capture-after-finalize-hook に登録している。保存のたびに走ると、未完成のエントリが部分的にエクスポートされてしまうためだ。
-{{< /alert >}}
-
-{{< alert >}}
-実装の要素：
-orgx-auto-hugo--blog-capture-p: org-capture-last-stored-marker が指すバッファのファイル名を file-truename で解決し、my:f:capture-blog-file と一致するか確認する。シンボリックリンクも正しく処理され、無関係なキャプチャ（Todo・Note・Journal など）では発火しない。
-ガードフラグ defvar orgx-auto-hugo--in-progress: ox-hugo が内部でバッファ保存を再トリガーして無限ループになるのを防ぐ。
-ワーカー orgx-auto-hugo--on-capture-finalize: org-capture-after-finalize-hook に登録。中断（C-c C-k）時は org-note-abort を見てスキップし、確定（C-c C-c）時のみ condition-case 内でエクスポートを実行する。
-
-org-capture でブログ用テンプレート（キー b）を選択してスケルトン作成 → 書く → C-c C-c で確定するだけで Hugo へのエクスポートまで完結するようになった。この記事もそのフローで書いている。
-「C-c c b でスケルトン作成」→「org-capture でテンプレート b を選択してスケルトン作成」。C-c c というキーシーケンスは設定されておらず、org-capture は ui-leader-o-map 経由で起動する。
-{{< /alert >}}
-#+end_export
+（追記 2026-12-29）本文の後ろに置いていた「訂正点」を本文へ反映し、食い違っていた「保存時に自動エクスポート」と =C-c c b= の記述を直した。
 
 *** まとめ
 
@@ -4463,7 +4451,7 @@ Literate Configuration ＋ 階層アーキテクチャは、最初に組み上�
 
 最近は Emacs の設定まわりや、AI / LLM 関連の話題が多くなってきた。興味が生成AI絡みのことに向くようになってきたので、自然とそちらに引っ張られている感じ。技術トレンドは移り変わりが速いので、自分の中で整理する意味でも、こうして書いておくのは悪くないと思っている。書きながら考えがまとまることも、わりとある。
 
-ちなみに今のワークフローは、Emacs の Org-mode でざっくり書いて、ox-hugo で変換して Hugo でビルドする構成。保存すれば自動でエクスポートされるようになったので、だいぶ楽になった。以前は「書く気はあるのに、投稿するまでの手順が面倒」ということがあったけれど、今はそのあたりのフリクションがほとんどなくなっている。
+ちなみに今のワークフローは、Emacs の Org-mode でざっくり書いて、ox-hugo で変換して Hugo でビルドする構成。キャプチャを確定すれば自動でエクスポートされるようになったので、だいぶ楽になった。以前は「書く気はあるのに、投稿するまでの手順が面倒」ということがあったけれど、今はそのあたりのフリクションがほとんどなくなっている。
 
 細々とでも続いているのは、自分のためのメモとして機能しているからだと思う。数年前に書いた設定を見返して「あー、こんなことをやっていたな」となるのが、意外と悪くない。誰かの役に立てばそれはそれで嬉しいけれど、まずは自分のための場所として、これからものんびり続けていくつもり。
 
@@ -4559,6 +4547,8 @@ macOS デスクトップアプリ版の Claude で、たまにチャット入力
 
 気になる人向けに、仕組みをもう少し詳しく書いておく。
 
+（追記 2026-12-29）原因のうち、WebKit の不具合として確認できたのは「Safari は =compositionend= を、確定に使った Enter の =keydown= より先に発火する」という順序の違いだ（[[https://bugs.webkit.org/show_bug.cgi?id=165004][WebKit Bug 165004]]）。前半で「イベントの取りこぼし」と書いたが、正しくはこの順序の問題で、下の「仕組みの詳細」の「確定直後の猶予期間」がその対策にあたる。
+
 #+begin_export HUGO
 {{<details "仕組みの詳細">}}
 このスクリプトは、Safari版claude.aiのDOMにJavaScriptを注入して、ブラウザ標準のEnterキー処理を「横取り」する方式。claude.ai本体のページ実装は一切いじらず、ブラウザ拡張機能側でイベントを先に受け取ってキャンセルしているだけだ。
@@ -4610,6 +4600,8 @@ Emacs 31 の最初のプリテスト版（ =emacs-31.0.90= ）が公開された
 | master   |  32.0.50 | 開発の最先端。31 の機能をすべて含む |
 
 つまり *2026年7月時点で Emacs 31.1 はまだ正式リリースされていない* 。
+
+（追記 2026-12-29）その後、 [[https://ftp.gnu.org/gnu/emacs/][Emacs 31.1]] は2026年8月24日に公開された。以下の本文は、プリテスト版の時点の内容だ。本文で挙げた主な機能は、31.1 の =etc/NEWS= （ [[https://www.gnu.org/software/emacs/news/NEWS.31.1][NEWS.31.1]] ）にも載っている。例外は =timeout.el= で、NEWS には記載がなく、31.1 のソースの =lisp/emacs-lisp/timeout.el= で存在を確認した。
 ただし、master ブランチを自分でビルドしている人なら、
 31 の新機能はすべて手元で今すぐ試せる。
 
@@ -4887,7 +4879,7 @@ Emacs には昔から =hideshow= という「関数を折りたたむ」機能�
 
 | 変更点                                | どう困るか                                     |
 |--------------------------------------+----------------------------------------------|
-| =if-let= / =when-let= が非推奨に       | 末尾に =*= が付いた形（=if-let*=）に書き換えが必要  |
+| =if-let= / =when-let= が非推奨に       | 末尾に =*= が付いた形（ =if-let*= ）に書き換えが必要  |
 | ts-mode のインデント設定の変数名が変わった | 独自に設定していると効かなくなる                   |
 | Pcase の入れ子バッククォートが使えない     | =pcase= を凝った使い方をしていると壊れる           |
 | 文字列の書き換え制限が厳しくなった         | リテラル文字列を破壊的に変更するコードがエラーに      |
@@ -5033,7 +5025,7 @@ Mach IPCの根幹は「すべてはポートへのメッセージ送信である
 空間」というテーブルに引かせて、初めて実オブジェクトのポインタが手に
 入る。
 
-これがどういう意味を持つかというと、*他人のポート番号を知っていても、
+これがどういう意味を持つかというと、 *他人のポート番号を知っていても、
 それだけでは何もできない* ということだ。番号が指すテーブルは常に
 「自分の空間」なので、他タスクの空間を覗く経路がAPIレベルで存在しない。
 UNIXのファイルディスクリプタと似ているようで、「送信権」「受信権」を
@@ -5126,7 +5118,7 @@ Hurd側の対応も追ってみたら、ファイルシステム翻訳者(ext2fs
 カーネル側ではなく、Hurd側の *translator* という仕組みだった。
 
 translatorというのは平たく言うと「ファイルシステムのノード1つ1つに、
-好きなユーザ空間サーバを貼り付けられる」機構だ。`settrans`コマンド
+好きなユーザ空間サーバを貼り付けられる」機構だ。 ~settrans~ コマンド
 一発で、あるディレクトリの正体を任意のプログラムにすり替えられる。
 2005年前後にFUSEが登場したときに「これは便利だ」と持て囃されたけど、
 Hurdはその発想をずっと早く、しかもマウントポイント単位の局所的な話
@@ -5145,15 +5137,14 @@ Linux kernel sources, initially version 2.2.12 of Linux."
 つまり中身は文字通り、 *Linux 2.2.12のTCP/IPスタックをほぼそのまま移植したもの* だ。
 ~pfinet/linux-src/net/{core,ipv4,ethernet}~ という
 ディレクトリがまるごと存在していて、外側の ~socket-ops.c~ ・ ~io-ops.c~
-がHurdのRPC作法(`io_read`/`io_write`、`socket_create`など)を実装し、
-内側でそのままLinuxのソケットコードを叩く、という二層構造。前段で
-書いた「translatorは`memory_object`の発想の応用である」という話で
-言うと、pfinetは「ネットワークスタックという巨大な機能ブロックを丸ごと
+がHurdのRPC作法( ~io_read~ / ~io_write~ 、 ~socket_create~ など)を実装し、
+内側でそのままLinuxのソケットコードを叩く、という二層構造。「translatorは ~memory_object~ の発想の応用である」という
+見方で言うと、pfinetは「ネットワークスタックという巨大な機能ブロックを丸ごと
 ユーザ空間サーバに閉じ込めた」かなり極端な例だったんだと思う。
 カーネルはネットワークのことを一切知らない。
 
 当時は結局、自分でtranslatorを書くところまでは至らず、読むだけで
-終わった。`trivfs`まわりの作法(`trivfs_S_dir_lookup`のあたり)を
+終わった。 ~trivfs~ まわりの作法( ~trivfs_S_dir_lookup~ のあたり)を
 理解しようとしたところで力尽きた記憶がある。それでも、25年経って
 また同じコードの子孫を読み返すことになるとは思っていなかったので、
 不思議な巡り合わせだった。
@@ -5383,7 +5374,7 @@ CLOSED: [2026-07-25 Sat 10:09]
 
 *** keyboxdとSQLite、そしてGnuPG 2.5系という沼
 
-調べていくと、GnuPGは2.4系くらいから公開鍵の管理を =keyboxd= というデーモン経由でSQLiteバックエンド(=pubring.db=)に持たせる方式に移行しつつある。自分の環境は =brew list --versions gnupg= で確認したところ =2.5.21= 。これはdevel版ではなく、Homebrew-coreが配布している現行の安定版らしい（GnuPGは2025年にバージョニング体系を変えていて、2.5.x系列がメインラインになっている）。
+調べていくと、GnuPGは2.4系くらいから公開鍵の管理を =keyboxd= というデーモン経由でSQLiteバックエンド(=pubring.db=)に持たせる方式に移行しつつある。自分の環境は =brew list --versions gnupg= で確認したところ =2.5.21= 。これはdevel版ではなく、Homebrew-coreが配布している現行の安定版らしい（GnuPGは2025年12月の2.5.16で2.5.x系列を安定版と宣言していて、これがメインラインになっている）。
 
 一つずつ潰していった。
 
@@ -5508,7 +5499,7 @@ If a password entry is found but is not "owned" by the pinentry-touchid program 
 
 同じ沼にハマった人の参考になれば。
 
-** DONE 深追いしたら3ヶ月前の全記事画像消失にたどり着いた話 :Hugo:Git:Ox_Hugo:Deploy:
+** DONE 深追いしたら4ヶ月前の全記事画像消失にたどり着いた話 :Hugo:Git:Ox_Hugo:Deploy:
 CLOSED: [2026-07-25 Sat 19:56]
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 24A95472-559B-4CCE-9452-414534CA2418
@@ -5521,7 +5512,7 @@ CLOSED: [2026-07-25 Sat 19:56]
 きっかけは本当に些細なことだった。ブログのカバー画像が、なんだかいつも
 同じ写真になっている気がする——最初はそんな、気のせいかもしれない程度の
 違和感だった。Claudeに「ちょっとファクトチェックして」と軽く頼んだ
-つもりが、気づけば3ヶ月半前に全記事の画像が消えていたという事実に
+つもりが、気づけば約4ヶ月前に全記事の画像が消えていたという事実に
 たどり着くことになった。以下、その顛末を記録として残しておく。
 
 *** ハッシュ値が同じ、という不自然さ
@@ -5616,17 +5607,17 @@ grepが失敗する記事は全部「その日の月」に丸められる。結�
 
 #+begin_export HUGO
 {{<details "何が起きていたか、時系列で整理すると">}}
-1. 2026-03-21：何らかの操作で、全記事の =.md= と画像がまとめて削除される
+1. 2026-03-21：何らかの操作で、全記事の `.md` と画像がまとめて削除される
 2. その後：README.org側からox-hugoで記事は再エクスポートされ、テキストは復活
 3. しかし画像は復活しないまま、deploy.shが空のディレクトリに季節画像を
    機械的に配置し続けていた
-4. 結果、季節画像の誤配置バグとは *別に* 、記事内画像そのものが
+4. 結果、季節画像の誤配置バグとは **別に** 、記事内画像そのものが
    3月21日以降ずっと欠落していた
 {{</details>}}
 #+end_export
 
 「カバー画像のローテーションがおかしい」と思って調べ始めたら、
-その裏でもっと大きな損失が3ヶ月半も気づかれずに転がっていた——
+その裏でもっと大きな損失が約4ヶ月も気づかれずに転がっていた——
 というのが、この日いちばん血の気が引いた瞬間だった。
 
 *** しめに
@@ -5649,7 +5640,7 @@ CLOSED: [2026-07-26 Sun 15:25]
 :EXPORT_HUGO_LASTMOD:
 :END:
 
-前回「3ヶ月前の全記事画像消失にたどり着いた話」を書いたとき、最後に「すっきり直って、
+前回「4ヶ月前の全記事画像消失にたどり着いた話」を書いたとき、最後に「すっきり直って、
 正直ほっとしている」と締めた。あれは嘘ではなかったのだけど、正確には「季節ローテーション
 のバグだけは直った」であって、話はまだ終わっていなかった。今回はその続き。
 
@@ -5692,8 +5683,8 @@ Hugoのページバンドルは =cover.*= という名前のファイルをfront
 エラーが出た。調べてみると、原因は本物の（0バイトではない）PNG画像。ちゃんと中身の
 ある、正真正銘のcustom画像だった。
 
-なぜ最初の分類で漏れたのか。 =resources/_gen= はHugoが**実際にレンダリングしたページ
-の分しか**キャッシュを作らない。つまり、まだ一度もビルド対象になっていなかった
+なぜ最初の分類で漏れたのか。 =resources/_gen= はHugoが *実際にレンダリングしたページ
+の分しか* キャッシュを作らない。つまり、まだ一度もビルド対象になっていなかった
 ページは、キャッシュベースの分類だとそもそも土俵に上がらない。この時点で分類手法を
 「Hugoキャッシュ経由」から「 =content/post/*/cover.*= を拡張子問わず直接ハッシュ
 比較」に切り替えて、レンダリング状況に依存しない形に直した。
@@ -5723,7 +5714,7 @@ Emacsのcaptureテンプレート側も同じ間違いをしていたので、�
 
 *** しめに
 
-前回は「3ヶ月半も気づかれずに進行していた事故」がオチだったけど、今回は逆に
+前回は「約4ヶ月も気づかれずに進行していた事故」がオチだったけど、今回は逆に
 「1つ直したら、もぐら叩きみたいに次から次へと別の問題が顔を出す」タイプの話だった。
 機械的な分類、ページバンドルの優先順位、ox-hugoの仕様——それぞれは独立した小さな
 落とし穴なのだけど、1つの作業の中で3つ続けて踏むと、さすがに笑ってしまった。
@@ -5818,7 +5809,7 @@ This is an error!
 {icon="twitter"}
 #+end_export
 
-対応タイプはGitHub系（NOTE / TIP / IMPORTANT / WARNING / CAUTION）とObsidian系（note / abstract / info / todo / tip / success / question / warning / failure / danger / bug / example / quote）。=+= / =-= で折りたたみ制御もできる（Obsidian互換）。
+対応タイプはGitHub系（NOTE / TIP / IMPORTANT / WARNING / CAUTION）とObsidian系（note / abstract / info / todo / tip / success / question / warning / failure / danger / bug / example / quote）。 =+= / =-= で折りたたみ制御もできる（Obsidian互換）。
 
 *** Accordion（アコーディオン／折りたたみパネル）
 
@@ -5944,7 +5935,7 @@ Call to action
 {{< /button >}}
 #+end_export
 
-=pageRef= （内部ページ参照）と =href= （任意URL）が併用時は =pageRef= 優先。 =target= / =rel= も指定できる。
+=pageRef= （内部ページ参照）と =href= （任意URL）を併用した場合は =pageRef= が優先される。 =target= / =rel= も指定できる。
 
 *** Carousel（画像カルーセル）
 
@@ -6005,7 +5996,7 @@ Chart.jsの設定をそのまま記述する。
 
 *** Code Importer（外部コード取り込み）
 
-書き方はこう。=url= は実在するファイルのraw URLを指定する必要があり、ここでのURLは記法説明用のプレースホルダーなので実レンダリングはしていない（プレースホルダーのままビルドすると =unable to fetch= の警告が出る）。
+書き方はこう。 =url= は実在するファイルのraw URLを指定する必要があり、ここでのURLは記法説明用のプレースホルダーなので実レンダリングはしていない（プレースホルダーのままビルドすると =unable to fetch= の警告が出る）。
 
 #+begin_example
 #+begin_export hugo
@@ -6120,7 +6111,7 @@ Chart.jsの設定をそのまま記述する。
 {{< /gallery >}}
 #+end_export
 
-=class= ="grid-wXX"= （10%〜100%、5%刻み。33%/66%も可）でカラム幅を指定する。
+=class= の =grid-wXX= （10%〜100%、5%刻み。33%/66%も可）でカラム幅を指定する。
 
 *** Gist（GitHub Gist埋め込み）
 
@@ -6198,7 +6189,7 @@ Chart.jsの設定をそのまま記述する。
 \(f(a,b,c) = (a^2+b^2+c^2)^3\)
 #+end_export
 
-記事内に1回だけ配置すればページ内の数式が自動レンダリングされる。org自体のLaTeX記法（=\( \)=）と併用する場合はexportブロック内でエスケープが崩れないか要確認。
+記事内に1回だけ配置すればページ内の数式が自動レンダリングされる。org自体のLaTeX記法（ =\( \)= ）と併用する場合はexportブロック内でエスケープが崩れないか要確認。
 
 *** Keyword / KeywordList（キーワード強調）
 
@@ -6536,7 +6527,7 @@ org標準の =#+begin_src mermaid= ブロックとは別物である点に注意
 
 Admonitionだけはショートコードではなく =render-blockquote.html= によるMarkdown render hook実装である。
 
-「構文そのものを文字として見せたい」場合は、=#+begin_export hugo= をそのまま書くのではなく =#+begin_example= （または =#+begin_src org= ）で一段リテラル化してから、その直後に本物の =#+begin_export hugo= ブロックを続けて実際のレンダリング結果も見せる、という2段構成にしておくと分かりやすい。
+「構文そのものを文字として見せたい」場合は、 =#+begin_export hugo= をそのまま書くのではなく =#+begin_example= （または =#+begin_src org= ）で一段リテラル化してから、その直後に本物の =#+begin_export hugo= ブロックを続けて実際のレンダリング結果も見せる、という2段構成にしておくと分かりやすい。
 
 ただし =#+begin_example= で囲むだけでは足りない。Hugoのショートコード展開はMarkdownのコードフェンスの中かどうかを見ずに、ファイル全体から波括弧2つのショートコード記法を探して実行してしまうため、例文として書いたつもりの =pageRef= や外部URL指定がそのまま実行されて =REF_NOT_FOUND= やfetch失敗の原因になることがある。=#+begin_example= の中に書くショートコード例は、開き括弧の直後と閉じ括弧の直前に「/* 」「 */」を挟むエスケープ記法（Hugo公式）で書いておく必要がある。
 
@@ -6550,7 +6541,7 @@ CLOSED: [2026-07-30 Thu 01:39]
 :EXPORT_HUGO_CATEGORIES: Tech
 :EXPORT_HUGO_LASTMOD:
 :END:
-前回、3ヶ月半前から全記事の画像が消えていたことに気づいた話を書いた。
+前回、約4ヶ月前から全記事の画像が消えていたことに気づいた話を書いた。
 原因は分かったので「あとは直すだけ」のつもりだったのだが、実際に手を
 付けてみると、直すべき場所は1箇所どころか4箇所あった。しかも直している
 最中に、また別の画像を消すというオチまで付いた。備忘として一通り
@@ -6618,7 +6609,7 @@ flat構造に逆戻りしてしまう。
 なので.gitignore対象、消しても再生成されるだけのはずだった。
 
 ところが、記事本文で使っていたBlowfishのfigure/carouselショートコード
-（ =src="frieren.jpg"= や =images="inuyama-fest/*"= のように画像を
+（ ~src="frieren.jpg"~ や ~images="inuyama-fest/*"~ のように画像を
 直接指定するタイプ）が参照していた画像だけは戻ってこなかった。
 
 理由は単純で、これらはPage Resourceとして =content/post/<slug>/=
@@ -6731,7 +6722,7 @@ CLOSED: [2026-08-01 Sat 20:24]
 サンドボックス環境の検証だけでは踏めない類のバグが次々出てきて、結局4段階の
 実機デバッグになった。せっかくなので記録として残しておく。
 
-*最初の直しが別のバグを生んだ*
+*** 最初の直しが別のバグを生んだ
 
 タブが =org-babel-tangle= に飲み込まれる問題、最初は =.RECIPEPREFIX := >= で
 recipe行の先頭マーカーをタブ以外の文字に変える案で直したつもりだった。だがこれは
@@ -6744,7 +6735,7 @@ GNU Make 3.82以降の機能で、macOS標準の =/usr/bin/make= はGPLv3回避�
 本物のタブ文字に戻し、 =org-src-preserve-indentation= を =t= にして tangle時の
 インデント除去処理自体を無効化する方式に変更した。
 
-*その修正がまた別のファイルを壊した*
+*** その修正がまた別のファイルを壊した
 
 ところがこの =org-src-preserve-indentation= を =(setq ...)= で *グローバルに*
 設定したのが次の落とし穴だった。README.org は1回のEmacsセッションで全ブロックを
@@ -6759,11 +6750,11 @@ Warning (files): Missing 'lexical-binding' cookie in "~/.emacs.d-stable/early-in
 
 直し方は2段階tangleにすること。1段階目は普通に（indentation preserveなし）
 全ブロックをtangleして =early-init.el= 等を正しく生成し、2段階目で
-=org-babel-tangle-file= の言語フィルタ引数に =\"makefile\"= だけを渡して、
+=org-babel-tangle-file= の言語フィルタ引数に ="makefile"= だけを渡して、
 Makefileブロックだけを preserve-indentation=t で再tangleする。これで両方
 正しくなった。
 
-*leafマクロが理由不明のまま原因不特定になった件*
+*** leafマクロが理由不明のまま原因不特定になった件
 
 Makefile周りが片付いたところで、今度は実際の起動ログから =ui-which-key=
 モジュールが読み込み失敗しているのが見つかった。
@@ -6778,7 +6769,7 @@ straight・leaf・leaf-keywordsを実際にブートストラップして単体�
 素の =(when (< emacs-major-version 30) (straight-use-package 'which-key))=
 に書き換えることで問題自体を回避した。
 
-*Puppeteerのバージョン固定にも足をすくわれた*
+*** Puppeteerのバージョン固定にも足をすくわれた
 
 図版のMermaidレンダリング（ =mmdc= ）でも似たようなことが起きた。エラーメッセージは
 素直に「Chromeが見つからない」と言っていて、Puppeteer公式の案内通り
@@ -6796,7 +6787,7 @@ puppeteer側のバージョンチェック自体を素通りしてくれる。�
 {{< /details >}}
 #+end_export
 
-*結局16枚全部揃った*
+*** 結局16枚全部揃った
 
 最終的に =dot-tangle= / =dot-svg= / =mmd-tangle= / =mmd-svg= を1つにまとめた
 =make diagrams= で、design_spec.org側13枚 ＋ README.org側3枚の計16枚が
@@ -6806,7 +6797,7 @@ puppeteer側のバージョンチェック自体を素通りしてくれる。�
 tangleの副作用範囲、leafマクロの内部実装、puppeteerのバージョン固定）が
 4段階連続で出てきて、そのたびに「サンドボックスでは動いたのに」という
 展開になった。実機で試してもらうまで確信が持てない類の不具合が、こんなに
-積み重なるとは思っていなかった
+積み重なるとは思っていなかった。
 
 ** DONE AIエージェント活用の現状と限界 —— 2026年、任せていい業務・危ない業務 :AIエージェント:DX:ガバナンス:生成AI:ITコンサル:
 CLOSED: [2026-08-02 Sun 11:01]
@@ -6828,7 +6819,7 @@ CLOSED: [2026-08-02 Sun 11:01]
 GMOインターネットグループの調査によると、グループ全体でAIエージェント活用率は43%、活用意向を含めると62.9%に達している。月間削減時間は1人あたり平均46.9時間で、グループ全体だと約1,805人分の労働力に相当するらしい。
 #+end_quote
 
-一方で、別の調査を見ると景色が変わる。2026年時点で、本番稼働まで到達している企業は全体の /1割にも満たない/ という報告がある。大半は「テスト・パイロット段階」に留まっているというのが実態らしい。Gartnerも、2027年末までに 40%以上 のエージェントAIプロジェクトが中止されると予測しているそうだ。[fn:uravation-prod]
+一方で、別の調査を見ると景色が変わる。2026年時点で、本番稼働まで到達している企業は全体の /9社に1社ほど/ という報告がある。大半は「テスト・パイロット段階」に留まっているというのが実態らしい。Gartnerも、2027年末までに 40%以上 のエージェントAIプロジェクトが中止されると予測しているそうだ。[fn:uravation-prod]
 
 つまり「触ってみた」企業は一気に増えたけど、「業務プロセスに組み込んで回している」企業はまだ少数派、というのが2026年8月時点の実態に近い。ここのギャップを理解しないまま導入を急ぐと、痛い目を見る。
 
@@ -6848,8 +6839,8 @@ GMOインターネットグループの調査によると、グループ全体�
 
 ここが一番聞かれる話。個別のツール選定より前に、まず /権限の大きさ/ と /可逆性/ の2軸で業務を仕分けるのがいいと思っている。
 
-- *任せやすい業務* :: 権限が小さく、失敗してもやり直しが効くもの。問い合わせの一次対応、レポートのドラフト作成、データ収集・要約、社内向けFAQの下書きなど。人間のレビューを挟む前提なら、失敗のコストが低い。
-- *慎重になるべき業務* :: 実際にアクションを起こし、取り消しづらいもの。ファイルの書き換え、送金・決済、対外的なメール送信、システムの設定変更など。ここは「エージェントが行動する」こと自体がリスクの源泉になる。
+- 任せやすい業務 :: 権限が小さく、失敗してもやり直しが効くもの。問い合わせの一次対応、レポートのドラフト作成、データ収集・要約、社内向けFAQの下書きなど。人間のレビューを挟む前提なら、失敗のコストが低い。
+- 慎重になるべき業務 :: 実際にアクションを起こし、取り消しづらいもの。ファイルの書き換え、送金・決済、対外的なメール送信、システムの設定変更など。ここは「エージェントが行動する」こと自体がリスクの源泉になる。
 
 もうひとつ厄介なのが、「賢いから任せられる」という思い込みだ。精度が上がるほど人間の確認は省かれがちになるが、精度と安全設計はそもそも別の話で、賢さは承認プロセスやログを省いていい理由にはならない。想定外の入力や曖昧な指示が重なったときに、確信を持って突拍子もない操作をしてしまう —— これがエージェント特有の怖さだと思う。[fn:nsight]
 
@@ -6858,6 +6849,12 @@ GMOインターネットグループの調査によると、グループ全体�
 *** まとめ
 
 2026年のAIエージェントは、「使ってみる」段階の熱量はかなり高いが、「業務として回す」段階まで行けている企業はまだ少ない。その差を分けているのは機能の差ではなく、権限設計とガバナンスをどれだけ丁寧にやったか、という地味な部分だ。任せていい業務から小さく始めて、ログを見ながら範囲を広げる —— 遠回りに見えて、これが一番早い本番化のルートだと思う。
+
+（追記 2026-12-29）出典を確認して、次の点を補う。
+- GMOの数字は[[https://group.gmo/pdf/news/gmo_news_9862.pdf][GMOインターネットグループの発表資料]]でも確認できる。活用率43%、月間46.9時間、約1,805人分は一致する。活用意向を含めた割合は、資料では「6割超」で、62.9%という細かい値は確認できなかった。
+- 中止の予測は[[https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027][Gartnerの2025年6月の発表]]にある。
+- 本番稼働の割合は、調査によって大きく違う。初稿では「1割にも満たない」と書いたが、引いた記事の結論は「約9社に1社」だったので直した。
+- 77%と28%は、引いた記事がEYの調査として紹介している数字で、EYの原典は確認していない。
 
 [fn:gmo] [[https://note.com/yuho_walker/n/n66c657015f01][【2026年版】AIエージェント業務活用の始め方｜完全ガイド（note）]]
 
@@ -6927,7 +6924,7 @@ MCPを統制するポリシーを持つ組織はわずか8%で、残りの92%は
 - 投資後の期待損失: 3,000万円 × 1% = 30万円/年
 - 投資によって回避できた期待損失: 120万円/年
 
-この120万円と、ガバナンス整備にかかった投資額(人件費・ツール費など)を比較する、というのが基本の型だ。もちろん実際の確率や損失額の見積りは、自社のインシデント履歴や業界のベンチマークをもとに置き換える必要がある。ここで大事なのは数字の精度ではなく、「投資額」対「対策費」ではなく「投資額」対「期待損失の削減額」で比較する、という土俵に経営層を連れてくることだ。
+この120万円と、ガバナンス整備にかかった投資額(人件費・ツール費など)を比較する、というのが基本の型だ。もちろん実際の確率や損失額の見積りは、自社のインシデント履歴や業界のベンチマークをもとに置き換える必要がある。ここで大事なのは数字の精度ではなく、「対策費がいくらかかるか」ではなく「投資額」対「期待損失の削減額」で比較する、という土俵に経営層を連れてくることだ。
 
 *** まとめ
 
@@ -7349,6 +7346,9 @@ xlwingsは以下2点でのみ必要になる。
 | Excel本体の計算エンジンでの厳密な検証(procurement文書の最終チェック等) | *xlwingsで実Excel*                | LibreOfficeの数式エンジンは非互換関数がある(前述の =XLOOKUP= 等) |
 
 自分の環境(macOS Apple Silicon / WSL Ubuntu 22.04 / Emacs中心)であれば、 *コード資産をopenpyxl/pandas/LibreOfficeベースで統一しWSL側とも共通化* し、Excel本体でしかできない処理(マクロ呼び出し、UI連携)だけ xlwings 経由でmacOS側に残す、という構成が最も再現性・保守性が高くなる。
+
+（追記 2026-12-29）本文では、LibreOffice は =XLOOKUP= ・ =FILTER= ・ =UNIQUE= などに対応しないという趣旨で書いたが、これらの関数は[[https://wiki.documentfoundation.org/ReleaseNotes/24.8][LibreOffice 24.8]]（2024年8月）で追加されている。非互換の説明が当てはまるのは、それより前の版だ。結果が複数セルに広がる「スピル」の挙動が Excel と同じかは、確認していない。
+
 ** DONE Git履歴の書き換えで肝を冷やした話 ── filter-repoとClaudeで760コミットのメッセージを直す :Git:Claude_Code:filter_repo:
 CLOSED: [2026-08-09 Sun 13:36]
 :PROPERTIES:
@@ -7432,9 +7432,9 @@ git diff 5c69b505ba018d85627a28035e77112a4a40ca3c~1 5c69b505ba018d85627a28035e77
 
 *** 一番肝を冷やした瞬間
 
-=filter-repo --force= を実行する前に、念のためバックアップブランチを作っていた。のだが、確認したところ ~ブランチ名の末尾が1文字欠けていた~ 。=backup-before-rewrite= のつもりが =backup-before-rewrit= になっていた。
+=filter-repo --force= を実行する前に、念のためバックアップブランチを作っていた。のだが、確認したところ ~ブランチ名の末尾が1文字欠けていた~ 。 =backup-before-rewrite= のつもりが =backup-before-rewrit= になっていた。
 
-さらに悪いことに、=filter-repo= はデフォルトで *リポジトリ内の全ブランチ・全refを書き換え対象にする* 。つまり同一リポジトリ内に作ったバックアップブランチも、本体と一緒に書き換えられてしまっていた。以下のコマンドで確認すると、バックアップのはずのブランチが本体と全く同じコミットを指していた。
+さらに悪いことに、 =filter-repo= はデフォルトで *リポジトリ内の全ブランチ・全refを書き換え対象にする* 。つまり同一リポジトリ内に作ったバックアップブランチも、本体と一緒に書き換えられてしまっていた。以下のコマンドで確認すると、バックアップのはずのブランチが本体と全く同じコミットを指していた。
 
 #+begin_src bash
 git rev-list --count HEAD
@@ -7517,7 +7517,7 @@ git branch -D real-original-history
 
 *** 教訓
 
-=filter-repo= のような履歴書き換え系のコマンドを使うときのバックアップは、*同一リポジトリ内のブランチでは守り切れない* 。書き換え対象は基本的に全ref なので、次からは以下のように別ディレクトリへの独立した clone として退避することにした。
+=filter-repo= のような履歴書き換え系のコマンドを使うときのバックアップは、 *同一リポジトリ内のブランチでは守り切れない* 。書き換え対象は基本的に全ref なので、次からは以下のように別ディレクトリへの独立した clone として退避することにした。
 
 #+begin_src bash
 git clone --no-hardlinks /path/to/original-repo repo-backup-$(date +%Y%m%d)
@@ -7576,7 +7576,7 @@ def generate_one(entry, host, model, timeout):
     return strip_code_fence(data.get("response", ""))
 #+end_src
 
-ここで気づいたのは、 =2_generate_messages_ollama.py= と =messages.json= の形式は共通なので、*Claude APIで処理済みの分はそのまま活かして、残りをOllamaで補完するハイブリッド運用も可能* だという点だ。両スクリプトとも =--out= で指定した =messages.json= を実行開始時に読み込み、「すでに入っているハッシュはスキップし、入っていないハッシュだけ処理する」というレジューム方式になっている。 =messages.json= の中身は =コミットハッシュ: メッセージ= という単純な形式で共通しているため、前半をClaude APIで処理し、クレジット切れ以降の残りをOllamaで処理する、という運用がそのまま成立する。
+ここで気づいたのは、 =2_generate_messages_ollama.py= と =messages.json= の形式は共通なので、 *Claude APIで処理済みの分はそのまま活かして、残りをOllamaで補完するハイブリッド運用も可能* だという点だ。両スクリプトとも =--out= で指定した =messages.json= を実行開始時に読み込み、「すでに入っているハッシュはスキップし、入っていないハッシュだけ処理する」というレジューム方式になっている。 =messages.json= の中身は =コミットハッシュ: メッセージ= という単純な形式で共通しているため、前半をClaude APIで処理し、クレジット切れ以降の残りをOllamaで処理する、という運用がそのまま成立する。
 
 #+begin_src bash
 # クレジット切れまでにClaude APIで処理できた件数を確認
@@ -7596,6 +7596,9 @@ python3 2_generate_messages_ollama.py --in diffs.jsonl --out messages.json --mod
 
 ここまではリポジトリ全体の一括書き換えの話だったが、これはあくまで一回限りの後始末だ。今後は =Update= のようなコミットを最初から作らないようにする方が本質的なので、日常のコミット時にも Ollama でメッセージ生成を使えるよう、単発の =git diff --cached=(ステージ済みの差分)を渡してConventional Commitsメッセージを生成するスクリプト( =gen-commit-msg.sh= )を作り、[[https://github.com/ac1965/dotfiles][dotfiles]] に追加した。プロンプトの内容は今回の =2_generate_messages_ollama.py= と揃えてあるので、一括書き換え時と日常コミット時でメッセージのスタイルが一貫する。
 
+#+begin_export hugo
+{{<details "gen-commit-msg.sh(全文)">}}
+#+end_export
 #+begin_src bash
 #!/usr/bin/env bash
 #
@@ -7748,6 +7751,9 @@ else
   echo "[INFO] --commit を付けると、このメッセージでそのままコミットします" >&2
 fi
 #+end_src
+#+begin_export hugo
+{{</details>}}
+#+end_export
 
 使い方はこうだ。
 
@@ -8337,6 +8343,9 @@ echo "       不要なら: git remote remove $REMOTE_NAME" >&2
 
 実際の実行結果を参考に残す。例はリポジトリ CodeReading が存在する前提、
 
+#+begin_export hugo
+{{<details "実行結果(collect_commit_msg)">}}
+#+end_export
 #+begin_src sh
   cd ~/Projects/
   scripts/collect_commit_msg CodeReading
@@ -8410,6 +8419,9 @@ echo "       不要なら: git remote remove $REMOTE_NAME" >&2
     git fetch origin
     git reset --hard origin/main
 #+end_src
+#+begin_export hugo
+{{</details>}}
+#+end_export
 
 #+begin_src hugo
       {{< details "再追記(8/16): スクリプト全文" >}}
@@ -8987,7 +8999,7 @@ macOS 側の制約で、実装のロジックエラーというより「認証�
         (message "%s: %s" host (if secret "OK" "NG"))))))
 #+end_src
 
-=dev-ai--setup-api-key= のときと同じく、=:host= にリストを渡して検索を
+=dev-ai--setup-api-key= のときと同じく、 =:host= にリストを渡して検索を
 1回にまとめただけで、GPG の復号 = Touch ID 要求も1回に減った。診断コマンド
 自体の役割は変えていないので、動作確認は =M-x my/auth-gpg-verify= を実行
 し、Touch ID が1回しか要求されないこと、かつ3ホスト分の結果が =*Messages*=
@@ -9079,6 +9091,9 @@ CLOSED: [2026-08-16 Sun 10:13]
 物語は暗号班への潜入工作員（ルーシエ）の正体が暴かれる場面で完結（未完）。今後の展開が示唆される形で終わっています。
 {{</details>}}
 #+end_export
+
+（追記 2026-12-29）家族の成長を楽しみに読めた。
+
 ** DONE 1.2GBの.appと、静かに壊れていた--no-chaptersの話 :Python:PySide6:py2app:argparse:macOS:narou_dl:
 CLOSED: [2026-08-22 Sat 19:14]
 :PROPERTIES:
@@ -9102,7 +9117,7 @@ CLOSED: [2026-08-22 Sat 19:14]
 
 **** 事の発端
 
-~narou_dl~ はもともとCLIのみのツールだった。PySide6でGUIを追加した後、「じゃあダブルクリックで起動できる ~.app~ にしよう」と考えるのは自然な流れだ。ツールは ~py2app~ 。すでにインストール済みだったので、~setup.py~ を書いてビルドを叩いた。
+~narou_dl~ はもともとCLIのみのツールだった。PySide6でGUIを追加した後、「じゃあダブルクリックで起動できる ~.app~ にしよう」と考えるのは自然な流れだ。ツールは ~py2app~ 。すでにインストール済みだったので、 ~setup.py~ を書いてビルドを叩いた。
 
 結果:
 
@@ -9110,7 +9125,7 @@ CLOSED: [2026-08-22 Sat 19:14]
 dist/narou-dl.app  →  1.2GB
 #+end_example
 
-原因はすぐに分かった。~QtWebEngineCore~ だけで *589MB* 。このアプリはブラウザエンジンなど一切使っていない。~QMainWindow~ と ~QTabWidget~ と ~QThread~ だけの、ごく普通のフォームアプリだ。
+原因はすぐに分かった。 ~QtWebEngineCore~ だけで *589MB* 。このアプリはブラウザエンジンなど一切使っていない。 ~QMainWindow~ と ~QTabWidget~ と ~QThread~ だけの、ごく普通のフォームアプリだ。
 
 py2appは依存関係を静的に解析するのではなく、PySide6パッケージ全体を「使うかもしれないもの」としてまるごと同梱する。これは安全側に倒した挙動としては理解できるが、配布物としては明らかにやりすぎだった。
 
@@ -9130,19 +9145,19 @@ py2appは依存関係を静的に解析するのではなく、PySide6パッケ�
 
 ここまでは想定内。ここから先が想定外だった。
 
-署名を通したあと実際に ~open dist/narou-dl.app~ を叩くと、*ウィンドウが一切出ずに即終了する* 。エラーダイアログもなし。ターミナルから直接バイナリを叩いてようやく手がかりが出た。
+署名を通したあと実際に ~open dist/narou-dl.app~ を叩くと、 *ウィンドウが一切出ずに即終了する* 。エラーダイアログもなし。ターミナルから直接バイナリを叩いてようやく手がかりが出た。
 
 #+begin_example
 qt.qpa.plugin: Could not load the Qt platform plugin "cocoa" in "" even though it was found.
 #+end_example
 
-~libqcocoa.dylib~ 自体はファイルとしては存在している。しかし読み込めない。~otool -L~ で依存関係を追うと、原因がわかった。
+~libqcocoa.dylib~ 自体はファイルとしては存在している。しかし読み込めない。 ~otool -L~ で依存関係を追うと、原因がわかった。
 
-py2appがコピーしたQtプラグイン内の ~.dylib~ は、リンク時に埋め込まれた ~rpath~ (実行時の探索パス)が、コピー先での実際のフレームワーク配置場所を指していなかった。つまり ~libqcocoa.dylib~ は「~QtCore.framework~ はここにあるはずだ」という思い込みを埋め込まれたまま複製され、その思い込みが ~.app~ バンドル内の実際のパスとズレていた。
+py2appがコピーしたQtプラグイン内の ~.dylib~ は、リンク時に埋め込まれた ~rpath~ (実行時の探索パス)が、コピー先での実際のフレームワーク配置場所を指していなかった。つまり ~libqcocoa.dylib~ は「 ~QtCore.framework~ はここにあるはずだ」という思い込みを埋め込まれたまま複製され、その思い込みが ~.app~ バンドル内の実際のパスとズレていた。
 
 修正は ~install_name_tool -change~ で各プラグインの依存パスをバンドル内の実パスに書き換える、という力技になった。トリミングスクリプトの後処理として追加した。
 
-さらにもう一段。~qt.conf~ によるプラグインパスの自動検出も期待通りには動かず(py2appの ~Resources~ 構成と Qt の探索ロジックの相性が悪い)、結局 ~mac_app_launcher.py~ (py2app用のエントリスクリプト)の中で ~QT_PLUGIN_PATH~ を明示的に環境変数として設定する形に落ち着いた。
+さらにもう一段。 ~qt.conf~ によるプラグインパスの自動検出も期待通りには動かず(py2appの ~Resources~ 構成と Qt の探索ロジックの相性が悪い)、結局 ~mac_app_launcher.py~ (py2app用のエントリスクリプト)の中で ~QT_PLUGIN_PATH~ を明示的に環境変数として設定する形に落ち着いた。
 
 **** 最終結果
 
@@ -9152,7 +9167,7 @@ py2appがコピーしたQtプラグイン内の ~.dylib~ は、リンク時に�
 | Qtモジュールトリミング後         | 183MB                      | 起動しない(署名/rpath崩壊)  |
 | rpath修正 + 再署名               | 217MB(保持リスト拡大のため微増) | 起動する                     |
 
-最終的に183MBではなく217MBに落ち着いたのは、rpath修正の過程で「本当に必要なもの」を洗い出し直した結果、保持リストを少し広げたため。削減率を追い求めすぎて起動しなくなるより、10MB弱の余裕を持たせて確実に動く方を選んだ。
+最終的に183MBではなく217MBに落ち着いたのは、rpath修正の過程で「本当に必要なもの」を洗い出し直した結果、保持リストを少し広げたため。削減率を追い求めすぎて起動しなくなるより、30MB余りの余裕を持たせて確実に動く方を選んだ。
 
 ~codesign --verify --deep --strict~ を通した状態で、実機相当の環境で5秒間安定稼働・エラーログゼロ(~exit 143~ = 正常なSIGTERM終了)、さらにアプリ内蔵Pythonからキャッシュ経由でEPUB生成まで確認して、この作業は完了とした。
 
@@ -9166,7 +9181,7 @@ py2appがコピーしたQtプラグイン内の ~.dylib~ は、リンク時に�
 
 **** 背景
 
-CLIとGUI、両方で同じオプション(縦書き/横書き、章分割の有無、挿絵埋め込みの有無、バックエンド選択など)を扱うようになったので、~~/.config/narou-dl/config.json~ という共有設定ファイルを新設した。CLIは ~--save-config~ で明示的に保存、GUIはダウンロード開始のたびに自動保存する。
+CLIとGUI、両方で同じオプション(縦書き/横書き、章分割の有無、挿絵埋め込みの有無、バックエンド選択など)を扱うようになったので、 ~~/.config/narou-dl/config.json~ という共有設定ファイルを新設した。CLIは ~--save-config~ で明示的に保存、GUIはダウンロード開始のたびに自動保存する。
 
 この機能自体は問題なく動いていた。ただ、CLI↔GUIの往復を全項目について再検証していたとき、1つだけ奇妙な挙動に気づいた。
 
@@ -9174,7 +9189,7 @@ CLIとGUI、両方で同じオプション(縦書き/横書き、章分割の有
 narou-dl n7308he --save-config --no-chapters
 #+end_src
 
-を実行しても、~config.json~ の ~no_chapters~ は常に ~false~ のまま保存される。他の8項目(~yoko~, ~sleep~, ~backend~ など)は正しく往復するのに、これだけ効かない。
+を実行しても、 ~config.json~ の ~no_chapters~ は常に ~false~ のまま保存される。他の8項目(~yoko~, ~sleep~, ~backend~ など)は正しく往復するのに、これだけ効かない。
 
 **** 原因: BooleanOptionalAction と --no- の衝突
 
@@ -9188,20 +9203,20 @@ parser.add_argument(
 )
 #+end_src
 
-~BooleanOptionalAction~ は、指定した1つのフラグ名から自動的に「肯定形」と「~--no-~ を前置した否定形」の両方を生成してくれる、Python 3.9で入った便利機能だ。~--yoko~ を渡せば ~--yoko~ (True)と ~--no-yoko~ (False)の両方が自動的に使えるようになる。ここまでは他のオプションで問題なく機能していた。
+~BooleanOptionalAction~ は、指定した1つのフラグ名から自動的に「肯定形」と「 ~--no-~ を前置した否定形」の両方を生成してくれる、Python 3.9で入った便利機能だ。 ~--yoko~ を渡せば ~--yoko~ (True)と ~--no-yoko~ (False)の両方が自動的に使えるようになる。ここまでは他のオプションで問題なく機能していた。
 
-問題は、フラグ名を *最初から --no-chapters にしていた* こと。~BooleanOptionalAction~ の内部実装は、渡された文字列が ~--no-~ で始まっているかどうかだけを見て否定形を生成する。つまり:
+問題は、フラグ名を *最初から --no-chapters にしていた* こと。 ~BooleanOptionalAction~ の内部実装は、渡された文字列が ~--no-~ で始まっているかどうかだけを見て否定形を生成する。つまり:
 
 - ~--no-chapters~ というフラグ名を渡すと
 - 内部では「肯定形: ~--no-chapters~ 」「否定形: ~--no-no-chapters~ 」というペアが作られる
 - ユーザーが素直に ~--no-chapters~ と打つと、それは「肯定形」として解釈される
-- しかし肯定形の~dest~のデフォルト値の扱いと、もともと「chaptersを分割する/しないをTrue/Falseで持ちたい」という設計意図が噛み合っておらず、結果的に指定してもされなくても ~False~ が保存される
+- しかし肯定形の ~dest~のデフォルト値の扱いと、もともと「chaptersを分割する/しないをTrue/Falseで持ちたい」という設計意図が噛み合っておらず、結果的に指定してもされなくても ~False~ が保存される
 
-要するに、*フラグ名自体が否定の意味を持っている場合、~BooleanOptionalAction~ の「自動で否定形を作る」機能と名前が二重に衝突する* 。ドキュメントを読んだだけでは気づきにくい、この機能特有の落とし穴だった。
+要するに、 *フラグ名自体が否定の意味を持っている場合、 ~BooleanOptionalAction~ の「自動で否定形を作る」機能と名前が二重に衝突する* 。ドキュメントを読んだだけでは気づきにくい、この機能特有の落とし穴だった。
 
 **** 修正
 
-~--no-chapters~ / ~--no-images~ のような「もともと否定形の名前」のオプションは、~BooleanOptionalAction~ をやめて、同じ ~dest~ を共有する2つの明示的なフラグに分離した。
+~--no-chapters~ / ~--no-images~ のような「もともと否定形の名前」のオプションは、 ~BooleanOptionalAction~ をやめて、同じ ~dest~ を共有する2つの明示的なフラグに分離した。
 
 #+begin_src python
 parser.add_argument(
@@ -9218,13 +9233,13 @@ parser.add_argument(
 )
 #+end_src
 
-~default=argparse.SUPPRESS~ にしているのは、「どちらも指定されなかった場合はconfig.jsonの保存値をそのまま使う」という優先順位(CLI引数 > 設定ファイル > コード上のデフォルト)を壊さないため。二重否定(~--no-no-chapters~)という不自然な名前も解消され、~--chapters~ / ~--no-chapters~ という素直な対になった。
+~default=argparse.SUPPRESS~ にしているのは、「どちらも指定されなかった場合はconfig.jsonの保存値をそのまま使う」という優先順位(CLI引数 > 設定ファイル > コード上のデフォルト)を壊さないため。二重否定(~--no-no-chapters~)という不自然な名前も解消され、 ~--chapters~ / ~--no-chapters~ という素直な対になった。
 
 **** 気づけなかった理由
 
-このバグが厄介だったのは、*単体では正しく動いているように見える* ことだ。
+このバグが厄介だったのは、 *単体では正しく動いているように見える* ことだ。
 
-- ~narou-dl --help~ を見ても、~--no-chapters~ はちゃんと表示される
+- ~narou-dl --help~ を見ても、 ~--no-chapters~ はちゃんと表示される
 - ~--no-chapters~ を渡してもエラーは出ない
 - ダウンロード自体は成功する(章分割されるかどうかは目視で気づきにくい)
 - 設定ファイルへの書き込みも失敗せず、ただ *中身が常にfalse* になっているだけ
@@ -9237,7 +9252,7 @@ parser.add_argument(
 
 ~.app~ の話は「1.2GB」という誰の目にも明らかな数字が出た。だから疑うきっかけがあった。一方 ~--no-chapters~ の話は、実害(章分割されないEPUBが生成される)はあっても、それに気づくには「章が分割されているかどうかを毎回目視する」という地味な確認が必要で、数字のようなわかりやすい異常サインがなかった。
 
-その意味で、後者の方が実は厄介だ。ビルドサイズのような「定量的に監視できる指標」がない機能ほど、*値の往復を機械的に突き合わせるテスト* を持っておかないと、静かに壊れたまま気づかずに使い続けることになる。
+その意味で、後者の方が実は厄介だ。ビルドサイズのような「定量的に監視できる指標」がない機能ほど、 *値の往復を機械的に突き合わせるテスト* を持っておかないと、静かに壊れたまま気づかずに使い続けることになる。
 
 ~.app~ の軽量化は「起動する/しない」という白黒はっきりした結果に守られていたが、設定の永続化のような機能は「動いているように見えて実は違う値が入っている」という灰色の壊れ方をする。この違いを意識しておくと、次にどこにテストを厚くすべきかの判断が少し楽になる。
 
@@ -9301,10 +9316,10 @@ internal error in Code Signing subsystem
 *** 迷走
 
 「直せないなら消してしまえばいい」と考えて =liblzma.5.dylib= をバンド
-ルから削除してみたが、これは別の壊れ方を引き起こした。=PIL._imaging=
-の依存チェーンをたどると =libtiff.6.dylib= が=liblzma.5.dylib= を必要
-としており、消してしまうと今度は=from PIL import Image= 自体が読み込め
-なくなる。結果として=reportlab= も道連れでインポート不能になり、PDF出
+ルから削除してみたが、これは別の壊れ方を引き起こした。 =PIL._imaging=
+の依存チェーンをたどると =libtiff.6.dylib= が =liblzma.5.dylib= を必要
+としており、消してしまうと今度は =from PIL import Image= 自体が読み込め
+なくなる。結果として =reportlab= も道連れでインポート不能になり、PDF出
 力機能が丸ごと死ぬ。削除は解決策になっていなかった。
 
 *** 突破口
@@ -9351,7 +9366,7 @@ internal error in Code Signing subsystem
 =libqcocoa.dylib= の場所をハードコードせず、バンドル内を探索して動的に
 見つけるようにもした。
 
-*** [#B] 結果
+*** 結果
 
 修正後、クリーンな状態からの =make install-app= が最初から最後まで通る
 ことを確認した。署名の検証も通り、 =/Applications= に入ったアプリが起
@@ -9487,14 +9502,14 @@ gh auth status
 #+end_src
 
 =echo $GITHUB_TOKEN= で値が出てくるということは、どこかのシェル設定ファイルでこの環境変数を
-export している。=gh auth status= の出力を見ると、同じユーザー名 =ac1965= に対して認証情報が
+export している。 =gh auth status= の出力を見ると、同じユーザー名 =ac1965= に対して認証情報が
 二重に存在していた。
 
 - =ac1965=(GITHUB_TOKEN 由来・=github_pat_= プレフィックス・Active: true)
 - =ac1965=(keyring 由来・=gho_= プレフィックス・Active: false)
 
 つまり手元には *ファイングレイン個人アクセストークン(環境変数経由)* と *OAuth トークン
-(keyring 保存、過去に =gh auth login= したときのもの)* の2つが共存していて、=gh= は常に
+(keyring 保存、過去に =gh auth login= したときのもの)* の2つが共存していて、 =gh= は常に
 前者を優先しているという状態だった。
 
 *** その場しのぎの対処: 環境変数を一時的に外す
@@ -9523,7 +9538,7 @@ grep -n "GITHUB_TOKEN" \
 #+end_src
 
 例えば =~/.zshrc= に =export GITHUB_TOKEN=ghp_xxxxxxxxx= のような行が見つかったら、それを
-削除するかコメントアウトして =source ~/.zshrc= すればいい。=echo $GITHUB_TOKEN= で何も
+削除するかコメントアウトして =source ~/.zshrc= すればいい。 =echo $GITHUB_TOKEN= で何も
 出なくなれば完了。
 
 *** そもそも常時 export しておくべきなのか
@@ -9570,12 +9585,12 @@ OAuth アプリに対して発行される。個人アクセストークンの�
 
 **** 更新手続きも別物
 
-重要なのは、=gh= は =GITHUB_TOKEN= / =GH_TOKEN= が設定されている限りそれを常に優先する
-ため、=gh auth login= や =gh auth refresh= を叩いても *GITHUB_TOKEN 経由の認証には
+重要なのは、 =gh= は =GITHUB_TOKEN= / =GH_TOKEN= が設定されている限りそれを常に優先する
+ため、 =gh auth login= や =gh auth refresh= を叩いても *GITHUB_TOKEN 経由の認証には
 一切影響しない* という点。更新の手順もトークンの種類によって完全に別物になる。
 
 - GITHUB_TOKEN(github_pat_)の更新: GitHub の設定画面でトークンを再発行し、環境変数の
-  値を新しいものに上書きする。=gh auth refresh= は効かない
+  値を新しいものに上書きする。 =gh auth refresh= は効かない
 - keyring(gho_)の更新: スコープ変更や期限切れ間近の更新なら =gh auth refresh=(ブラウザが
   開いて再認証)。完全に失効している場合は =gh auth login= で再ログイン
 
@@ -9623,6 +9638,9 @@ GitHub 側のリソース(リポジトリ本体・PR・Issue・Actions)の作成
 - ファイングレイン PAT には必ず有効期限があり、OAuth トークン(keyring)には基本的にない
 - 個人開発機では =GITHUB_TOKEN= を常時 export せず、必要なプロセスにだけ渡す方が事故が
   少ない
+
+（追記 2026-12-29）本文では「ファイングレイン PAT には必ず有効期限が設定される」と書いたが、これは正確ではなかった。2024年10月から、[[https://github.blog/changelog/2024-10-18-new-pat-rotation-policies-preview-and-optional-expiration-for-fine-grained-pats/][有効期限なしのファイングレイン PAT も作れる]]ようになっている。ただし組織や Enterprise のリソースを扱うトークンは、既定のポリシーで366日以内に制限される（管理者が変更できる）。
+
 ** DONE dotfilesのGitHub操作スクリプトを gh 認証に寄せた :GitHub_CLI:zsh:dotfiles:認証:セキュリティ:
 CLOSED: [2026-09-13 Sun 11:25]
 :PROPERTIES:
@@ -9863,6 +9881,9 @@ flarectl dns create --zone=ty07.net --name=www --type=CNAME --content=ac1965.git
 一番印象に残ったのは、Cloudflareのプロキシが表面上の問題を何年も覆い隠していたという点だ。サイトは実際に正常に見えていたし、誰も困っていなかった。けれどその裏では、GitHub Pages側の設定が静かに腐っていた。プロキシやCDNを経由した構成のトラブルを追いかけるときは、見えている結果だけで判断せず、オリジン側に直接アクセスして実体を確認する、という手間を惜しんではいけないと思った。
 
 作業に使った一時的なAPIトークンは、当然だけど用が済んだらすぐに失効させておいた。
+
+（追記 2026-12-29）その後、Blowfish は Hugo Modules で読み込む形（v3.11.0）に切り替え、CI の Hugo は =0.170.1= に固定している。本文の =0.165.0= と対応範囲は、移行当時の値だ。
+
 ** DONE pushは成功したのにサイトが更新されない、を追いかけたら二重の教訓が出てきた :Hugo:GitHubActions:Ox_Hugo:Deploy:
 CLOSED: [2026-09-21 Mon 17:10]
 :PROPERTIES:
@@ -9882,7 +9903,7 @@ CLOSED: [2026-09-21 Mon 17:10]
 
 =gh run list= で確認すると、直近2回の =Deploy to GitHub Pages= ワークフローが、どちらも数十秒で =failure= に終わっていた。
 
-*** 　ログを見ると、原因は自分が書いた記事そのものだった
+*** ログを見ると、原因は自分が書いた記事そのものだった
 
 =gh run view --log-failed= でログを確認すると、Hugoのビルド自体が失敗していた。
 
@@ -10245,27 +10266,27 @@ CLOSED: [2026-09-25 Fri 20:03]
 
 まず一般的な知識としてAIにまとめてもらった内容が以下。
 
-**肺癌の病期分類(TNM分類)と組織型についてのまとめ**
+*肺癌の病期分類(TNM分類)と組織型についてのまとめ*
 
 肺癌の病期(ステージ)は、T(腫瘍の大きさ・浸潤の広がり)・N(リンパ節転移の有無)・M(遠隔転移の有無)の3つの組み合わせで決まる。
 
-*** TNM分類の基本[#](#tnm)
+*** TNM分類の基本
 
 - T2a：腫瘍の大きさが3cmを超え4cm以下、または大きさに関わらず臓側胸膜(肺の表面を覆う膜)への浸潤がある場合などに該当する分類。
 - N0：郭清したリンパ節に転移が見られない状態。
 - ステージIB(T2aN0M0)：遠隔転移も広範なリンパ節転移もなく、腫瘍の大きさや局所浸潤の程度によって早期〜局所進行の間に位置づけられる病期。
 
-*** 組織型について[#](#組織型)
+*** 組織型について
 
 まず腺癌(せんがん、adenocarcinoma)とは、体の中で分泌腺やそれに類する働きをする組織——肺でいえば気管支腺や肺胞上皮など——に由来する上皮性の悪性腫瘍のことを指す。肺癌にはいくつかの組織型があるが、腺癌はその中でも最も頻度が高いサブタイプで、非小細胞肺癌(NSCLC)に分類される。
 
 腺癌は単一のパターンで構成されることは少なく、乳頭状・腺房状・充実性・微小乳頭状・鱗屑状(lepidic)などのパターンが混在するのが一般的で、最も優勢なパターンの名称で「◯◯型主体」と呼ばれることが多い。中でも微小乳頭型や、STAS(Spread Through Air Spaces：腫瘍細胞が肺胞腔を通じて周囲に広がっている所見)の有無は、再発リスクに関わる因子として近年注目されている。
 
-*** 術後の位置づけ[#](#術後)
+*** 術後の位置づけ
 
 早期の肺癌では手術単独で経過観察となることも多いが、腫瘍径・脈管侵襲の有無・組織型などの因子によっては、再発予防を目的とした術後薬物療法(補助療法)が検討される場合がある。
 
-*** 自分の場合[#](#自分の場合)
+*** 自分の場合
 
 切除した検体の病理診断結果は以下の通り。
 
@@ -10850,7 +10871,6 @@ CLOSED: [2026-10-12 Mon 07:48]
 
 daemon 経由の ~emacsclient~ で起動すると期待どおりの dark になるのに、daemon なしの通常起動だけ背景が崩れる。
 背景は明るいまま、文字色だけが dark 用の明るい色になっていて、判読しにくい状態だった。
-Eydaemon 経由の ~emacsclient~ で起動した場合は、期待どおりの dark になる。
 
 #+CAPTION: emacsclient（daemon）で起動した場合。期待どおりの dark
 [[file:nano-dark-expected.webp]]
@@ -11056,6 +11076,13 @@ PHPとの違いは、次のようにまとめられている。
 
 この2つでは、注目すべき技術がかなり変わってくるそうだ。
 
+（追記 2026-12-29）回答の内容のうち、主なものを一次資料で確認した。
+- 2026年10月21日に、8.5.12・8.4.27・8.3.36・8.2.35 で、未認証の遠隔コード実行につながる脆弱性2件が修正された（[[https://www.php.net/index.php][php.net の告知]]、[[https://cert.europa.eu/publications/security-advisories/2026-018][CERT-EU の勧告]]）。
+- 2024年に兆候が見つかっていたこと、対応の停滞を組織の失敗と認めたことは、[[https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/][PHP Foundation の説明]]のとおり。
+- 開発経験の割合は、[[https://survey.stackoverflow.co/2026/technology][Stack Overflow の2026年の調査]]の数字と一致する。
+- ENISA の呼びかけは確認していない。
+- その後、2026年12月17日に 8.5.14・8.4.29・8.3.38・8.2.37 のセキュリティ修正版が出ている。更新するときは、本文の版ではなく最新版を確認してほしい。
+
 ** DONE サイバー攻撃を追う :track_cyberattack:cyberattack:
 CLOSED: [2026-11-15 Sun 23:02]
 :PROPERTIES:
@@ -11217,7 +11244,7 @@ ty07.net のメールアドレス（iCloud のカスタムドメイン）を、m
 途中で何度か引っかかったので、その順に記録しておく。
 
 環境は macOS 27.2.1、isync 1.5.1（mbsync）、mu 1.14.4（mu4e も同じ版）、Emacs 32.0.50。
-メールアドレスと IP アドレスは、伏せ字（=xxxx= ）にしてある。
+メールアドレスと IP アドレスは、伏せ字（ =xxxx= ）にしてある。
 
 *** 受信：アプリ用パスワードを gpg に置く
 iCloud のカスタムドメインでも、IMAP のサーバーは =imap.mail.me.com= の 993 番だった。
@@ -11225,7 +11252,7 @@ iCloud のカスタムドメインでも、IMAP のサーバーは =imap.mail.me
 発行は [[https://account.apple.com][Apple アカウント]]の「サインインとセキュリティ」から。
 
 work の設定が既に gpg で暗号化したファイルを =PassCmd= で読む形だったので、ty07 も同じにした。
-パスワードを履歴に残したくないので、=read -s= で受けて gpg に渡す。
+パスワードを履歴に残したくないので、 =read -s= で受けて gpg に渡す。
 
 #+begin_src bash
 read -s "PW?アプリ用パスワード: "; printf '%s' "$PW" | gpg -e -r xxxx@ty07.net -o ~/Secret/mailpass_ty07.gpg; unset PW
@@ -11233,7 +11260,7 @@ chmod 600 ~/Secret/mailpass_ty07.gpg
 gpg -q --for-your-eyes-only --no-tty -d ~/Secret/mailpass_ty07.gpg | wc -c
 #+end_src
 
-最初の 1 回は失敗した。コマンドの =<鍵のメールアドレスまたは鍵ID>= という置き換え用の目印を、=<= と =>= ごと打ってしまい、zsh がリダイレクトと読んだ。
+最初の 1 回は失敗した。コマンドの =<鍵のメールアドレスまたは鍵ID>= という置き換え用の目印を、 =<= と =>= ごと打ってしまい、zsh がリダイレクトと読んだ。
 
 #+begin_src text
 zsh: no such file or directory: 鍵のメールアドレスまたは鍵ID
@@ -11280,12 +11307,12 @@ Socket error on imap.mail.me.com (17.156.200.42:993): timeout.
 Channels: 1    Boxes: 1    Far: +0 *0 #0 -0    Near: +1023 *0 #0 -0
 #+end_src
 
-そのまま =mu index= を実行すると、索引も途中までになる。=mbsync ty07= をもう一度実行すると続きから取れた。
+そのまま =mu index= を実行すると、索引も途中までになる。 =mbsync ty07= をもう一度実行すると続きから取れた。
 2 回目は 806 通が増え、最後は =Boxes: 10= で終わった。時間切れの原因までは調べていない。
 
 *** 送信：コンテキストで差出人と SMTP を切り替える
 送信は =smtpmail= の STARTTLS（587 番）にした。work と ty07 で差出人も SMTP のサーバーも違うので、mu4e のコンテキストに持たせている。
-設定の正本は Org 文書（=org/personal.org=）で、=personal/ac1965.el= はそこから tangle した派生物だ。ty07 側の抜粋は次のとおり。
+設定の正本は Org 文書（ =org/personal.org=）で、 =personal/ac1965.el= はそこから tangle した派生物だ。ty07 側の抜粋は次のとおり。
 
 #+begin_src emacs-lisp
 (make-mu4e-context
@@ -11305,8 +11332,8 @@ Channels: 1    Boxes: 1    Far: +0 *0 #0 -0    Near: +1023 *0 #0 -0
          (mu4e-trash-folder  . "/ty07/Trash")))
 #+end_src
 
-返信のときは、元のメールがあるフォルダーに合わせてコンテキストが選ばれる。新しく書くときは、そのとき選んでいる方になる（=;= で切り替える）。
-SMTP のパスワードは設定に書かず、auth-source（=~/.authinfo.gpg=）に =machine smtp.mail.me.com ... port 587= の 1 行を足して引かせた。
+返信のときは、元のメールがあるフォルダーに合わせてコンテキストが選ばれる。新しく書くときは、そのとき選んでいる方になる（ =;= で切り替える）。
+SMTP のパスワードは設定に書かず、auth-source（ =~/.authinfo.gpg= ）に =machine smtp.mail.me.com ... port 587= の 1 行を足して引かせた。
 
 *** 「From address is not one of your addresses」
 最初のテスト送信は、確認用のスクリプトで、Emacs のデーモンから送った。認証と宛先は通ったのに、本文を送った段階で拒否された。
@@ -11348,7 +11375,7 @@ ty07 $B$NAw?.@_Dj$N%F%9%H$G$9!#(B
 #+end_src
 
 これもスクリプトの問題で、文字コードを決めない作業用バッファーの内容をそのまま送ったためだ。
-mu4e が通る処理（=message-mode= の =message-encode-message-body=）を、何も読み込まない Emacs（=-Q=）で送らずに通すと、宣言と本文が合っていた。
+mu4e が通る処理（ =message-mode= の =message-encode-message-body= ）を、何も読み込まない Emacs（ =-Q= ）で送らずに通すと、宣言と本文が合っていた。
 
 #+begin_src text
 Subject: =?iso-2022-jp?B?GyRCRnxLXDhsJE43b0w+JUYlOSVIGyhC?=
@@ -11365,21 +11392,21 @@ Emacs のデーモンをウィンドウなしで再起動したあと、同じ�
 通常は、先に =emacsclient -c= でフレームを出してから送れば、入力欄が見えるはずだ。
 
 *** 添付は inline で送られていた
-添付付きのメールを送ると、=a.c= という C のソースが、添付ではなく本文の続きとして送られていた。
+添付付きのメールを送ると、 =a.c= という C のソースが、添付ではなく本文の続きとして送られていた。
 
 #+begin_src text
 Content-Type: text/plain
 Content-Disposition: inline; filename=a.c
 #+end_src
 
-=mml-content-disposition-alist= の標準では、=text/*= が =inline= になる。同じ操作で付けた PDF は =attachment= だった。
+=mml-content-disposition-alist= の標準では、 =text/*= が =inline= になる。同じ操作で付けた PDF は =attachment= だった。
 全部を添付にしたかったので、設定を次のようにした。
 
 #+begin_src emacs-lisp
 mml-content-disposition-alist '((t . "attachment"))
 #+end_src
 
-何も読み込まない Emacs で、=a.c= が =attachment= になることを確かめてある。日本語のファイル名の PDF は、受け取った側で元のファイルと同じ内容だった（バイト列を比べた）。
+何も読み込まない Emacs で、 =a.c= が =attachment= になることを確かめてある。日本語のファイル名の PDF は、受け取った側で元のファイルと同じ内容だった（バイト列を比べた）。
 
 *** 「Client host rejected: Access denied」
 添付付きのメールを送ろうとしたとき、一度だけ、サーバーに断られた。
@@ -11402,7 +11429,7 @@ Error: channel work: far side box Sent Messages cannot be opened anymore.
 =Patterns= に =!"Sent Messages"= を足して外した。手元の 62 通はそのまま残してある。
 
 *** 送信済みの控えがごみ箱に入っていた件
-ty07 で送ったテストメール 2 通の控えが、=/ty07/Sent Messages= ではなく =/ty07/Trash= にあった（フラグは =S= と =T=）。
+ty07 で送ったテストメール 2 通の控えが、 =/ty07/Sent Messages= ではなく =/ty07/Trash= にあった（フラグは =S= と =T=）。
 mu4e の既定は、控えを =Sent Messages= に保存する動きで、画面の =Fcc= も =/ty07/Sent Messages/...= を指していた。
 そのあとにもう 1 通、何も触らずに送ると、控えは =Sent Messages= に入った。
 =T= のフラグは、保存のときではなく、削除の操作で付く印だ。なので、手で削除したのだろうと考えているが、その操作を見たわけではなく、確かめていない。
