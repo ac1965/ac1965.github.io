@@ -340,7 +340,7 @@ content/ （ox-hugo で生成。Git 管理下。直接編集しない）
 | --- | --- | --- |
 | 1 | `make verify` | `all-posts.org` を検査します（書き出しの前） |
 | 2 | Emacs で書き出し | `content/` を更新します |
-| 3 | `make verify-build` | `make verify`、`./prepare-content.sh`、Hugo ビルドの順に確認します |
+| 3 | `make verify-build` | `make verify`、`./deploy.sh`（画像の同期と Hugo ビルド）、画像の参照切れの順に確認します |
 | 4 | `hugo server --buildDrafts --disableFastRender` | ブラウザで表示と画像を確認します |
 | 5 | ステージ → commit → push → CI の確認 | `main` への push で公開されます（[手順](#commitpushci-の確認)） |
 
@@ -697,7 +697,8 @@ apexには元々AレコードもAAAAレコードも一切存在せず、単純�
 ただし、`hugo` のビルドは画像参照切れをエラーとして
 検出しないため、*ビルドが成功したからといって画像が正しく表示されている
 とは限りません*。記事を大きく触った後は、実際に公開されたページを
-目視で確認してください。
+目視で確認してください。参照切れは `make verify-build` でも調べられます
+（出力した HTML の画像が対象です）。
 
 # License
 

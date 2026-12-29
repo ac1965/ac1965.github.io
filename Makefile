@@ -17,7 +17,7 @@ help:
 	@echo "利用可能なターゲット:"
 	@echo "  make verify          - $(ORG_FILE) を検査し、HEAD より増えた指摘があれば失敗する（ox-hugo の前）"
 	@echo "  make verify-export   - .git/ の中へ試しに書き出し、ox-hugo のエラーを調べる（verify に含む）"
-	@echo "  make verify-build    - ox-hugo の後に prepare-content.sh と Hugo ビルドで確認する"
+	@echo "  make verify-build    - ox-hugo の後に Hugo ビルドと画像の参照切れを確認する"
 	@echo "  make deps            - hugo/go/git/rsync/zsh の有無を確認する"
 	@echo "  make update-check    - Hugo/Blowfishの最新版とテーマのmin/max・互換性を確認する（読み取りのみ）"
 	@echo "  make update-config   - テーマのconfig/_defaultの差分を確認する（FROM=旧版 TO=新版、既定は現在→最新）"
@@ -70,13 +70,13 @@ verify-export:
 		--eval '(progn (setq org-id-locations-file (expand-file-name "org-id-locations")) (find-file "all-posts.org") (org-hugo-export-wim-to-md :all-subtrees))' >log 2>&1 \
 		|| { echo "[export] 書き出しに失敗しました（全文: $(VERIFY_EXPORT)/log）:"; grep -m1 '^Error:' log | cut -c1-300; exit 1; }
 
-# ox-hugo で書き出した後の検証。prepare-content.sh は content/ を更新する。
-# Hugo の出力はメモリ上に作り、public/ は書き換えない。
+# ox-hugo で書き出した後の検証。deploy.sh の中の prepare-content.sh は content/ を
+# 更新する。Hugo の出力は一時ディレクトリに作り、public/ は書き換えない。
+# CHECK_IMAGES=1 で、出力した HTML の画像の参照切れも調べる。
 verify-build: verify
 	@test -z "$$(git status --porcelain -- $(ORG_FILE))" -o -n "$$(find $(OUTDIR) -name index.md -newer $(ORG_FILE) | head -1)" \
 		|| { echo "$(ORG_FILE) を直したあと、書き出されていません。ox-hugo で書き出してください" >&2; exit 1; }
-	./prepare-content.sh $(DEPLOY_FLAGS)
-	hugo --minify --renderToMemory
+	CHECK_IMAGES=1 ./deploy.sh $(DEPLOY_FLAGS)
 
 ## --- 依存ツールの確認 -------------------------------------------------
 # hugo/git/rsync は deploy.sh の require_cmd でも見ているが、

@@ -39,6 +39,13 @@ if ! (cd "${SCRIPT_DIR}" && hugo --minify --destination "${BUILD_TMPDIR}"); then
 fi
 info "ローカルビルド成功。GitHub Actionsでも同様にビルドできる見込みです。"
 
+# make verify-build からは CHECK_IMAGES=1 で呼ぶ。ビルドは画像の参照切れを
+# エラーにしないので、出力した HTML を調べる。
+if [[ "${CHECK_IMAGES:-0}" == "1" ]]; then
+	step "画像の参照切れの確認"
+	python3 "${SCRIPT_DIR}/check_images.py" "${BUILD_TMPDIR}" || abort "画像の参照切れがあります。上の一覧を確認してください。"
+fi
+
 step "次の手順(手動)"
 echo "  git add all-posts.org content && gen-commit-msg.sh --commit && ./push-and-watch.sh"
 echo ""
