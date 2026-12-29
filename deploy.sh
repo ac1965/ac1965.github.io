@@ -40,8 +40,6 @@ fi
 info "ローカルビルド成功。GitHub Actionsでも同様にビルドできる見込みです。"
 
 step "次の手順(手動)"
-echo "  git add content"
-echo "  git commit -m \"content: ...\""
-echo "  git push"
+echo "  git add all-posts.org content && gen-commit-msg.sh --commit && ./push-and-watch.sh"
 echo ""
 echo "push後、GitHub Actions が自動でビルド・公開します。"
