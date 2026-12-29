@@ -234,6 +234,9 @@ Live CD のイメージ作成には、以前は metro を使っていたのだ�
   # ./out.sh
   # ./mkrootimg.sh
 #+end_src
+
+（追記 2026-12-29）補足すると、chroot 側のディレクトリ名にある SquashFS は、Linux 向けの読み込み専用の圧縮ファイルシステムだ（[[https://docs.kernel.org/filesystems/squashfs.html][Linux カーネルの文書]]）。ファイルを圧縮して詰め込めるので、容量の限られる Live CD と相性がいい。流れとしては、chroot の中で環境を作り込み、それをイメージにまとめて、Grub から起動する形になる。普段の環境を汚さずに中身を作り直せるのが、chroot で作業する利点だ。作った Live CD は、イメージ化して仮想化ソフトで検証した。
+
 ** DONE awesome window manager :Awesome:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-ad26-26d8
@@ -245,6 +248,11 @@ Live CD のイメージ作成には、以前は metro を使っていたのだ�
 [[https://awesomewm.org/][awesome]] (当時のURLはリンク切れ) の設定を見直してみた。見た目にはあまり変わっていないように見えるかもしれないけど、tag（他のウィンドウマネージャでいうところのワークスペース）を動的に生成する shifty というのを使ってみている。
 
 - =git://github.com/bioe007/awesome-configs.git= (リンク切れ)
+
+（追記 2026-12-29）[[https://awesomewm.org/][awesome]] は X 向けのウィンドウマネージャで、設定や拡張を Lua で書けるのが特徴だ。公式サイトでも、環境を細かく制御したい利用者や開発者を主な対象にしている。
+
+本文の shifty は、awesome でタグを動的に扱うためのライブラリだ（[[https://github.com/bioe007/awesome-shifty][awesome-shifty]]）。あらかじめ決まった数のタグを並べておくのではなく、必要になったときに作る使い方ができる。
+
 ** DONE Guruplug Std. :Guruplug:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-f5af-e341
@@ -263,6 +271,13 @@ Live CD のイメージ作成には、以前は metro を使っていたのだ�
 - =http://www.plugcomputer.org/= (リンク切れ)
 - =http://plugcomputer.org/plugwiki/index.php?title=Main_Page= (リンク切れ)
 - =http://www.openplug.org/data/= (リンク切れ)
+
+（追記 2026-12-29）GuruPlug は、コンセントに挿して使う小型サーバー「プラグコンピュータ」の一つだ。後で届いた実機の起動ログでは、SoC は Marvell の Kirkwood 88F6281、メモリは 512MB、NAND フラッシュは 512MiB になっている。CPU は ARM なので、手元の x86 のパソコンとは別の環境でプログラムを用意する必要がある。
+
+無料で付くという JTAG モジュールは、基板の内部に直接つないで調べたり書き込んだりするためのもので、起動しなくなったときの頼みの綱になる。
+
+この GuruPlug では honeypot を動かすつもりだったが、その後の法令改正で断念した。2011年の刑法改正で、コンピュータ・ウイルスに関する罪（不正指令電磁的記録に関する罪）が新設され、同年7月14日に施行されている（[[https://www.npa.go.jp/hakusyo/h23/honbun/html/1-toku2_3_2.html][平成23年版 警察白書]]）。この記事を書いた2010年は、その施行より前だ。
+
 ** DONE xmonad window manager :Xmonad:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-1620-4255
@@ -274,6 +289,11 @@ Live CD のイメージ作成には、以前は metro を使っていたのだ�
 awesome が最高だと思っていたけど、[[http://xmonad.org/][Xmonad]] はさらに良かった。キーボードだけで操作できるし、awesome と違って設定ファイルが多少おかしくなっても以前の設定のまま動いてくれるので、使う側としては安心感がある。awesome で気に入っていたものは、だいたい xmonad 側にも揃っている。bioe007 が書いた awesome の revelation がお気に入りだったので、同じようなものが xmonad にもないか、いま探しているところ。
 
 - git clone git://github.com/jelly/dotfiles.git
+
+（追記 2026-12-29）[[https://xmonad.org/][xmonad]] は X 向けのタイル型ウィンドウマネージャで、本体も設定も Haskell で書かれている。ウィンドウは自動で並べられ、レイアウトはワークスペースごとに切り替えられる。マウスがなくても操作できることを前提に作られている。
+
+設定ファイル =xmonad.hs= は、コンパイルしてから使う仕組みになっている。そのため、書き間違えて再コンパイルに失敗しても、それまでの状態のまま使い続けられる（[[https://xmonad.org/TUTORIAL.html][公式チュートリアル]]）。本文で触れた安心感は、この仕組みによるものだ。
+
 ** DONE Xmonad for Backtrack4 :Xmonad:Backtrack4:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-3be9-c756
@@ -324,6 +344,11 @@ BackTrack 4 に xmonad を入れてみた。
   KDEWM=/usr/bin/xmonad
   chmod +x $HOME/.kde3/env/set_window_manager.sh
 #+end_src
+
+（追記 2026-12-29）BackTrack は、セキュリティの監査や侵入テストに使う道具をまとめた Linux ディストリビューションだ。
+
+上の設定は =XMonad.Config.Kde= を読み込んでいるので、KDE のデスクトップ上でウィンドウマネージャを xmonad に置き換える形になる。後半のコマンドは、xmonad 本体と合わせて、日本語の言語パック、かな漢字変換の Anthy（SCIM 経由）、VL ゴシックのフォントを入れている。日本語で使うための下準備をまとめてやっているわけだ。
+
 ** DONE USB Encrypt for Backtrack :Backtrack:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-3bdc-01ca
@@ -486,6 +511,9 @@ BackTrack 4のフォーラム (リンク切れ: =http://www.backtrack-linux.org/
 ```
 {{</details>}}
 #+end_export
+
+（追記 2026-12-29）ここで使う LUKS は、Linux で広く使われているディスク暗号化の方式で、 =cryptsetup= というツールで操作する（[[https://gitlab.com/cryptsetup/cryptsetup][cryptsetup]]）。squashfs は読み込み専用の圧縮ファイルシステムなので、これを暗号化しておけば、USB メモリを落としても中身をそのまま読まれずに済む。持ち歩く道具には向いた組み合わせだ。作ったものは実際に使えた。
+
 ** DONE Guruplug 届くまでにやったこと :Guruplug:Crossdev:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-ceb7-ee44
@@ -821,6 +849,9 @@ perl と Linux-PAM についてはクロスコンパイルがうまくいかな�
    ```
    {{</details>}}
 #+end_export
+
+（追記 2026-12-29）全体の流れをまとめると、まず crossdev で ARM 向けのクロスコンパイラを用意し、次に U-Boot とカーネル、最後にルートファイルシステムを作る順番になる。crossdev は、ホスト側の Gentoo の道具立てを使って、別の CPU 向けの環境を組み立てるスクリプト群だ（[[https://wiki.gentoo.org/wiki/Crossdev][Gentoo Wiki: Crossdev]]）。stage1 は、そこから先を組み立てるための道具一式が入った、ごく基本的なシステムを指す（[[https://wiki.gentoo.org/wiki/Stage_file][Gentoo Wiki: Stage file]]）。
+
 ** DONE Xorg :Xorg:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-bba0-bea3
@@ -939,6 +970,9 @@ MASKを外して、udev をアップデートする。
       Option "TapButton1" "1"
   EndSection
 #+end_src
+
+（追記 2026-12-29）xorg-server 1.8 では、入力機器の検出に HAL の代わりに udev を使えるようになり、設定の断片を =xorg.conf.d= に置く仕組みも加わった（[[https://www.x.org/XorgHAL/][X.Org の解説]]）。本文でキーボードとマウスが認識されなくなり、udev の更新と =xorg.conf.d= への設定追加で解決したのは、この切り替えに当たる。
+
 ** DONE Guruplug Arrived :Guruplug:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-e6dc-e8c7
@@ -1354,6 +1388,12 @@ MASKを外して、udev をアップデートする。
 ```
 {{</details>}}
 #+end_export
+
+（追記 2026-12-29）ここまでの手順を整理すると、JTAG ボードを USB でつなぎ、現れたシリアルデバイスを =screen= で 115200bps で開き、U-Boot のプロンプトや起動ログを読む、という流れになる。ネットワークの設定が済んでいない段階でも、シリアルコンソールなら起動の最初から様子が見える。
+
+ログからは、U-Boot 2009.11-rc1 で起動し、Linux 2.6.32 が NAND 上の UBIFS をルートファイルシステムにしていることがわかる。
+
+届いたときは、わくわくした。
 
 [fn:1] 先行予約だと JTAG ボードが無料でついてくるのだけど、PC に JTAG ボードが必需品になっている。後発で買った人は自分で工作するか、諦めるかのどちらか。とはいえ必要ない人だっているので、一概にどちらがいいとは言えない。
 ** DONE Guruplug Subsequent :Guruplug:
@@ -2100,6 +2140,8 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
 ```
 {{</details>}}
 #+end_export
+
+（追記 2026-12-29）言葉を少し補足する。U-Boot は組み込み機器向けのブートローダで、ハードウェアを初期化してカーネルを読み込む役目をする（[[https://raw.githubusercontent.com/u-boot/u-boot/master/README][README]]）。stage3 は Gentoo が配布している、基本的なシステム一式をまとめたアーカイブだ（[[https://wiki.gentoo.org/wiki/Stage_file][Gentoo Wiki: Stage file]]）。honeyd はネットワーク上に仮想のホストを作り出す小さなデーモンで、そのホストがどの OS のように見えるかも調整できる（[[https://www.honeyd.org/][honeyd.org]]）。なお、ここで将来の目標にしている honeypot は、その後の法令改正で断念した。
 # NOTE: このタグ("四季・ユートピアノ")には Org のインラインタグで許容されない文字(・)が含まれるため、他記事と異なりインライン化せず :EXPORT_HUGO_TAGS: プロパティのまま残している。
 ** DONE 四季・ユートピアノ 中尾幸世さん
 :PROPERTIES:
@@ -2133,6 +2175,8 @@ YouTubeでしか再生できないので、「YouTubeで見る」をクリック
 [[https://github.com/yt-dlp/yt-dlp][yt-dlp]] みたいなダウンローダーで映像を落とすのは、たしか違法だったはず🤔　アップロードしたり売ったりするのが違法だというのは覚えているんだけど、細かいところはあやふやになってしまった。
 
 （追記 2026-12-29）[[https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/online.html][文化庁の案内]]では、2012年10月から刑罰の対象になったのは、販売や有料配信されている音楽・映像が違法に配信されているものを、そうと知りながら録音・録画する行為とされている。
+
+（追記 2026-12-29）『四季・ユートピアノ』は、文化庁芸術祭テレビドラマ部門大賞、イタリア賞テレビドラマ部門グランプリ、国際エミー賞優秀作品賞などを受けた作品だ。佐々木昭一郎氏の作品は、ロケ先の一般の人に演技をつけて撮るドキュメンタリー風の作り方と、音と音楽を重んじるところに特徴がある。この作品ではピアノと、マーラーの交響曲第4番が使われている（[[https://ja.wikipedia.org/wiki/%E4%BD%90%E3%80%85%E6%9C%A8%E6%98%AD%E4%B8%80%E9%83%8E][Wikipedia]]）。
 
 ** DONE Hexo でハロー :Hexo:
 :PROPERTIES:
@@ -2292,6 +2336,9 @@ source/_posts/My-New-Post.md をエディタで編集する（[[https://help.git
 #+end_src
 
 詳しくは： [[http://hexo.io/docs/generating.html][Generating]]
+
+（追記 2026-12-29）Hexo は、Markdown などで書いた記事から静的なファイルを生成するブログ用のフレームワークだ（[[https://hexo.io/docs/][公式ドキュメント]]）。サーバー側にプログラムやデータベースを置かなくてよいので、生成したファイルを GitHub に置くだけで公開できる。この記事の手順が「生成してデプロイする」という流れになっているのは、そのためだ。
+
 ** DONE Using Packer for ArchAssault :ArchAssault:Packer:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2015-92a5-278e
@@ -2365,6 +2412,9 @@ Cuckoo環境の半自動生成
 - ArchAssault (リンク切れ: =https://www.archassault.org=)
 - [[https://github.com/elasticdog/packer-arch][Arch Linux用のPackerテンプレ]]
 - オレオレ Packer (リンク切れ: =https://github.com/ac1965/archassault-packer=)
+
+（追記 2026-12-29）用語を補足すると、Vagrant の box は Vagrant の環境を配るためのパッケージ形式で、一度用意すれば同じ作業環境を何度でも立ち上げられる（[[https://developer.hashicorp.com/vagrant/docs/boxes][公式ドキュメント]]）。Cuckoo Sandbox は、怪しいファイルを隔離した環境で動かして、ふるまいを自動で調べるためのソフトだ。2010年の Google Summer of Code で始まった（[[https://cuckoo.readthedocs.org/en/latest/introduction/what/][公式ドキュメント]]）。
+
 ** DONE 健康診断 :健康診断:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2016-fbf9-cc8d
@@ -2498,6 +2548,9 @@ Hexo と大きく違うのは、デプロイの仕組みが利用者まかせに
 ```
 {{</details>}}
 #+end_export
+
+（追記 2026-12-29）Hugo は Go で書かれた静的サイトジェネレータで、生成の速さを重視して作られている（[[https://gohugo.io/about/introduction/][公式サイト]]）。Hexo が Node.js の環境を前提にするのに対して、Hugo は Homebrew などで本体を入れればすぐ使える。
+
 ** DONE iPhone 12 Pro :iPhone:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2020-4b4f-83fe
@@ -2526,6 +2579,9 @@ Hexo と大きく違うのは、デプロイの仕組みが利用者まかせに
 [[file:2nd-shot.png]]
 
 部屋の照明を落として、PCの画面光だけで撮った一枚。
+
+（追記 2026-12-29）仕様を比べると、8 Plus は5.5インチの画面で重さが202g、12 Pro は6.1インチの画面で189g だ（[[https://support.apple.com/en-us/111950][8 Plus の仕様]]、[[https://support.apple.com/en-us/111875][12 Pro の仕様]]）。画面は大きくなったのに本体は軽く、持ちやすくなったと感じたことと合っている。認証も、ホームボタンの Touch ID から、カメラで顔を見分ける Face ID に変わった。
+
 ** DONE 不要不急 :COVID_19:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2021-3072-328a
@@ -2538,6 +2594,8 @@ Hexo と大きく違うのは、デプロイの仕組みが利用者まかせに
 人にとって本当に必要な体験というのは、実は「不要不急」の中から生まれるものが多いように思う。
 
 不要不急が制限されているコロナ禍のなかで、人は豊かな生活を求めることができるのだろうか。
+
+（追記 2026-12-29）この記事を書いた2021年2月は、新型コロナウイルス感染症の2回目の緊急事態宣言が出ていた時期だ。2月2日に、10都府県を対象に3月7日まで延長することが決まっている（[[https://www.kantei.go.jp/jp/99_suga/actions/202101/07corona.html][首相官邸: 1月7日の対策本部]]、[[https://japan.kantei.go.jp/99_suga/statement/202102/_00003.html][首相会見]]）。
 
 ** DONE 貝殻喫茶室 :貝殻喫茶室:
 :PROPERTIES:
@@ -2627,6 +2685,10 @@ The Shirelles - Foolish Little Girl
 
 The Rivingtons - Papa Oom Mow Mow
 =https://www.youtube.com/watch?v=EQrQjNNZCAo= (リンク切れ)
+
+（追記 2026-12-29）「君は天然色」は1981年3月21日発売のアルバム『A LONG VACATION』の曲で、この記事を書いた2021年は発売40周年にあたり、3月21日に[[https://www.sonymusic.co.jp/Music/Info/LV40/][40周年記念盤]]が出ている。「風立ちぬ」は1981年10月7日発売の[[https://ja.wikipedia.org/wiki/%E9%A2%A8%E7%AB%8B%E3%81%A1%E3%81%AC_(%E6%9D%BE%E7%94%B0%E8%81%96%E5%AD%90%E3%81%AE%E6%9B%B2)][松田聖子のシングル]]で、大瀧さんが作曲した。「うなずきマーチ」は[[https://ja.wikipedia.org/wiki/%E3%81%86%E3%81%AA%E3%81%9A%E3%81%8D%E3%83%88%E3%83%AA%E3%82%AA][うなずきトリオ]]の曲で、大瀧さんが作詞・作曲とプロデュースを手がけている。
+
+元ネタを聴き比べて、特に驚いたのは「風立ちぬ」だった。
 ** DONE 2021 GW なろう系小説 :なろう系小説:GW:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2021-4317-c611
@@ -2676,6 +2738,8 @@ GW はこれからが本番 :laughing:
 #+end_export
 
 
+（追記 2026-12-29）ここで挙げた3作品は、この2021年にアニメも放送された。「聖女の魔力は万能です」は[[https://anime.eiga.com/program/109133/][4月から6月]]、「転生したらスライムだった件」は[[https://ja.wikipedia.org/wiki/%E8%BB%A2%E7%94%9F%E3%81%97%E3%81%9F%E3%82%89%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0%E3%81%A0%E3%81%A3%E3%81%9F%E4%BB%B6_(%E3%82%A2%E3%83%8B%E3%83%A1)][第2期が1月〜3月と7月〜9月]]の分割2クール、「無職転生」も[[https://dengekionline.com/articles/187083][2クール]]の放送だった。
+
 ここから下は本文と関係なし。備忘録。
 
 :scream: :boom: :musical_note: :musical_note: :hankey:
@@ -2720,6 +2784,8 @@ CLOSED: [2024-03-16 Sat 13:14]
 寝ながら使うイヤフォンとしても、音質・音圧ともに好みに合っていて、今では一軍として活躍している。
 
 [[file:coffee-bean.png]]
+
+（追記 2026-12-29）CCZ Coffee Bean は、10mm のダイナミックドライバーを左右に1基ずつ使うイヤフォンで、公表されている再生周波数帯域は 20Hz〜20kHz だ（[[https://mobileaudiophile.com/in-ear-earphones-iem-iems-reviews/ccz-coffee-bean/][Mobile Audiophile のレビュー]]）。
 ** DONE 葬送のフリーレン :Frieren:葬送のフリーレン:
 CLOSED: [2024-03-23 Sat 10:27]
 :PROPERTIES:
@@ -2749,6 +2815,8 @@ CLOSED: [2024-03-23 Sat 10:27]
 [出典:Wikipedia](https://ja.m.wikipedia.org/wiki/葬送のフリーレン)
 {{</details>}}
 #+end_export
+
+（追記 2026-12-29）原作は山田鐘人、作画はアベツカサで、[[https://ja.wikipedia.org/wiki/%E8%91%AC%E9%80%81%E3%81%AE%E3%83%95%E3%83%AA%E3%83%BC%E3%83%AC%E3%83%B3][『週刊少年サンデー』で2020年から連載している]]。テレビアニメ第1期は全28話で、制作はマッドハウスだ。
 
 *** アニメ最終話
 
@@ -2853,6 +2921,8 @@ CLOSED: [2024-03-30 Sat 14:52]
 
 （追記 2026-12-29）このサイトは、いまは GitHub Actions でビルドして GitHub Pages に公開している。
 
+（追記 2026-12-29）当時つまずいた CNAME については、独自の GitHub Actions ワークフローで公開する場合、CNAME ファイルは無視されるので不要だ。独自ドメインはリポジトリの Settings > Pages で設定する（[[https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages][GitHub Docs]]）。
+
 ** DONE ThemeをBlowfishにした :Hugo:Blowfish:
 CLOSED: [2024-04-17 Wed 22:49]
 :PROPERTIES:
@@ -2874,6 +2944,8 @@ CLOSED: [2024-04-17 Wed 22:49]
 
 {{< webcard "https://ncode.syosetu.com/n7944cf/" >}}
 #+end_export
+
+（追記 2026-12-29）[[https://themes.gohugo.io/themes/blowfish][Blowfish]] は、Nuno Coracao 氏が作っている Tailwind CSS ベースの Hugo テーマで、MIT ライセンスで公開されている。標準のショートコードに加えて、GitHub のリポジトリカードなどの[[https://blowfish.page/docs/shortcodes/][独自のショートコード]]が使える。
 ** DONE ひさしぶりに Miles をききたくなった :MilesDavis:
 CLOSED: [2024-04-21 Sun 01:12]
 :PROPERTIES:
@@ -2917,6 +2989,8 @@ Bitches Brew のジャケットアートワークなんかも好きだった。
 {{< youtubeLite id="XIOZHH8rtZ0" label="Hannibal" >}}
 #+end_export
 
+（追記 2026-12-29）[[https://en.wikipedia.org/wiki/Kind_of_Blue][Kind of Blue]] は1959年の3月と4月に録音されたアルバムで、=So What= はその1曲目だ。[[https://www.moma.org/collection/works/188962][Bitches Brew のジャケット]]（1970年）は画家の Mati Klarwein の作品。最後に貼った「Hannibal」は、1989年のアルバム [[https://en.wikipedia.org/wiki/Amandla_(album)][Amandla]] に入っている。
+
 [fn:1] [[https://tools.applemediaservices.com/apple-music]]
 ** DONE 犬山祭 :犬山祭:
 CLOSED: [2024-04-27 Sat 12:03]
@@ -2946,6 +3020,8 @@ CLOSED: [2024-04-27 Sat 12:03]
 #+begin_export HUGO
 {{<carousel images="inuyama-fest/*" aspectRatio="16-9" interval="2500">}}
 #+end_export
+
+（追記 2026-12-29）犬山祭の車山行事は国の重要無形民俗文化財で、2016年には「山・鉾・屋台行事」の一つとして[[https://ja.wikipedia.org/wiki/%E7%8A%AC%E5%B1%B1%E7%A5%AD][ユネスコ無形文化遺産]]に登録されている。
 
 [fn:1] 車山(やま)は他地域の祭における山車や曳山のことで、3層(下層がお囃子所、最上層にはからくりが置かれ、中層は「中山」と呼ばれて最上層のからくりを動かす層)の独特な構造。
 ** DONE 烏は主を選ばない :烏は主を選ばない:
@@ -2978,6 +3054,8 @@ CLOSED: [2024-04-28 Sun 13:42]
 
 {{<webcard "https://www.amazon.co.jp/gp/video/detail/0NCCWYPWNQFQPNMNJZ2MDO9DSK/">}}
 #+end_export
+
+（追記 2026-12-29）テレビアニメは[[https://ja.wikipedia.org/wiki/%E5%85%AB%E5%92%AB%E7%83%8F%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA][2024年4月6日から9月21日まで]] NHK総合で放送された。アニメーション制作はぴえろだ。
 ** DONE 五月晴れの昼下がり :GW:
 CLOSED: [2024-05-04 Sat 15:19]
 :PROPERTIES:
@@ -3601,6 +3679,8 @@ make distclean && ./autogen.sh  && \
 
 （追記 2026-12-29） =LIBRARY_PATH= はリンク時の検索先なので、このエラーが直ったのはシンボリックリンクの効果と思われる。また、このスクリプトは =APPS= が未定義のまま =rm -fr "${APPS}"= を実行するので、そのまま使わないこと。
 
+（追記 2026-12-29）ネイティブコンパイルは [[https://www.gnu.org/software/emacs/news/NEWS.28.1][Emacs 28.1]] から選べるようになった機能だ。
+
 [fn:1] Emacs のエディタ機能は大量の Lisp で作られているため処理速度は遅く重たい。ネイティブコンパイルとは Lisp の関数をネイティブコード（機械語）に変換する機能で、実行中にバックグラウンドで自動的にコンパイルすることもでき、動作が速くなることが期待される。
 ** DONE ボクが満足するような最強のエディタを作って :Emacs:ChatGPT:
 CLOSED: [2024-07-30 Tue 16:48]
@@ -3647,6 +3727,8 @@ CLOSED: [2024-09-29 Sun 17:05]
 今年の夏休みも終わった。
 
 吉田拓郎の「夏休み」の歌詞が頭の中で繰り返し流れている。1日の半分くらいは横になって過ごしていた。疲れが溜まっている気分だったので、まあ仕方ない。
+
+（追記 2026-12-29）「夏休み」は1971年に発表された曲で、ライブ・アルバム『よしだたくろう オン・ステージ ともだち』で[[https://ja.wikipedia.org/wiki/%E5%A4%8F%E4%BC%91%E3%81%BF_(%E5%90%89%E7%94%B0%E6%8B%93%E9%83%8E%E3%81%AE%E6%9B%B2)][初めて発表された]]。
 ** DONE macOSメモ :macOS:
 CLOSED: [2024-10-27 Sun 10:11]
 :PROPERTIES:
@@ -4059,6 +4141,8 @@ Ollamaでは、カスタムモデルの設定ファイルとして _Modelfile_ �
 #+end_export
 
 教科書的な説明を淡々と返してくるだけかと思いきや、ちゃんと動く（つもりの）コードまで組み立ててくるのは、正直ちょっと感動した。エラーが残っている部分はご愛嬌として、年末年始はこのあたりをもう少し触って、実用に耐えるくらいまで設定を詰めていきたい。
+
+（追記 2026-12-29）上の回答は Llama を「オープンソース」と呼んでいるが、実際には Meta 独自の[[https://www.llama.com/llama3/license/][コミュニティライセンス]]で配布されていて、Open Source Initiative は[[https://opensource.org/blog/metas-llama-license-is-still-not-open-source][オープンソースではないとしている]]。
 ** DONE 備忘録(Emacsのショートカットキー) :Emacs:
 CLOSED: [2024-11-16 Sat 02:25]
 :PROPERTIES:
@@ -4158,6 +4242,8 @@ CLOSED: [2024-11-16 Sat 02:25]
 | キーバインド | 機能             |
 |------------+-----------------|
 | M-x        | 拡張コマンドを実行 |
+
+（追記 2026-12-29）キーに割り当てられたコマンドは、標準の Emacs なら =C-h k= （[[https://www.gnu.org/software/emacs/manual/html_node/emacs/Key-Help.html][describe-key]]）で確認できる。上の表のとおり、この設定ではヘルプを =C-?= に割り当てている。
 
 ** DONE 2026年の生成AI、エンジニア的に気になるトレンド3選 :LLM:Trend:
 :PROPERTIES:
