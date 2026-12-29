@@ -2,7 +2,7 @@
 title = "Yinyoo インイヤーモニター カナル型 CCZ Coffee Bean"
 author = ["YAMASHITA Takao"]
 date = 2024-03-16T13:14:00+09:00
-lastmod = 2026-12-27T10:51:52+09:00
+lastmod = 2026-12-29T11:38:07+09:00
 tags = ["CCZ", "中華イヤフォン"]
 categories = ["Life"]
 draft = false

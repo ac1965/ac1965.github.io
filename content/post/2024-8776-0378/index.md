@@ -2,7 +2,7 @@
 title = "犬山祭"
 author = ["YAMASHITA Takao"]
 date = 2024-04-27T12:03:00+09:00
-lastmod = 2026-12-27T10:51:52+09:00
+lastmod = 2026-12-29T11:38:07+09:00
 tags = ["犬山祭"]
 categories = ["Life"]
 draft = false

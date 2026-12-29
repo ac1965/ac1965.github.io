@@ -2,7 +2,7 @@
 title = "Guruplug 届くまでにやったこと"
 author = ["YAMASHITA Takao"]
 date = 2010-04-14T23:31:00+09:00
-lastmod = 2026-12-27T10:51:52+09:00
+lastmod = 2026-12-29T11:38:06+09:00
 tags = ["Guruplug", "Crossdev"]
 categories = ["Tech"]
 draft = false

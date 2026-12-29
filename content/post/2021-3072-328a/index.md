@@ -2,7 +2,7 @@
 title = "不要不急"
 author = ["YAMASHITA Takao"]
 date = 2021-02-20T16:43:00+09:00
-lastmod = 2026-12-27T10:51:52+09:00
+lastmod = 2026-12-29T11:38:07+09:00
 tags = ["COVID-19"]
 categories = ["Life"]
 draft = false

@@ -2,7 +2,7 @@
 title = "葬送のフリーレン"
 author = ["YAMASHITA Takao"]
 date = 2024-03-23T10:27:00+09:00
-lastmod = 2026-12-27T10:51:52+09:00
+lastmod = 2026-12-29T11:38:07+09:00
 tags = ["Frieren", "葬送のフリーレン"]
 categories = ["Entertainment"]
 draft = false

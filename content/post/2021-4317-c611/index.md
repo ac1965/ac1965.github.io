@@ -2,7 +2,7 @@
 title = "2021 GW なろう系小説"
 author = ["YAMASHITA Takao"]
 date = 2021-05-01
-lastmod = 2026-12-27T10:51:52+09:00
+lastmod = 2026-12-29T11:38:07+09:00
 tags = ["なろう系小説", "GW"]
 categories = ["Entertainment"]
 draft = false

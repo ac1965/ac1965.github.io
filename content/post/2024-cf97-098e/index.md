@@ -2,7 +2,7 @@
 title = "烏は主を選ばない"
 author = ["YAMASHITA Takao"]
 date = 2024-04-28T13:42:00+09:00
-lastmod = 2026-12-27T10:51:52+09:00
+lastmod = 2026-12-29T11:38:07+09:00
 tags = ["烏は主を選ばない"]
 categories = ["Entertainment"]
 draft = false
