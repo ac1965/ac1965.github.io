@@ -2,7 +2,7 @@
 title = "Guruplug 届くまでにやったこと"
 author = ["YAMASHITA Takao"]
 date = 2010-04-14T23:31:00+09:00
-lastmod = 2026-12-29T11:38:06+09:00
+lastmod = 2026-12-29T15:27:59+09:00
 tags = ["Guruplug", "Crossdev"]
 categories = ["Tech"]
 draft = false
@@ -13,15 +13,14 @@ draft = false
 
 ## 1日目 {#日目}
 
-クロスコンパイル環境やルートファイルシステムまわりの作業メモ。[GuruPlug Wiki](http://www.plugcomputer.org/plugwiki/index.php/GuruPlug%22) に自分なりの補足を加えたものも含んでいる。
+クロスコンパイル環境やルートファイルシステムまわりの作業メモ。GuruPlug Wiki (リンク切れ: `http://www.plugcomputer.org/plugwiki/index.php/GuruPlug%22`) に自分なりの補足を加えたものも含んでいる。
 
 
 ### 参考にしたポイント {#参考にしたポイント}
 
--   [cross-development](http://www.gentoo.org/proj/en/base/embedded/cross-development.xml)
--   [Building
-    Kernel](http://computingplugs.com/index.php/Building_a_custom_kernel)
--   [GuruPlug](http://www.plugcomputer.org/plugwiki/index.php/GuruPlug)
+-   [Cross build environment](https://wiki.gentoo.org/wiki/Cross_build_environment) (当時の cross-development のURLはリンク切れ)
+-   Building Kernel (リンク切れ: `http://computingplugs.com/index.php/Building_a_custom_kernel`)
+-   GuruPlug (リンク切れ: `http://www.plugcomputer.org/plugwiki/index.php/GuruPlug`)
 
 クロスコンパイルは [GNU Hurd](http://www.gnu.org/software/hurd/) で遊んで以来ずっと触っていなかったけれど、Gentoo だとかなり楽にできる。
 
@@ -40,7 +39,7 @@ sudo crossdev armv5tel-softfloat-linux-gnueabi
 
 ```sh
 sudo git clone git://git.denx.de/u-boot-marvell.git u-boot-marvell.git
-sudo cd u-boot-marvell.git
+cd u-boot-marvell.git
 sudo git checkout -b testing origin/testing
 sudo make mrproper
 sudo make guruplug_config
@@ -49,8 +48,8 @@ sudo cp tools/mkimage /usr/bin
 sudo wget http://www.plugcomputer.org/plugwiki/images/8/81/Guruplug-patchset.tar.bz2
 sudo tar xfj Guruplug-patchset.tar.bz2
 sudo git clone git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-2.6.33.y.git
-sudo for p in guruplug-patchset/*; do patch -p1 -E -d linux-2.6.33.y.git < $p; done
-sudo cd linux-2.6.33.y.git
+for p in guruplug-patchset/*; do sudo patch -p1 -E -d linux-2.6.33.y.git < $p; done
+cd linux-2.6.33.y.git
 sudo make CROSS_COMPILE=armv5tel-softfloat-linux-gnueabi- ARCH=arm clean
 sudo make CROSS_COMPILE=armv5tel-softfloat-linux-gnueabi- ARCH=arm guruplug_defconfig
 sudo make CROSS_COMPILE=armv5tel-softfloat-linux-gnueabi- ARCH=arm uImage
@@ -58,8 +57,10 @@ sudo make CROSS_COMPILE=armv5tel-softfloat-linux-gnueabi- ARCH=arm modules
 sudo make CROSS_COMPILE=armv5tel-softfloat-linux-gnueabi- ARCH=arm modules_install INSTALL_MOD_PATH=/usr/armv5tel-softfloat-linux-gnueabi
 ```
 
+注: 上のコマンドのうち、Guruplug-patchset.tar.bz2 と linux-2.6.33.y.git の取得先はリンク切れ。
 
-### mtd-toolsのセットアップ {#mtd-toolsのセットアップ}
+
+### mtd-utilsのセットアップ {#mtd-toolsのセットアップ}
 
 git リポジトリ（git://git.infradead.org/mtd-utils.git）を使ってみることにする。ubifs でルートファイルシステムを構築するための準備。
 
@@ -72,7 +73,7 @@ sudo ebuild /usr/portage/sys-fs/mtd-utils/mtd-utils-99999999.ebuild clean
 
 ### ルートファイルシステムのセットアップ {#ルートファイルシステムのセットアップ}
 
-crossdev で作ったクロスコンパイラで基本システム（stage1）を構築しようとしたところ、\`cpio' のコンパイルで失敗してしまった。
+crossdev で作ったクロスコンパイラで基本システム（stage1）を構築しようとしたところ、 `cpio` のコンパイルで失敗してしまった。
 
 今日は眠いのでここまでにしておく。
 
@@ -94,7 +95,6 @@ armv5tel-softfloat-linux-gnueabi-emerge -av @system
   # NEVER change this
   CHOST="armv5tel-softfloat-linux-gnueabi"
   CBUILD=i686-pc-linux-gnu
-  CHOST=${CAHOST}
   ARCH="arm"
   ROOT=/usr/${CHOST}/
   ACCEPT_KEYWORDS="arm ~arm"
@@ -108,7 +108,7 @@ armv5tel-softfloat-linux-gnueabi-emerge -av @system
           idn glibc-omitfp \
           dvd dvdr cdda cddb \
 
-          mp3 vorbis wavepack wma mpeg ogg rtsp x264 win32codecs libv412 v4l2 v4l \
+          mp3 vorbis wavepack wma mpeg ogg rtsp x264 win32codecs libv4l2 v4l2 v4l \
           wifi bluetooth curl git -dso subversion lzma"
 
   APACHE2_MODULES=" \
@@ -136,6 +136,8 @@ armv5tel-softfloat-linux-gnueabi-emerge -av @system
 ```
 {{</details >}}
 
+注: make.conf の GENTOO_MIRRORS に指定している gentoo.gg3.net はリンク切れ。
+
 
 ## 2日目 {#日目-1}
 
@@ -144,7 +146,7 @@ armv5tel-softfloat-linux-gnueabi-emerge -av @system
 
 野良ebuildを挟んで解決。
 
--   src/filtypes.h の patch
+-   src/filetypes.h の patch
 
 <!--listend-->
 
@@ -211,7 +213,7 @@ src_unpack() {
 
 ### クロス環境での stage1 がエラーで出来ていない状態 {#クロス環境での-stage1-がエラーで出来ていない状態}
 
-肝心のguruplug本体がまだ届いていないので、焦らずゆっくり進めることにする。あとで distcc を使ってホストマシン側でコンパイルできるように、クロスコンパイル環境を作り直しておこう。
+肝心の GuruPlug 本体がまだ届いていないので、焦らずゆっくり進めることにする。あとで distcc を使ってホストマシン側でコンパイルできるように、クロスコンパイル環境を作り直しておこう。
 
 一度クロス環境を消して、ホスト環境とバージョンを合わせておくことにする。
 
@@ -238,16 +240,12 @@ sudo crossdev -t armv5tel-softfloat-linux-gnueabi \
 ## 4日目 {#日目-3}
 
 
-### クロスコンパイル環境で ARM(armv5tel)用の gentoo stage1 {#クロスコンパイル環境で-arm--armv5tel--用の-gentoo-stage1}
-
-ができたので動作確認をした
-
-:CUSTOM_ID: クロスコンパイル環境で-armarmv5tel用の-gentoo-stage1-ができたので動作確認をした
+### クロスコンパイル環境で ARM(armv5tel)用の gentoo stage1 ができたので動作確認をした {#クロスコンパイル環境で-armarmv5tel用の-gentoo-stage1-ができたので動作確認をした}
 
 perl と Linux-PAM についてはクロスコンパイルがうまくいかなかったので、こちらは別途自分で用意することにする。
 
 
-### <http://www.gentoo.org/proj/en/base/embedded/handbook/?part=1&chap=5> {#httpwww.gentoo.orgprojenbaseembeddedhandbookpart1chap5}
+### [Embedded Handbook](https://wiki.gentoo.org/wiki/Embedded_Handbook) (当時のURLはリンク切れ) {#httpwww.gentoo.orgprojenbaseembeddedhandbookpart1chap5}
 
  {{<details "QEMU の user-mode + binfmt + chroot で動作確認をした">}}
  ```
@@ -291,8 +289,8 @@ install -d /usr/armv5tel-softfloat-linux-gnueabi/sys
 (i684:/ ) mount --bind /usr/portage /usr/armv5tel-softfloat-linux-gnueabi/usr/portage
 (i684:/ ) mount --bind /proc /usr/armv5tel-softfloat-linux-gnueabi/proc
 (i684:/ ) mount --bind /sys /usr/armv5tel-softfloat-linux-gnueabi/sys
-(i684:/ ) chroot /usr/armv5tel-softfloat-linux-gnueab /bin/busybox mdev -s
-(i684:/ ) chroot /usr/armv5tel-softfloat-linux-gnueab /bin/bash --login
+(i684:/ ) chroot /usr/armv5tel-softfloat-linux-gnueabi /bin/busybox mdev -s
+(i684:/ ) chroot /usr/armv5tel-softfloat-linux-gnueabi /bin/bash --login
 # export PS1="(`uname -m`:chroot:\W) "
 (arm:chroot: /) env-update
 (arm:chroot: /) exit
@@ -302,3 +300,5 @@ install -d /usr/armv5tel-softfloat-linux-gnueabi/sys
 (i684:/ ) umount /proc/sys/fs/binfmt_misc
 ```
 {{</details>}}
+
+（追記 2026-12-29）全体の流れをまとめると、まず crossdev で ARM 向けのクロスコンパイラを用意し、次に U-Boot とカーネル、最後にルートファイルシステムを作る順番になる。crossdev は、ホスト側の Gentoo の道具立てを使って、別の CPU 向けの環境を組み立てるスクリプト群だ（[Gentoo Wiki: Crossdev](https://wiki.gentoo.org/wiki/Crossdev)）。stage1 は、そこから先を組み立てるための道具一式が入った、ごく基本的なシステムを指す（[Gentoo Wiki: Stage file](https://wiki.gentoo.org/wiki/Stage_file)）。

@@ -2,7 +2,7 @@
 title = "EmacsでLLM"
 author = ["YAMASHITA Takao"]
 date = 2024-11-10T22:33:00+09:00
-lastmod = 2026-12-29T11:38:07+09:00
+lastmod = 2026-12-29T15:28:00+09:00
 tags = ["Emacs", "Ollama", "Ellama", "LLM"]
 categories = ["Tech"]
 draft = false
@@ -110,7 +110,7 @@ GPT（特にGPT-3やGPT-4）はOpenAIが開発したLLMで、この分野を大�
 {{<details "Ollamaのインストールとellamaの設定">}}
 OllamaをmacOSに入れて、EmacsからEllamaを使えるようにするまでの手順をざっとまとめておく。
 
-#### Ollamaのインストール[fn:Ollama]
+#### Ollamaのインストール
 
 1. **Homebrewを使ってインストール**:
    ターミナルを開いて、以下を実行する。
@@ -159,7 +159,7 @@ OllamaをmacOSに入れて、EmacsからEllamaを使えるようにするまで�
    - 翻訳: `M-x ellama-translate`
 {{</details>}}
 
-私は[ leaf ](https://github.com/conao3/leaf.el)を使っているので、それに合わせて書き換えたものを貼っておく。
+私は [leaf](https://github.com/conao3/leaf.el) を使っているので、それに合わせて書き換えたものを貼っておく。
 
 ```emacs-lisp
 (leaf ellama
@@ -306,3 +306,5 @@ OllamaをmacOSに入れて、EmacsからEllamaを使えるようにするまで�
 {{</details>}}
 
 教科書的な説明を淡々と返してくるだけかと思いきや、ちゃんと動く（つもりの）コードまで組み立ててくるのは、正直ちょっと感動した。エラーが残っている部分はご愛嬌として、年末年始はこのあたりをもう少し触って、実用に耐えるくらいまで設定を詰めていきたい。
+
+（追記 2026-12-29）上の回答は Llama を「オープンソース」と呼んでいるが、実際には Meta 独自の[コミュニティライセンス](https://www.llama.com/llama3/license/)で配布されていて、Open Source Initiative は[オープンソースではないとしている](https://opensource.org/blog/metas-llama-license-is-still-not-open-source)。

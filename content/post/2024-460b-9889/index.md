@@ -2,14 +2,14 @@
 title = "emacs:libgccjit:'libgcc_s.1.1.dylib' no such file"
 author = ["YAMASHITA Takao"]
 date = 2024-05-12T16:48:00+09:00
-lastmod = 2026-12-29T11:38:07+09:00
+lastmod = 2026-12-29T15:28:00+09:00
 tags = ["Emacs", "Native-Compilation"]
 categories = ["Tech"]
 draft = false
 pin = false
 +++
 
-emacsのコンパイルでエラーが出ているのだけど、これは一体どうしたことか。
+Emacs のコンパイルでエラーが出ているのだけど、これは一体どうしたことか。
 
 native-compilation[^fn:1] は libgccjit を使っているのだけど、libgcc_s.1.1.dylib は gcc の動的ライブラリのはず。
 
@@ -423,6 +423,8 @@ Don’t rely on it for testing whether a feature you want to use is available.
 ```
 {{</details>}}
 
+修正版では、手作業の `ln -s` はコメントアウトして、`configure` を実行するときに `LIBRARY_PATH` を指定するようにした。
+
 {{<details "[修正] build-emacs.sh">}}
 ```sh
 #! /usr/bin/env bash
@@ -599,4 +601,8 @@ make distclean && ./autogen.sh  && \
 ```
 {{</details>}}
 
-[^fn:1]: Emacsのエディタ機能は大量のLispで作られているため処理速度は遅く重たい。ネイティブコードとは実行する都度読んで解釈していたLispコードをバイナリコードにバックグラウンドで自動的にコンパイルする機能で、次回から最速で動作することが期待される。
+（追記 2026-12-29） `LIBRARY_PATH` はリンク時の検索先なので、このエラーが直ったのはシンボリックリンクの効果と思われる。また、このスクリプトは `APPS` が未定義のまま `rm -fr "${APPS}"` を実行するので、そのまま使わないこと。
+
+（追記 2026-12-29）ネイティブコンパイルは [Emacs 28.1](https://www.gnu.org/software/emacs/news/NEWS.28.1) から選べるようになった機能だ。
+
+[^fn:1]: Emacs のエディタ機能は大量の Lisp で作られているため処理速度は遅く重たい。ネイティブコンパイルとは Lisp の関数をネイティブコード（機械語）に変換する機能で、実行中にバックグラウンドで自動的にコンパイルすることもでき、動作が速くなることが期待される。

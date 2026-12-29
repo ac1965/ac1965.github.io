@@ -2,7 +2,7 @@
 title = "ISMAP管理基準の改定を2時間で追った（2026年12月29日時点）"
 author = ["YAMASHITA Takao"]
 date = 2026-12-29T11:37:00+09:00
-lastmod = 2026-12-29T11:38:10+09:00
+lastmod = 2026-12-29T15:28:02+09:00
 tags = ["ISMAP", "クラウドセキュリティ", "政府調達"]
 categories = ["Tech"]
 draft = false

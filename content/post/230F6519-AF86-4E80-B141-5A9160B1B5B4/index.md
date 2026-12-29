@@ -2,7 +2,7 @@
 title = "Makefile が自分自身を tangle する設定で、実機でしかハマらないバグを4連発踏んだ話"
 author = ["YAMASHITA Takao"]
 date = 2026-08-01T20:24:00+09:00
-lastmod = 2026-12-29T11:38:08+09:00
+lastmod = 2026-12-29T15:28:01+09:00
 tags = ["Emacs", "Org-Mode", "Makefile", "Graphviz", "Mermaid", "デバッグ"]
 categories = ["Tech"]
 draft = false

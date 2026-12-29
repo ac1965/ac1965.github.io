@@ -2,7 +2,7 @@
 title = "Xorg"
 author = ["YAMASHITA Takao"]
 date = 2010-06-01T07:39:00+09:00
-lastmod = 2026-12-29T11:38:06+09:00
+lastmod = 2026-12-29T15:27:59+09:00
 tags = ["Xorg"]
 categories = ["Tech"]
 draft = false
@@ -10,10 +10,12 @@ draft = false
 
 GuruPlug がなかなか届かないので、待っている間に Funtoo と xorg-1.8 まわりを整理してみた。
 
+（追記 2026-12-29）Funtoo Linux プロジェクトはその後終了し、コミュニティも解散した（[公式の告知](https://funtoo.org/)）。
+
 
 ## boot-update {#boot-update}
 
-grubの設定を助けてくれるツールのようだ。[boot-update](http://www.funtoo.org/en/funtoo/core/boot/) というもので、grub-1.97+を試してみたけれど、multiboot にはまだきちんと対応していないみたい。/etc/boot.conf に次のように書いておいて \`boot-update\` と打つだけで済むので楽ではあるものの、"Backtrack 4" のほうは利用側の root-fs が無理やり埋め込まれてしまっているので、少し手直しが必要になる。/boot/grub/grub.cfg を手で修正すれば大丈夫。
+grubの設定を助けてくれるツールのようだ。boot-update (リンク切れ: `http://www.funtoo.org/en/funtoo/core/boot/`) というもので、grub-1.97+を試してみたけれど、multiboot にはまだきちんと対応していないみたい。/etc/boot.conf に次のように書いておいて \`boot-update\` と打つだけで済むので楽ではあるものの、"Backtrack 4" のほうは利用側の root-fs が無理やり埋め込まれてしまっているので、少し手直しが必要になる。/boot/grub/grub.cfg を手で修正すれば大丈夫。
 
 ```sh
 boot {
@@ -54,7 +56,7 @@ echo 'x11-base/xorg-server * ~* **' >> /etc/portage/package.keywords/x11-base
 ```
 
 
-## emege xorg-server {#emege-xorg-server}
+## emerge xorg-server {#emege-xorg-server}
 
 USE="udev -hal" で emerge してみたところ、キーボードとマウスが認識されなくなってしまった。ある程度予想はしていたので、sshd を立ち上げておいて、別端末から pkill して対処した。
 
@@ -104,3 +106,5 @@ Section "InputClass"
     Option "TapButton1" "1"
 EndSection
 ```
+
+（追記 2026-12-29）xorg-server 1.8 では、入力機器の検出に HAL の代わりに udev を使えるようになり、設定の断片を `xorg.conf.d` に置く仕組みも加わった（[X.Org の解説](https://www.x.org/XorgHAL/)）。本文でキーボードとマウスが認識されなくなり、udev の更新と `xorg.conf.d` への設定追加で解決したのは、この切り替えに当たる。

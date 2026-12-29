@@ -2,7 +2,7 @@
 title = "macOSメモ"
 author = ["YAMASHITA Takao"]
 date = 2024-10-27T10:11:00+09:00
-lastmod = 2026-12-29T11:38:07+09:00
+lastmod = 2026-12-29T15:28:00+09:00
 tags = ["macOS"]
 categories = ["Tech"]
 draft = false
@@ -91,3 +91,5 @@ killall Dock
 {{</details>}}
 
 ざっと聞いた感じ、GUIでちまちま設定し直すよりは断然速そうだ。ただ `defaults export` はドメイン単位でしか吐き出せないので、乗り換えのたびに何のドメインをエクスポートすべきか調べるのが地味に面倒そうではある。とりあえずこの記事をメモ代わりに残しておいて、次に環境を作り直すタイミングで実際に試してみようと思う。
+
+（追記 2026-12-29）上の引用にある iTunes は、[macOS Catalina](https://www.apple.com/newsroom/2019/06/apple-previews-macos-catalina/) でミュージックなどのアプリに置き換えられている。「システム環境設定」は、いまの macOS では[システム設定](https://support.apple.com/guide/mac-help/mh15217/mac)という名前になっている。

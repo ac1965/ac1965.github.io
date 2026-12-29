@@ -2,12 +2,15 @@
 title = "備忘録(Emacsのショートカットキー)"
 author = ["YAMASHITA Takao"]
 date = 2024-11-16T02:25:00+09:00
-lastmod = 2026-12-29T11:38:07+09:00
+lastmod = 2026-12-29T15:28:00+09:00
 tags = ["Emacs"]
 categories = ["Tech"]
 draft = false
 pin = false
 +++
+
+2024年11月時点の、自分の Emacs 設定で使っているキーバインドのメモ。
+
 
 ## 機能別キーバインド {#機能別キーバインド}
 
@@ -121,3 +124,5 @@ pin = false
 | キーバインド | 機能      |
 |--------|---------|
 | M-x    | 拡張コマンドを実行 |
+
+（追記 2026-12-29）キーに割り当てられたコマンドは、標準の Emacs なら `C-h k` （[describe-key](https://www.gnu.org/software/emacs/manual/html_node/emacs/Key-Help.html)）で確認できる。上の表のとおり、この設定ではヘルプを `C-?` に割り当てている。

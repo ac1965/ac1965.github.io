@@ -2,7 +2,7 @@
 title = "narou_dl を Python だけで EPUB まで完結させる、という実験"
 author = ["YAMASHITA Takao"]
 date = 2026-08-08T10:18:00+09:00
-lastmod = 2026-12-29T11:38:08+09:00
+lastmod = 2026-12-29T15:28:01+09:00
 tags = ["Python", "EPUB", "AozoraEpub3", "Claude"]
 categories = ["Tech"]
 draft = false

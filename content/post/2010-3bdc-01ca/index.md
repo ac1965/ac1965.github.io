@@ -2,15 +2,17 @@
 title = "USB Encrypt for Backtrack"
 author = ["YAMASHITA Takao"]
 date = 2010-04-04T17:50:00+09:00
-lastmod = 2026-12-29T11:38:06+09:00
+lastmod = 2026-12-29T15:27:59+09:00
 tags = ["Backtrack"]
 categories = ["Tech"]
 draft = false
 +++
 
-[backtrack4のフォーラム](http://www.backtrack-linux.org/forums/)を読んでいたら、質問だけして自分では調べようとしない人を見かけたのでフォローしておいた。内容は distro の iso を更新する方法についてだったのだけど、[bt4-customise.sh](http://www.offensive-security.com/blog/backtrack/customising-backtrack-live-cd-the-easy-way/)を使えばできるとのこと。
+BackTrack 4のフォーラム (リンク切れ: `http://www.backtrack-linux.org/forums/`)を読んでいたら、質問だけして自分では調べようとしない人を見かけたのでフォローしておいた。内容は distro の ISO を更新する方法についてだったのだけど、bt4-customise.sh (リンク切れ: `http://www.offensive-security.com/blog/backtrack/customising-backtrack-live-cd-the-easy-way/`)を使えばできるとのこと。
 
 さらに手を加えたものをここに置いておく。squashfs を LUKS で暗号化するものになっている。
+
+（追記 2026-12-29）BackTrack はその後、後継の [Kali Linux](https://www.kali.org/docs/introduction/press-release/) に引き継がれた（2013年3月発表）。
 
 {{<details "bt4-customise.sh">}}
 ```sh
@@ -63,7 +65,7 @@ draft = false
   echo "[*] Entering livecd. "
   echo "##############################################################"
   echo "[*] Now you can modify the LiveCD. At minimum, we recommend :"
-  echo "[*] apt-get update && apt-get upgrade & apt-get clean"
+  echo "[*] apt-get update && apt-get upgrade && apt-get clean"
   echo "##############################################################"
   echo "[*] If you are running a large update, you might need to stop"
   echo "[*] services like crond, udev, cups, etc in the chroot"
@@ -158,3 +160,5 @@ draft = false
   echo "##############################################################"
 ```
 {{</details>}}
+
+（追記 2026-12-29）ここで使う LUKS は、Linux で広く使われているディスク暗号化の方式で、 `cryptsetup` というツールで操作する（[cryptsetup](https://gitlab.com/cryptsetup/cryptsetup)）。squashfs は読み込み専用の圧縮ファイルシステムなので、これを暗号化しておけば、USB メモリを落としても中身をそのまま読まれずに済む。持ち歩く道具には向いた組み合わせだ。作ったものは実際に使えた。

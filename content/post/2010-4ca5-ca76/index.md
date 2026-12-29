@@ -1,8 +1,8 @@
 +++
-title = "Guruplug Subquent"
+title = "Guruplug Subsequent"
 author = ["YAMASHITA Takao"]
 date = 2010-07-16T23:32:00+09:00
-lastmod = 2026-12-29T11:38:06+09:00
+lastmod = 2026-12-29T15:27:59+09:00
 tags = ["Guruplug"]
 categories = ["Tech"]
 draft = false
@@ -21,14 +21,14 @@ wiki に書いてあることで十分だった。Gentoo RFS については、s
 
 参考にしたポイント
 
--   <http://mark.ossdl.de/2009/09/gentoo-on-the-sheevaplug/>
+-   `http://mark.ossdl.de/2009/09/gentoo-on-the-sheevaplug/` (リンク切れ)
 
 
 ## 進行形 {#進行形}
 
 -   Pyblosxom + Paste + Nginx
 
-python アプリ関係のソフトに "arm" や "~arm" の KEYWORD がついていなくて、ちょっと困ってしまった。
+Python アプリ関係のソフトに "arm" や "~arm" の KEYWORD がついていなくて、ちょっと困ってしまった。
 
 KEYWORD のチェックを無効にしてから Nginx をインストールし、動作するところまでは確認できた。ただ、評判どおりの（軽い/速い）動作にはなっていないので、いまも調整中。
 
@@ -39,9 +39,9 @@ Nginx + paster + Pyblosxom の組み合わせでは動作を確認できたの�
 
 ## 将来 {#将来}
 
--   HoneyPod の実装
+-   honeypot の実装
 
-GuruPlug を使ったアイデアとして、やりたいのは HoneyPod の実装だ。体感的にはそんなに遅いマシンでもないので期待しているのだけど、Nginx がうまく動作していない分、まだ実現には遠い。
+GuruPlug を使ったアイデアとして、やりたいのは honeypot の実装だ。体感的にはそんなに遅いマシンでもないので期待しているのだけど、Nginx がうまく動作していない分、まだ実現には遠い。
 
 あとは、カーネルが変わっても iptables がきちんと動作してくれるかどうか。
 
@@ -54,12 +54,12 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
 
 耐久テストとしては、届いてから（今週月曜日）カーネルを変更したりしていたので実質4日間くらいの稼働になるけれど、いまのところ全く問題ない。熱暴走はまだ起きていないものの、USBスティックのほうが熱くなっている感じがする。
 
-本体の発熱については、某掲示板で騒がれているほどひどくはない。話題になっているのは GuruPlug PLUS（ethx2 + eSTA のほう）だけのようだ。
+本体の発熱については、某掲示板で騒がれているほどひどくはない。話題になっているのは GuruPlug PLUS（ethx2 + eSATA のほう）だけのようだ。
 
 {{< details "[現在の GuruPlug Std.]">}}
 - U-Boot
 
-#+BEGIN_SRC sh
+```sh
   U-Boot 2010.03-01266-g42f7128 (Jul 14 2010 - 10:09:06)
   Marvell-GuruPlug
 
@@ -190,11 +190,11 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
       |
       |+-3  Mass Storage (480 Mb/s, 200mA)
            TDKMedia Transit 079C0903D5C8B88A
-#+END_SRC
+```
 
 - Kernel Boot
 
-#+BEGIN_SRC sh
+```sh
   U-Boot 2010.03-01266-g42f7128 (Jul 14 2010 - 10:09:06)
   Marvell-GuruPlug
 
@@ -369,11 +369,11 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
 
   INIT: version 2.87 booting
   .... (SNIP) ...
-#+END_SRC
+```
 
 - Running System
 
-#+BEGIN_EXAMPLE
+```text
   HumptyDumpty ~ # uname -a
   Linux HumptyDumpty 2.6.33.2-dirty #1 PREEMPT Wed Jul 14 10:28:55 JST 2010 armv5tel Feroceon 88FR131 rev 1 (v5l) Marvell GuruPlug Reference Board GNU/Linux
 
@@ -509,11 +509,11 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
   root      1464     1  0 08:51 ttyS0    00:00:00 /bin/login --
   root      1470  1464  0 08:52 ttyS0    00:00:00 -bash
   root      1483  1470  0 08:53 ttyS0    00:00:00 ps -ef
-#+END_EXAMPLE
+```
 
 - Installed Packages
 
-#+BEGIN_EXAMPLE
+```text
   app-admin/eselect-1.2.10
   app-admin/eselect-ctags-1.13
   app-admin/eselect-emacs-1.13
@@ -730,5 +730,7 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
   x11-proto/xextproto-7.1.1
   x11-proto/xf86bigfontproto-1.2.0
   x11-proto/xproto-7.0.16
-#+END_EXAMPLE
+```
 {{</details>}}
+
+（追記 2026-12-29）言葉を少し補足する。U-Boot は組み込み機器向けのブートローダで、ハードウェアを初期化してカーネルを読み込む役目をする（[README](https://raw.githubusercontent.com/u-boot/u-boot/master/README)）。stage3 は Gentoo が配布している、基本的なシステム一式をまとめたアーカイブだ（[Gentoo Wiki: Stage file](https://wiki.gentoo.org/wiki/Stage_file)）。honeyd はネットワーク上に仮想のホストを作り出す小さなデーモンで、そのホストがどの OS のように見えるかも調整できる（[honeyd.org](https://www.honeyd.org/)）。なお、ここで将来の目標にしている honeypot は、その後の法令改正で断念した。

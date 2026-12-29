@@ -2,13 +2,13 @@
 title = "New PC"
 author = ["YAMASHITA Takao"]
 date = 2009-11-14T14:22:00+09:00
-lastmod = 2026-12-29T11:38:06+09:00
+lastmod = 2026-12-29T15:27:59+09:00
 tags = ["ISO-Image", "Gentoo", "LiveCD"]
 categories = ["Tech"]
 draft = false
 +++
 
-息子が iPod nano を買ったところ、今まで使っていたPCでは容量が足りなくなってしまったので、私のPCと交換することにした。交換後に私が使うのは EeePC 901-X という少し古めのUMPCなので、外付けディスクを Linux 用に割り当てて、Live CD 作成マシンとして活用することにした。
+息子が iPod nano を買ったところ、今まで使っていたPCでは容量が足りなくなってしまったので、私のPCと交換することにした。交換後に私が使うのは Eee PC 901-X という少し古めのUMPCなので、外付けディスクを Linux 用に割り当てて、Live CD 作成マシンとして活用することにした。
 
 Live CD のイメージ作成には、以前は metro を使っていたのだけど、自分しか使わないものなので、もう少し手軽な方法に切り替えることにする。
 
@@ -46,6 +46,8 @@ none    /proc/sys/fs/binfmt_misc    binfmt_misc defaults    0 0
 
 
 ## Live CD の起動は Grub で行う {#live-cd-の起動は-grub-で行う}
+
+{{<details "grub.conf">}}
 
 ```sh
 # This is a sample grub.conf for use with Genkernel, per the Gentoo handbook
@@ -117,13 +119,15 @@ lock
 # vim:ft=conf:
 ```
 
+{{</details>}}
+
 
 ## Live CD の作成は chroot 環境で行う {#live-cd-の作成は-chroot-環境で行う}
 
--   [CHROOT環境設定](http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/in.sh)
--   [コンパイル用](http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/in.sh)
--   [CHROOT](http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/chroot.sh)
--   [MAKE ROOT-IMAGE](http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/mkrootimg.sh)
+-   CHROOT環境設定 (リンク切れ: `http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/in.sh`)
+-   コンパイル用 (リンク切れ: `http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/in.sh`)
+-   CHROOT (リンク切れ: `http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/chroot.sh`)
+-   MAKE ROOT-IMAGE (リンク切れ: `http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/mkrootimg.sh`)
 
 こんな感じで使っている。CHROOT は私の環境では "/var/tmp/jail/squashfs-root" にしている。
 
@@ -134,3 +138,5 @@ lock
 # ./out.sh
 # ./mkrootimg.sh
 ```
+
+（追記 2026-12-29）補足すると、chroot 側のディレクトリ名にある SquashFS は、Linux 向けの読み込み専用の圧縮ファイルシステムだ（[Linux カーネルの文書](https://docs.kernel.org/filesystems/squashfs.html)）。ファイルを圧縮して詰め込めるので、容量の限られる Live CD と相性がいい。流れとしては、chroot の中で環境を作り込み、それをイメージにまとめて、Grub から起動する形になる。普段の環境を汚さずに中身を作り直せるのが、chroot で作業する利点だ。作った Live CD は、イメージ化して仮想化ソフトで検証した。

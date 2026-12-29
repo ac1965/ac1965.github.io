@@ -2,7 +2,7 @@
 title = "Hexo でハロー"
 author = ["YAMASHITA Takao"]
 date = 2015-04-28T08:49:00+09:00
-lastmod = 2026-12-29T11:38:06+09:00
+lastmod = 2026-12-29T15:27:59+09:00
 tags = ["Hexo"]
 categories = ["Tech"]
 draft = false
@@ -27,10 +27,12 @@ node -v
 v0.12.2
 ```
 
+（追記 2026-12-29）GitHub は [`git://` での接続を廃止](https://github.blog/security/application-security/improving-git-protocol-security-github/)したので、1行目のコマンドは今は使えない。nvm のリポジトリは [nvm-sh/nvm](https://github.com/nvm-sh/nvm) にある。
+
 
 ## 前準備 {#前準備}
 
-github にリポジトリを作っておく。中身は空っぽで構わない。
+GitHub にリポジトリを作っておく。中身は空っぽで構わない。
 
 例：Mac の brew で hub をインストールしている場合
 
@@ -73,7 +75,7 @@ $ hexo server
 この状態でウェブブラウザから[http://localhost:4000](http://localhost:4000/)にアクセスして確認してみる。
 
 
-### Github にデプロイしてみる {#github-にデプロイしてみる}
+### GitHub にデプロイしてみる {#github-にデプロイしてみる}
 
 Hexo の 3.0 以降は、ぐぐって出てきた情報とはデプロイの仕組みが少し変わっているようだ。
 
@@ -108,10 +110,12 @@ deploy:
 $ git clone https://github.com/joyceim/hexo-theme-apollo.git themes/apollo
 ```
 
-参考：_config.ymlの languageとthemes 部分
+注: 上のコマンドの取得先はリンク切れ。
+
+参考：_config.ymlの languageとtheme 部分
 
 ```text
-language: defualt
+language: default
 ...
 theme: apollo
 ```
@@ -124,7 +128,7 @@ $ hexo new "My New Post"
 INFO  Created: ~/Documents/site/source/_posts/My-New-Post.md
 ```
 
-source/_posts/My-New-Post.md をエディタで編集する（[GFM](https://help.github.com/articles/github-flavored-markdown/)：Github Flavored Markdown 形式）。
+source/_posts/My-New-Post.md をエディタで編集する（[GFM](https://help.github.com/articles/github-flavored-markdown/)：GitHub Flavored Markdown 形式）。
 
 詳しくは： [Writing](http://hexo.io/docs/writing.html)
 
@@ -138,3 +142,5 @@ $ hexo deploy --generate
 ```
 
 詳しくは： [Generating](http://hexo.io/docs/generating.html)
+
+（追記 2026-12-29）Hexo は、Markdown などで書いた記事から静的なファイルを生成するブログ用のフレームワークだ（[公式ドキュメント](https://hexo.io/docs/)）。サーバー側にプログラムやデータベースを置かなくてよいので、生成したファイルを GitHub に置くだけで公開できる。この記事の手順が「生成してデプロイする」という流れになっているのは、そのためだ。
