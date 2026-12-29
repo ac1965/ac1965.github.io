@@ -1,7 +1,7 @@
 # AGENTS.md
 
 このファイルは、このリポジトリで作業する AI コーディングエージェント向けの
-ガイドです。日常の操作手順は [README.md](README.md) を正とします。
+ガイドです。日常の操作手順は [README.md](README.md) にまとめています。
 このファイルと食い違うときは README.md を優先してください。
 
 ## プロジェクト概要
@@ -17,14 +17,14 @@
 
 | 対象 | 役割 |
 |------|------|
-| `all-posts.org` | 記事ソースの正本。全記事を subtree として 1 ファイルに入れます |
+| `all-posts.org` | 記事の元になるファイルです。全記事を subtree として 1 ファイルに入れます |
 | `content/` | ox-hugo の生成物です。Git 管理下ですが、直接編集しません |
 | `Makefile` | 記事の検証（`verify` / `verify-build`）と、Hugo・テーマの更新 |
 | `prepare-content.sh` | 生成後の画像同期とカバー画像の配置。ビルドと git 操作はしません |
 | `deploy.sh` | `prepare-content.sh` を呼ぶだけのラッパーです |
 | `.github/workflows/pages.yml` | push をトリガーにしたビルドと公開 |
 | `config/_default/` | Hugo / Blowfish の設定（下記「Config 管理方針」） |
-| `go.mod` / `go.sum` | Blowfish テーマの版の正本（Hugo Modules、リリースタグに固定）。テーマ本体はリポジトリに置きません。ローカルと CI に Go が必要です |
+| `go.mod` / `go.sum` | Blowfish テーマの版はここで決まります（Hugo Modules、リリースタグに固定）。テーマ本体はリポジトリに置きません。ローカルと CI に Go が必要です |
 | `public/` | Hugo のビルド出力（Git 管理外） |
 | `org2hugo.py` | `all-posts.org` から `content/post/` を作る代替スクリプト。正規の経路ではありません |
 
@@ -124,7 +124,7 @@
 `make verify-build`（書き出しの後）は、`make verify`、`./prepare-content.sh`、
 `hugo --minify` の順に実行します。
 
-- 強調記法の検査の正本は `.emacs.d/org/tools.org` です。このリポジトリに
+- 強調記法の検査の元になるファイルは `.emacs.d/org/tools.org` です。このリポジトリに
   複製しません。変更するときは `tools.org` を直し、`.emacs.d` で
   `make tangle` します。
 - 参照先は `~/.emacs.d` です。変えるときは
@@ -172,7 +172,7 @@
 4. Blowfish の新しい機能を使うときは、テーマの `exampleSite/` の設定例を
    参照して、該当するキーを `params.toml` などに追記します。
 
-**自サイトの `config/_default/` が正** です。テーマ更新時は差分だけを選んで
+**自サイトの `config/_default/` を優先します**。テーマ更新時は差分だけを選んで
 取り込み、この向きを逆にしないでください（詳細は README.md の
 「テーマ管理（Hugo Modules）」。テーマ本体の場所は `hugo config mounts` の
 `dir` です）。
@@ -204,8 +204,8 @@ hugo server --buildDrafts --disableFastRender   # ローカル開発サーバ
 - **Hugo 本体を更新する前** に、テーマの `config.toml` の
   `[module.hugoVersion]` の `max` を確認します。`max` を超える版には上げません
   （範囲外でも警告なしでビルドできるため、気づきにくいです）。手順は
-  README.md の「Hugo 更新時の確認」です。版数の正本はテーマの `config.toml`
-  で、README.md と `pages.yml` の記載は転記です。
+  README.md の「Hugo 更新時の確認」です。版数は、テーマの `config.toml`
+  に書かれた値に合わせます（README.md と `pages.yml` の記載は転記です）。
 - **ローカルの Hugo は Go でビルドした特定の版** です（`~/.local/bin/hugo`、
   2026-12-04 時点で 0.170.1）。`brew install hugo` で入れ直さないでください。
   版と互換性の確認は `make update-check`（読み取りのみ）、更新は

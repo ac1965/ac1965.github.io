@@ -88,7 +88,7 @@ M-: (featurep 'ox-hugo)  ; => t
 # テーマ管理（Hugo Modules）
 
 Blowfish テーマは **Hugo Modules（`go.mod`）** で管理されています。
-テーマの版は `go.mod`（版）と `go.sum`（ハッシュ検証）が正本です。
+テーマの版は `go.mod`（版）と `go.sum`（ハッシュ検証）で決まります。
 `themes/` ディレクトリや Git submodule は使いません（2026-12 に submodule から
 移行。移行前は `themes/blowfish` をリリースタグに固定した submodule でした）。
 テーマ本体は Hugo が自分のキャッシュ（`hugo config` の `cachedir`）に取得します。
@@ -295,7 +295,7 @@ hugo mod get           # 再取得
 ## ディレクトリ構成
 
 ```text
-all-posts.org（記事の正本。1 ファイルに全記事を subtree で格納）
+all-posts.org（記事の元になるファイル。1 ファイルに全記事を subtree で格納）
 
 content/ （ox-hugo で生成。Git 管理下。直接編集しない）
 ├── about/
@@ -470,7 +470,7 @@ Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミッ�
   `config/_default/module.toml` は v3 以降空ファイルで未使用。本サイトの
   `config/_default/module.toml` はテーマの import 設定で、別物）。更新の都度、ローカルとCI（[Deploy](#deploy) の
   `HUGO_VERSION`）の両方を `min`〜`max` の範囲に収める必要があります。
-  **この `config.toml` を唯一の正本**とし、他の文書・ワークフロー内の
+  **版数はこの `config.toml` に書かれた値に合わせます**。他の文書・ワークフロー内の
   版数表記は転記なので、テーマ更新時に一緒に直します
 
 ## 本サイトで使用している主な機能
@@ -509,7 +509,7 @@ Blowfish は SemVer タグ（`vX.Y.Z`）を `main` ブランチ上のコミッ�
 
 `main` への push（または手動実行）で、Go と Hugo（`HUGO_VERSION`、extended 版）を
 用意して `hugo --minify` を実行し、`public/` を GitHub Pages へデプロイします。
-内容はワークフローのファイルを正とします。
+詳しい内容は、ワークフローのファイルを見てください。
 
 `HUGO_VERSION` はテーマ更新時に変わる、テーマの `config.toml` の
 `[module.hugoVersion]` の `min`〜`max` 要件に必ず追随させてください
