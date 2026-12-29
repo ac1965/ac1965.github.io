@@ -47,6 +47,6 @@ if [[ "${CHECK_IMAGES:-0}" == "1" ]]; then
 fi
 
 step "次の手順(手動)"
-echo "  git add all-posts.org content && gen-commit-msg.sh --commit && ./push-and-watch.sh"
+echo "  git add all-posts.org content assets && gen-commit-msg.sh --commit && ./push-and-watch.sh"
 echo ""
 echo "push後、GitHub Actions が自動でビルド・公開します。"

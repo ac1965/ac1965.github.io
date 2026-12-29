@@ -365,17 +365,17 @@ content/ （ox-hugo で生成。Git 管理下。直接編集しない）
 
 ## commit、push、CI の確認
 
-記事の元原稿（`all-posts.org`）と生成物（`content/`）は、同じコミットに
-まとめます。次の 1 行で、ビルド確認から CI の確認まで進みます。
+記事の元原稿（`all-posts.org`）、生成物（`content/`）、素材（`assets/`）は、
+同じコミットにまとめます。次の 1 行で、ビルド確認から CI の確認まで進みます。
 
 ```bash
-./deploy.sh && git add all-posts.org content && gen-commit-msg.sh --commit && ./push-and-watch.sh
+./deploy.sh && git add all-posts.org content assets && gen-commit-msg.sh --commit && ./push-and-watch.sh
 ```
 
 | コマンド | 内容 |
 | --- | --- |
 | `./deploy.sh` | 画像の同期とカバー画像の配置をして、`hugo --minify` でビルドできるか確認します |
-| `git add all-posts.org content` | 記事の元原稿と生成物だけをステージします |
+| `git add all-posts.org content assets` | 記事の元原稿、生成物、画像などの素材（`assets/`）だけをステージします |
 | `gen-commit-msg.sh --commit` | ステージした差分からコミットメッセージを作り、コミットします |
 | `./push-and-watch.sh` | push して、GitHub Actions のビルドと公開が終わるまで見届けます |
 
