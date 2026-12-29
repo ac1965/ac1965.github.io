@@ -6458,7 +6458,7 @@ org標準の =#+begin_src mermaid= ブロックとは別物である点に注意
 
 *** Video（動画埋め込み）
 
-書き方はこう。=caption= の中の =**説明文**= もMarkdown記法（太字）である点に注意。
+書き方はこう。 =caption= の中の =**説明文**= もMarkdown記法（太字）である点に注意。
 
 #+begin_example
 #+begin_export hugo
