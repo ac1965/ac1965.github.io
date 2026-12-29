@@ -2,7 +2,7 @@
 title = "iCloud のカスタムドメインを mbsync と mu4e で読み書きする"
 author = ["YAMASHITA Takao"]
 date = 2026-12-09T22:52:00+09:00
-lastmod = 2026-12-29T17:36:35+09:00
+lastmod = 2026-12-29T22:10:17+09:00
 tags = ["Emacs", "mu4e", "mbsync", "iCloud", "gpg"]
 categories = ["Tech"]
 draft = false

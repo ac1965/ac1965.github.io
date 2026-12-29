@@ -2,7 +2,7 @@
 title = "gh auth login が効かないと思ったら GITHUB_TOKEN に邪魔されていた話"
 author = ["YAMASHITA Takao"]
 date = 2026-09-13T09:41:00+09:00
-lastmod = 2026-12-29T17:36:34+09:00
+lastmod = 2026-12-29T22:10:16+09:00
 tags = ["GitHub-CLI", "Git", "Shell", "Authentication"]
 categories = ["Tech"]
 draft = false
@@ -154,13 +154,13 @@ gh auth switch --hostname github.com --user ac1965
 |----------------|------------------------------|-----------------------------------|--------------------------------|
 | クローン         | gh repo clone owner/repo         | git clone URL                         | gh は認証済みプロトコル・資格情報を自動設定 |
 | 新規リポジトリ作成 | gh repo create --private         | (該当なし)                            | git init はローカル初期化のみ    |
-| ローカルを GitHub に接続 | gh repo create --source=. --push | git remote add origin → git push -u  | gh は1コマンドで完結             |
+| ローカルを GitHub に接続 | gh repo create --source=. --push | git remote add origin → git push -u   | gh は1コマンドで完結             |
 | フォーク         | gh repo fork --clone             | (該当なし)                            | GitHub 側操作のため git 単体不可 |
 | リポジトリ情報表示 | gh repo view                     | git remote -v / git log               | gh は Star 数等のメタデータも取得 |
 | リポジトリ一覧   | gh repo list                     | (該当なし)                            |                                  |
 | リポジトリ名変更 | gh repo rename                   | git remote set-url(GitHub 側の名前は変わらない) | gh が実際の名前を変更            |
 | リポジトリ削除   | gh repo delete                   | (該当なし)                            |                                  |
-| フォーク元との同期 | gh repo sync                     | git fetch upstream → git merge       | gh は upstream 設定込みで1コマンド化 |
+| フォーク元との同期 | gh repo sync                     | git fetch upstream → git merge        | gh は upstream 設定込みで1コマンド化 |
 | ブランチの push  | (git に委譲)                     | git push origin branch                |                                  |
 | PR 作成          | gh pr create                     | (該当なし)                            | GitHub 独自機能                  |
 | PR のマージ      | gh pr merge 番号                 | git merge branch(ローカルのみ)        | gh pr merge は GitHub 上の PR をクローズ |

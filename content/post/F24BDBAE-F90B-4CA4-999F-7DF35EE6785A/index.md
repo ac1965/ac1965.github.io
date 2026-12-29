@@ -2,7 +2,7 @@
 title = "「手札が多めのビクトリア」シリーズを読んだ"
 author = ["YAMASHITA Takao"]
 date = 2026-08-16T10:13:00+09:00
-lastmod = 2026-12-29T17:36:34+09:00
+lastmod = 2026-12-29T22:10:16+09:00
 tags = ["Reading", "Web-Novel", "なろう系小説"]
 categories = ["Entertainment"]
 draft = false

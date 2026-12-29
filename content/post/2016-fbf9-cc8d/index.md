@@ -2,7 +2,7 @@
 title = "健康診断"
 author = ["YAMASHITA Takao"]
 date = 2016-05-07T11:59:00+09:00
-lastmod = 2026-12-29T17:36:31+09:00
+lastmod = 2026-12-29T22:10:14+09:00
 tags = ["健康診断"]
 categories = ["Life"]
 draft = false

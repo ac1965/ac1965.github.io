@@ -2,7 +2,7 @@
 title = "macOSで「Claude環境が使っているパッケージ」を再現する"
 author = ["YAMASHITA Takao"]
 date = 2026-08-08T20:03:00+09:00
-lastmod = 2026-12-29T17:36:33+09:00
+lastmod = 2026-12-29T22:10:16+09:00
 tags = ["macOS", "Python", "Node-js", "LibreOffice"]
 categories = ["Tech"]
 draft = false
@@ -98,7 +98,7 @@ brew install poppler
 |------------------------|---------------------------------------------------------------------------------------------------------------------------|
 | **LibreOfficeとExcelの共存** | 同一マシンにExcel本体もある場合、 xlwings とLibreOfficeベース処理は完全に独立(相互干渉なし)。用途で使い分け可能             |
 | **soffice初回起動が遅い** | 初回はプロファイル生成のため数秒〜十数秒かかる。バッチ処理の1回目だけ遅延あり、以降は高速                                   |
-| **Gatekeeper警告**       | Homebrew cask版は署名済みのため通常問題なし。手動DL版で警告が出た場合は「システム設定→プライバシーとセキュリティ」で許可   |
+| **Gatekeeper警告**       | Homebrew cask版は署名済みのため通常問題なし。手動DL版で警告が出た場合は「システム設定→プライバシーとセキュリティ」で許可    |
 | **並行実行の制限**       | soffice headlessは同時に複数プロセスを起動するとロック競合することがある( `--convert-to` をループで回す場合は `-env:UserInstallation=file:///tmp/lo_$$` で分離すると安全) |
 
 

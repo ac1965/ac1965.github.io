@@ -2,7 +2,7 @@
 title = "PHPはまだ現役だった? 脆弱性ニュースと置き換え候補をAIに聞いてみた"
 author = ["YAMASHITA Takao"]
 date = 2026-10-22T22:40:00+09:00
-lastmod = 2026-12-29T17:36:35+09:00
+lastmod = 2026-12-29T22:10:17+09:00
 tags = ["PHP", "Security", "TypeScript", "Go", "Rust", "Elixir", "WebAssembly", "AI"]
 categories = ["Tech"]
 draft = false

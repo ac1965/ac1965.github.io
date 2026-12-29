@@ -2,7 +2,7 @@
 title = "2021 GW 大瀧詠一"
 author = ["YAMASHITA Takao"]
 date = 2021-04-29T09:02:00+09:00
-lastmod = 2026-12-29T17:36:31+09:00
+lastmod = 2026-12-29T22:10:14+09:00
 tags = ["大瀧詠一", "GW"]
 categories = ["Entertainment"]
 draft = false

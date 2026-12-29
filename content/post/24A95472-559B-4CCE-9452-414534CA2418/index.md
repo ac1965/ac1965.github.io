@@ -2,7 +2,7 @@
 title = "深追いしたら4ヶ月前の全記事画像消失にたどり着いた話"
 author = ["YAMASHITA Takao"]
 date = 2026-07-25T19:56:00+09:00
-lastmod = 2026-12-29T17:36:33+09:00
+lastmod = 2026-12-29T22:10:15+09:00
 tags = ["Hugo", "Git", "Ox-Hugo", "Deploy"]
 categories = ["Tech"]
 draft = false

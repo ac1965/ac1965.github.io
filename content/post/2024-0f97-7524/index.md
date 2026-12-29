@@ -2,7 +2,7 @@
 title = "麦わら帽子は"
 author = ["YAMASHITA Takao"]
 date = 2024-09-29T17:05:00+09:00
-lastmod = 2026-12-29T17:36:32+09:00
+lastmod = 2026-12-29T22:10:15+09:00
 tags = ["Life"]
 categories = ["Life"]
 draft = false

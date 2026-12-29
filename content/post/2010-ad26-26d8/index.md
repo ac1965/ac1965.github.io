@@ -2,7 +2,7 @@
 title = "awesome window manager"
 author = ["YAMASHITA Takao"]
 date = 2010-02-13T22:42:00+09:00
-lastmod = 2026-12-29T17:36:30+09:00
+lastmod = 2026-12-29T22:10:13+09:00
 tags = ["Awesome"]
 categories = ["Tech"]
 draft = false

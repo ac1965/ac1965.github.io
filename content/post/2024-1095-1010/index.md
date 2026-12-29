@@ -2,7 +2,7 @@
 title = "macOSメモ"
 author = ["YAMASHITA Takao"]
 date = 2024-10-27T10:11:00+09:00
-lastmod = 2026-12-29T17:36:32+09:00
+lastmod = 2026-12-29T22:10:15+09:00
 tags = ["macOS"]
 categories = ["Tech"]
 draft = false

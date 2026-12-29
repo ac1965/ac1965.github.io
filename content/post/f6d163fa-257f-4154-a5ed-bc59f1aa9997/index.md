@@ -2,7 +2,7 @@
 title = "condition-case と catch はバイトコードでどう動くのか"
 author = ["YAMASHITA Takao"]
 date = 2026-10-11T17:16:00+09:00
-lastmod = 2026-12-29T17:36:34+09:00
+lastmod = 2026-12-29T22:10:16+09:00
 tags = ["Emacs", "Elisp", "C"]
 categories = ["Tech"]
 draft = false

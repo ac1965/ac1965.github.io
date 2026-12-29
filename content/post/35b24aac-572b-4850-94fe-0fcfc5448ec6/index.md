@@ -2,7 +2,7 @@
 title = "マイナンバーは「漏れない」より「漏れても使えない」で考える"
 author = ["YAMASHITA Takao"]
 date = 2026-12-27T10:51:00+09:00
-lastmod = 2026-12-29T17:36:35+09:00
+lastmod = 2026-12-29T22:10:17+09:00
 tags = ["MyNumber", "Security", "Privacy"]
 categories = ["Tech"]
 draft = false

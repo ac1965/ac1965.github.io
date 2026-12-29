@@ -2,7 +2,7 @@
 title = "2026年の生成AI、エンジニア的に気になるトレンド3選"
 author = ["YAMASHITA Takao"]
 date = 2026-03-20T16:46:00+09:00
-lastmod = 2026-12-29T17:36:32+09:00
+lastmod = 2026-12-29T22:10:15+09:00
 tags = ["LLM", "Trend"]
 categories = ["Tech"]
 draft = false

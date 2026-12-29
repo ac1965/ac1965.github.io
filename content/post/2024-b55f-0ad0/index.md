@@ -2,7 +2,7 @@
 title = "ひさしぶりに Miles をききたくなった"
 author = ["YAMASHITA Takao"]
 date = 2024-04-21T01:12:00+09:00
-lastmod = 2026-12-29T17:36:31+09:00
+lastmod = 2026-12-29T22:10:14+09:00
 tags = ["MilesDavis"]
 categories = ["Entertainment"]
 draft = false

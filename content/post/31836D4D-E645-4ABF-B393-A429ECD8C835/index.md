@@ -2,7 +2,7 @@
 title = "evalの中身を覗いてみた ─ Emacsが40年抱えてきた矛盾の話"
 author = ["YAMASHITA Takao"]
 date = 2026-07-21T23:19:00+09:00
-lastmod = 2026-12-29T17:36:32+09:00
+lastmod = 2026-12-29T22:10:15+09:00
 tags = ["Emacs", "Elisp"]
 categories = ["Tech"]
 draft = false
