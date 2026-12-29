@@ -2,7 +2,7 @@
 title = "Git履歴の書き換えで肝を冷やした話 ── filter-repoとClaudeで760コミットのメッセージを直す"
 author = ["YAMASHITA Takao"]
 date = 2026-08-09T13:36:00+09:00
-lastmod = 2026-12-29T15:28:01+09:00
+lastmod = 2026-12-29T17:36:33+09:00
 tags = ["Git", "Claude-Code", "filter-repo"]
 categories = ["Tech"]
 draft = false
@@ -90,9 +90,9 @@ git diff 5c69b505ba018d85627a28035e77112a4a40ca3c~1 5c69b505ba018d85627a28035e77
 
 ## 一番肝を冷やした瞬間 {#一番肝を冷やした瞬間}
 
-`filter-repo --force` を実行する前に、念のためバックアップブランチを作っていた。のだが、確認したところ `ブランチ名の末尾が1文字欠けていた` 。=backup-before-rewrite= のつもりが `backup-before-rewrit` になっていた。
+`filter-repo --force` を実行する前に、念のためバックアップブランチを作っていた。のだが、確認したところ `ブランチ名の末尾が1文字欠けていた` 。 `backup-before-rewrite` のつもりが `backup-before-rewrit` になっていた。
 
-さらに悪いことに、=filter-repo= はデフォルトで **リポジトリ内の全ブランチ・全refを書き換え対象にする** 。つまり同一リポジトリ内に作ったバックアップブランチも、本体と一緒に書き換えられてしまっていた。以下のコマンドで確認すると、バックアップのはずのブランチが本体と全く同じコミットを指していた。
+さらに悪いことに、 `filter-repo` はデフォルトで **リポジトリ内の全ブランチ・全refを書き換え対象にする** 。つまり同一リポジトリ内に作ったバックアップブランチも、本体と一緒に書き換えられてしまっていた。以下のコマンドで確認すると、バックアップのはずのブランチが本体と全く同じコミットを指していた。
 
 ```bash
 git rev-list --count HEAD
@@ -172,7 +172,7 @@ git branch -D real-original-history
 
 ## 教訓 {#教訓}
 
-`filter-repo` のような履歴書き換え系のコマンドを使うときのバックアップは、\*同一リポジトリ内のブランチでは守り切れない\* 。書き換え対象は基本的に全ref なので、次からは以下のように別ディレクトリへの独立した clone として退避することにした。
+`filter-repo` のような履歴書き換え系のコマンドを使うときのバックアップは、 **同一リポジトリ内のブランチでは守り切れない** 。書き換え対象は基本的に全ref なので、次からは以下のように別ディレクトリへの独立した clone として退避することにした。
 
 ```bash
 git clone --no-hardlinks /path/to/original-repo repo-backup-$(date +%Y%m%d)
@@ -230,7 +230,7 @@ def generate_one(entry, host, model, timeout):
     return strip_code_fence(data.get("response", ""))
 ```
 
-ここで気づいたのは、 `2_generate_messages_ollama.py` と `messages.json` の形式は共通なので、\*Claude APIで処理済みの分はそのまま活かして、残りをOllamaで補完するハイブリッド運用も可能\* だという点だ。両スクリプトとも `--out` で指定した `messages.json` を実行開始時に読み込み、「すでに入っているハッシュはスキップし、入っていないハッシュだけ処理する」というレジューム方式になっている。 `messages.json` の中身は `コミットハッシュ: メッセージ` という単純な形式で共通しているため、前半をClaude APIで処理し、クレジット切れ以降の残りをOllamaで処理する、という運用がそのまま成立する。
+ここで気づいたのは、 `2_generate_messages_ollama.py` と `messages.json` の形式は共通なので、 **Claude APIで処理済みの分はそのまま活かして、残りをOllamaで補完するハイブリッド運用も可能** だという点だ。両スクリプトとも `--out` で指定した `messages.json` を実行開始時に読み込み、「すでに入っているハッシュはスキップし、入っていないハッシュだけ処理する」というレジューム方式になっている。 `messages.json` の中身は `コミットハッシュ: メッセージ` という単純な形式で共通しているため、前半をClaude APIで処理し、クレジット切れ以降の残りをOllamaで処理する、という運用がそのまま成立する。
 
 ```bash
 # クレジット切れまでにClaude APIで処理できた件数を確認
@@ -250,6 +250,8 @@ python3 2_generate_messages_ollama.py --in diffs.jsonl --out messages.json --mod
 ## 日常運用向けのスクリプトはdotfilesへ {#日常運用向けのスクリプトはdotfilesへ}
 
 ここまではリポジトリ全体の一括書き換えの話だったが、これはあくまで一回限りの後始末だ。今後は `Update` のようなコミットを最初から作らないようにする方が本質的なので、日常のコミット時にも Ollama でメッセージ生成を使えるよう、単発の `git diff --cached=(ステージ済みの差分)を渡してConventional Commitsメッセージを生成するスクリプト( =gen-commit-msg.sh` )を作り、[dotfiles](https://github.com/ac1965/dotfiles) に追加した。プロンプトの内容は今回の `2_generate_messages_ollama.py` と揃えてあるので、一括書き換え時と日常コミット時でメッセージのスタイルが一貫する。
+
+{{<details "gen-commit-msg.sh(全文)">}}
 
 ```bash
 #!/usr/bin/env bash
@@ -403,6 +405,8 @@ else
   echo "[INFO] --commit を付けると、このメッセージでそのままコミットします" >&2
 fi
 ```
+
+{{</details>}}
 
 使い方はこうだ。
 
@@ -988,6 +992,8 @@ echo "       不要なら: git remote remove $REMOTE_NAME" >&2
 
 実際の実行結果を参考に残す。例はリポジトリ CodeReading が存在する前提、
 
+{{<details "実行結果(collect_commit_msg)">}}
+
 ````sh
 cd ~/Projects/
 scripts/collect_commit_msg CodeReading
@@ -1061,6 +1067,8 @@ publish	git@github.com:ac1965/CodeReading.git (push)
   git fetch origin
   git reset --hard origin/main
 ````
+
+{{</details>}}
 
 ````hugo
   {{< details "再追記(8/16): スクリプト全文" >}}
@@ -1361,3 +1369,5 @@ print_summary
 ```
 {{< /details	 >}}
 ````
+
+（追記 2026-12-29） `git filter-repo` の安全装置についても書いておく。新しく clone したもの以外で実行すると、手元にしかない履歴を失わないように中断する。本文の `--force` は、この安全装置を外す指定だ。また、書き換えのあとは `origin` が削除される。元の履歴をうっかり混ぜ戻さないための仕掛けで、本文で `git remote add origin` をやり直しているのはこのためだ（ [git filter-repo の説明](https://github.com/newren/git-filter-repo/blob/main/Documentation/git-filter-repo.txt) ）。

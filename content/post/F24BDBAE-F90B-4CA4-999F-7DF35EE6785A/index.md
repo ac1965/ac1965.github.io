@@ -2,7 +2,7 @@
 title = "「手札が多めのビクトリア」シリーズを読んだ"
 author = ["YAMASHITA Takao"]
 date = 2026-08-16T10:13:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:34+09:00
 tags = ["Reading", "Web-Novel", "なろう系小説"]
 categories = ["Entertainment"]
 draft = false
@@ -69,3 +69,5 @@ cover = ""
 
 物語は暗号班への潜入工作員（ルーシエ）の正体が暴かれる場面で完結（未完）。今後の展開が示唆される形で終わっています。
 {{</details>}}
+
+（追記 2026-12-29）家族の成長を楽しみに読めた。

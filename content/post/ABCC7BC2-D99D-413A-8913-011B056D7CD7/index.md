@@ -2,7 +2,7 @@
 title = "keyboxdのSQLiteエラーからTouch ID復号まで――GPGまわりを一日かけて掘った話"
 author = ["YAMASHITA Takao"]
 date = 2026-07-25T10:09:00+09:00
-lastmod = 2026-12-29T15:28:01+09:00
+lastmod = 2026-12-29T17:36:32+09:00
 tags = ["Emacs", "GnuPG", "macOS", "TouchID", "GPG"]
 categories = ["Tech"]
 draft = false
@@ -28,7 +28,7 @@ gpg: decryption failed: No secret key
 
 ## keyboxdとSQLite、そしてGnuPG 2.5系という沼 {#keyboxdとsqlite-そしてgnupg-2-dot-5系という沼}
 
-調べていくと、GnuPGは2.4系くらいから公開鍵の管理を `keyboxd` というデーモン経由でSQLiteバックエンド(`pubring.db`)に持たせる方式に移行しつつある。自分の環境は `brew list --versions gnupg` で確認したところ `2.5.21` 。これはdevel版ではなく、Homebrew-coreが配布している現行の安定版らしい（GnuPGは2025年にバージョニング体系を変えていて、2.5.x系列がメインラインになっている）。
+調べていくと、GnuPGは2.4系くらいから公開鍵の管理を `keyboxd` というデーモン経由でSQLiteバックエンド(`pubring.db`)に持たせる方式に移行しつつある。自分の環境は `brew list --versions gnupg` で確認したところ `2.5.21` 。これはdevel版ではなく、Homebrew-coreが配布している現行の安定版らしい（GnuPGは2025年12月の2.5.16で2.5.x系列を安定版と宣言していて、これがメインラインになっている）。
 
 一つずつ潰していった。
 
@@ -152,3 +152,5 @@ security delete-generic-password -s 'GnuPG' -a '<アカウント名>'
 5.  それでもダメならバックエンド自体を疑う
 
 同じ沼にハマった人の参考になれば。
+
+（追記 2026-12-29）公開鍵が空になる理由を補っておく。GnuPG は、 `common.conf` で `use-keyboxd` が有効だと鍵束ファイルを使わず、公開鍵をすべて `keyboxd` のデータベースで管理する（ [GnuPG のマニュアル](https://www.gnupg.org/documentation/manuals/gnupg/GPG-Configuration-Options.html) ）。この行を消すと `pubring.kbx` に切り替わるので、データベース側の公開鍵は見えなくなる。こうした事態に備えて、読めるうちに `gpg --export --armor` で公開鍵を書き出しておくと、再インポートが楽になる。

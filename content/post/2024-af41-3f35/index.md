@@ -2,7 +2,7 @@
 title = "ボクが満足するような最強のエディタを作って"
 author = ["YAMASHITA Takao"]
 date = 2024-07-30T16:48:00+09:00
-lastmod = 2026-12-29T15:28:00+09:00
+lastmod = 2026-12-29T17:36:32+09:00
 tags = ["Emacs", "ChatGPT"]
 categories = ["Tech"]
 draft = false
@@ -27,3 +27,5 @@ ChatGPT に聞いてみた。
 {{< /accordion >}}
 
 これらの情報をもとに、君にとって最強のエディタを作るための計画を立てるよ。エディタが具体的にどうなるか楽しみだね！
+
+（追記 2026-12-29） 質問の5番（拡張機能）と8番（外部ツールとの連携）に関わる仕組みを一つ補っておく。[Language Server Protocol（LSP）](https://microsoft.github.io/language-server-protocol/)は、補完や定義への移動、エラー表示などを、エディタと言語ごとのサーバーの間でやり取りするための共通の仕様だ。Emacs には 29 から、そのクライアントの Eglot が同梱されている（Emacs の `etc/NEWS.29` ）。言語ごとの支援をエディタ本体で作り込まなくてよいので、「最強」を考えるときの土台が少し変わる。

@@ -2,7 +2,7 @@
 title = "dev-ai.el の Touch ID 二重認証エラーを直した話"
 author = ["YAMASHITA Takao"]
 date = 2026-08-15T17:01:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:33+09:00
 tags = ["Emacs", "auth-source", "TouchID", "aidermacs"]
 categories = ["Tech"]
 draft = false
@@ -205,7 +205,7 @@ macOS 側の制約で、実装のロジックエラーというより「認証�
         (message "%s: %s" host (if secret "OK" "NG"))))))
 ```
 
-`dev-ai--setup-api-key` のときと同じく、=:host= にリストを渡して検索を
+`dev-ai--setup-api-key` のときと同じく、 `:host` にリストを渡して検索を
 1回にまとめただけで、GPG の復号 = Touch ID 要求も1回に減った。診断コマンド
 自体の役割は変えていないので、動作確認は `M-x my/auth-gpg-verify` を実行
 し、Touch ID が1回しか要求されないこと、かつ3ホスト分の結果が `*Messages*`
@@ -223,3 +223,5 @@ macOS 側の制約で、実装のロジックエラーというより「認証�
 を「必要になるまで呼ばない」設計に変えたことで解消した。GPG 経由の秘密情報
 アクセスを Emacs Lisp から扱う際は、呼び出し回数そのものがコスト（かつ
 macOS 側の制約でエラー要因）になり得る、という点は覚えておきたい。
+
+（追記 2026-12-29） 本文では「 `auth-source-backends` は呼ぶたびに `~/.authinfo.gpg` を再復号する」と説明したが、Emacs 31.1 の `auth-source.el` を読むと、少し違って見える。netrc 形式のファイルは、読み込んだ内容をメモリに（読みにくい形にして）保持し、ファイルの更新時刻が変わらなければ再利用する作りになっている。検索結果のキャッシュ（ `auth-source-do-cache` 、既定の期限は `auth-source-cache-expiry` の7200秒）もある。二回認証を求められた原因が本文の説明どおりだったかは、確かめ直していない。検索を一回にまとめて遅延させる直し方そのものは、呼び出しを減らす手として有効だ。

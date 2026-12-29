@@ -2,7 +2,7 @@
 title = "py2appバンドルの署名が壊れる不具合を追いかけた顛末"
 author = ["YAMASHITA Takao"]
 date = 2026-08-23T10:29:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:34+09:00
 tags = ["macOS", "py2app", "codesign", "Python"]
 categories = ["Tech"]
 draft = false
@@ -57,10 +57,10 @@ internal error in Code Signing subsystem
 ## 迷走 {#迷走}
 
 「直せないなら消してしまえばいい」と考えて `liblzma.5.dylib` をバンド
-ルから削除してみたが、これは別の壊れ方を引き起こした。=PIL._imaging=
-の依存チェーンをたどると `libtiff.6.dylib` が=liblzma.5.dylib= を必要
-としており、消してしまうと今度は=from PIL import Image= 自体が読み込め
-なくなる。結果として=reportlab= も道連れでインポート不能になり、PDF出
+ルから削除してみたが、これは別の壊れ方を引き起こした。 `PIL._imaging`
+の依存チェーンをたどると `libtiff.6.dylib` が `liblzma.5.dylib` を必要
+としており、消してしまうと今度は `from PIL import Image` 自体が読み込め
+なくなる。結果として `reportlab` も道連れでインポート不能になり、PDF出
 力機能が丸ごと死ぬ。削除は解決策になっていなかった。
 
 
@@ -124,3 +124,5 @@ py2app(というよりmacholibのMach-O書き換え処理)の落とし穴だっ�
 段回り道した対処に落ち着いたのが今回の顛末。
 
 {{<figure src="screenshot_narou-dl.png" width="50%" height="50%">}}
+
+（追記 2026-12-29） 署名まわりの道具についての注意を一つ。 `codesign` の `--deep` は、macOS 13.0 以降、署名の用途では非推奨になっている（ `man codesign` ）。中に入っている全部へ同じ指定が一律に適用されるので、意図と違う結果になりやすい。検証（ `--verify --deep --strict` ）で使う分には別の話だが、署名し直すときは、内側のファイルから順に一つずつ署名するほうが追いやすい。

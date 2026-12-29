@@ -2,7 +2,7 @@
 title = "サイバー攻撃を追う"
 author = ["YAMASHITA Takao"]
 date = 2026-11-15T23:02:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:35+09:00
 tags = ["track-cyberattack", "cyberattack"]
 categories = ["Teck"]
 draft = false
@@ -153,3 +153,5 @@ IDCフロンティアの事案では、侵入原因も流出なしの結論も�
 -   [東日本旅客鉄道: メールアドレス等の漏えい可能性について（2026-10-09、10-15更新）](https://www.jreast.co.jp/press/2026/20261009_ho02.pdf)
 -   [BleepingComputer: Ransomware attack disrupts Japan's IDCF Cloud](https://www.bleepingcomputer.com/news/security/ransomware-attack-disrupts-japans-idcf-cloud-used-by-govt-clients/)
 -   [ScanNetSecurity: JPCERT/CC注意喚起（2026-10-13）](https://scan.netsecurity.ne.jp/article/2026/10/13/56428.html)
+
+（追記 2026-12-29） 表に出てくる KEV は、CISA が「実際に悪用されている」と確認した脆弱性の[カタログ](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)だ。載ったことは悪用があるという事実を示すが、自分の環境が狙われているかや、どの攻撃者が使っているかまでは示さない。台帳に入れるときは、「悪用の事実」と「帰属」を別の主張として分けておくと混ざらない。

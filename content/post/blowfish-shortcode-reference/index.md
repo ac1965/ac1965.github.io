@@ -2,7 +2,7 @@
 title = "Blowfish（Hugoテーマ）のショートコード使い方まとめ"
 author = ["YAMASHITA Takao"]
 date = 2026-07-27T21:57:00+09:00
-lastmod = 2026-12-29T15:28:01+09:00
+lastmod = 2026-12-29T17:36:33+09:00
 tags = ["Hugo", "Blowfish", "Ox-Hugo", "Shortcode"]
 categories = ["Tech"]
 draft = false
@@ -85,7 +85,7 @@ This is an error!
 > A collapsible admonition with custom title.
 {icon="twitter"}
 
-対応タイプはGitHub系（NOTE / TIP / IMPORTANT / WARNING / CAUTION）とObsidian系（note / abstract / info / todo / tip / success / question / warning / failure / danger / bug / example / quote）。=+= / `-` で折りたたみ制御もできる（Obsidian互換）。
+対応タイプはGitHub系（NOTE / TIP / IMPORTANT / WARNING / CAUTION）とObsidian系（note / abstract / info / todo / tip / success / question / warning / failure / danger / bug / example / quote）。 `+` / `-` で折りたたみ制御もできる（Obsidian互換）。
 
 
 ## Accordion（アコーディオン／折りたたみパネル） {#accordion-アコーディオン-折りたたみパネル}
@@ -208,7 +208,7 @@ Get started
 Call to action
 {{< /button >}}
 
-`pageRef` （内部ページ参照）と `href` （任意URL）が併用時は `pageRef` 優先。 `target` / `rel` も指定できる。
+`pageRef` （内部ページ参照）と `href` （任意URL）を併用した場合は `pageRef` が優先される。 `target` / `rel` も指定できる。
 
 
 ## Carousel（画像カルーセル） {#carousel-画像カルーセル}
@@ -268,7 +268,7 @@ Chart.jsの設定をそのまま記述する。
 
 ## Code Importer（外部コード取り込み） {#code-importer-外部コード取り込み}
 
-書き方はこう。=url= は実在するファイルのraw URLを指定する必要があり、ここでのURLは記法説明用のプレースホルダーなので実レンダリングはしていない（プレースホルダーのままビルドすると `unable to fetch` の警告が出る）。
+書き方はこう。 `url` は実在するファイルのraw URLを指定する必要があり、ここでのURLは記法説明用のプレースホルダーなので実レンダリングはしていない（プレースホルダーのままビルドすると `unable to fetch` の警告が出る）。
 
 ```text
 #+begin_export hugo
@@ -379,7 +379,7 @@ Chart.jsの設定をそのまま記述する。
   <img src="gallery/02.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
 {{< /gallery >}}
 
-`class` `"grid-wXX"` （10%〜100%、5%刻み。33%/66%も可）でカラム幅を指定する。
+`class` の `grid-wXX` （10%〜100%、5%刻み。33%/66%も可）でカラム幅を指定する。
 
 
 ## Gist（GitHub Gist埋め込み） {#gist-github-gist埋め込み}
@@ -453,7 +453,7 @@ Chart.jsの設定をそのまま記述する。
 {{< katex >}}
 \(f(a,b,c) = (a^2+b^2+c^2)^3\)
 
-記事内に1回だけ配置すればページ内の数式が自動レンダリングされる。org自体のLaTeX記法（=\\( \\)=）と併用する場合はexportブロック内でエスケープが崩れないか要確認。
+記事内に1回だけ配置すればページ内の数式が自動レンダリングされる。org自体のLaTeX記法（ `\( \)` ）と併用する場合はexportブロック内でエスケープが崩れないか要確認。
 
 
 ## Keyword / KeywordList（キーワード強調） {#keyword-keywordlist-キーワード強調}
@@ -715,7 +715,7 @@ org標準の `#+begin_src mermaid` ブロックとは別物である点に注意
 
 ## Video（動画埋め込み） {#video-動画埋め込み}
 
-書き方はこう。=caption= の中の `**説明文**` もMarkdown記法（太字）である点に注意。
+書き方はこう。 `caption` の中の `**説明文**` もMarkdown記法（太字）である点に注意。
 
 ````text
 #+begin_export hugo
@@ -782,6 +782,8 @@ org標準の `#+begin_src mermaid` ブロックとは別物である点に注意
 
 Admonitionだけはショートコードではなく `render-blockquote.html` によるMarkdown render hook実装である。
 
-「構文そのものを文字として見せたい」場合は、=#+begin_export hugo= をそのまま書くのではなく `#+begin_example` （または `#+begin_src org` ）で一段リテラル化してから、その直後に本物の `#+begin_export hugo` ブロックを続けて実際のレンダリング結果も見せる、という2段構成にしておくと分かりやすい。
+「構文そのものを文字として見せたい」場合は、 `#+begin_export hugo` をそのまま書くのではなく `#+begin_example` （または `#+begin_src org` ）で一段リテラル化してから、その直後に本物の `#+begin_export hugo` ブロックを続けて実際のレンダリング結果も見せる、という2段構成にしておくと分かりやすい。
 
 ただし `#+begin_example` で囲むだけでは足りない。Hugoのショートコード展開はMarkdownのコードフェンスの中かどうかを見ずに、ファイル全体から波括弧2つのショートコード記法を探して実行してしまうため、例文として書いたつもりの `pageRef` や外部URL指定がそのまま実行されて `REF_NOT_FOUND` やfetch失敗の原因になることがある。=#+begin_example= の中に書くショートコード例は、開き括弧の直後と閉じ括弧の直前に「/\* 」「 \*/」を挟むエスケープ記法（Hugo公式）で書いておく必要がある。
+
+（追記 2026-12-29）この記事で扱っていないショートコードもある。現在このサイトで使っている Blowfish v3.11.0 には、 `cta` ・ `feature` ・ `feature-grid` ・ `screenshot` ・ `stat` ・ `stats` ・ `step` ・ `steps` ・ `ltr` なども入っている。使えるショートコードはテーマの版で変わるので、書いたものが効かないときは、手元の版の `layouts/shortcodes/` に同じ名前のファイルがあるかを見るのが早い。

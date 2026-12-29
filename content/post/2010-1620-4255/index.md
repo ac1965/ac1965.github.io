@@ -2,7 +2,7 @@
 title = "xmonad window manager"
 author = ["YAMASHITA Takao"]
 date = 2010-03-06T19:50:00+09:00
-lastmod = 2026-12-29T15:27:59+09:00
+lastmod = 2026-12-29T17:36:30+09:00
 tags = ["Xmonad"]
 categories = ["Tech"]
 draft = false

@@ -2,7 +2,7 @@
 title = "iCloud のカスタムドメインを mbsync と mu4e で読み書きする"
 author = ["YAMASHITA Takao"]
 date = 2026-12-09T22:52:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:35+09:00
 tags = ["Emacs", "mu4e", "mbsync", "iCloud", "gpg"]
 categories = ["Tech"]
 draft = false
@@ -13,7 +13,7 @@ ty07.net のメールアドレス（iCloud のカスタムドメイン）を、m
 途中で何度か引っかかったので、その順に記録しておく。
 
 環境は macOS 27.2.1、isync 1.5.1（mbsync）、mu 1.14.4（mu4e も同じ版）、Emacs 32.0.50。
-メールアドレスと IP アドレスは、伏せ字（=xxxx= ）にしてある。
+メールアドレスと IP アドレスは、伏せ字（ `xxxx` ）にしてある。
 
 
 ## 受信：アプリ用パスワードを gpg に置く {#受信-アプリ用パスワードを-gpg-に置く}
@@ -23,7 +23,7 @@ iCloud のカスタムドメインでも、IMAP のサーバーは `imap.mail.me
 発行は [Apple アカウント](https://account.apple.com)の「サインインとセキュリティ」から。
 
 work の設定が既に gpg で暗号化したファイルを `PassCmd` で読む形だったので、ty07 も同じにした。
-パスワードを履歴に残したくないので、=read -s= で受けて gpg に渡す。
+パスワードを履歴に残したくないので、 `read -s` で受けて gpg に渡す。
 
 ```bash
 read -s "PW?アプリ用パスワード: "; printf '%s' "$PW" | gpg -e -r xxxx@ty07.net -o ~/Secret/mailpass_ty07.gpg; unset PW
@@ -31,7 +31,7 @@ chmod 600 ~/Secret/mailpass_ty07.gpg
 gpg -q --for-your-eyes-only --no-tty -d ~/Secret/mailpass_ty07.gpg | wc -c
 ```
 
-最初の 1 回は失敗した。コマンドの `<鍵のメールアドレスまたは鍵ID>` という置き換え用の目印を、=&lt;= と `>` ごと打ってしまい、zsh がリダイレクトと読んだ。
+最初の 1 回は失敗した。コマンドの `<鍵のメールアドレスまたは鍵ID>` という置き換え用の目印を、 `<` と `>` ごと打ってしまい、zsh がリダイレクトと読んだ。
 
 ```text
 zsh: no such file or directory: 鍵のメールアドレスまたは鍵ID
@@ -80,14 +80,14 @@ Socket error on imap.mail.me.com (17.156.200.42:993): timeout.
 Channels: 1    Boxes: 1    Far: +0 *0 #0 -0    Near: +1023 *0 #0 -0
 ```
 
-そのまま `mu index` を実行すると、索引も途中までになる。=mbsync ty07= をもう一度実行すると続きから取れた。
+そのまま `mu index` を実行すると、索引も途中までになる。 `mbsync ty07` をもう一度実行すると続きから取れた。
 2 回目は 806 通が増え、最後は `Boxes: 10` で終わった。時間切れの原因までは調べていない。
 
 
 ## 送信：コンテキストで差出人と SMTP を切り替える {#送信-コンテキストで差出人と-smtp-を切り替える}
 
 送信は `smtpmail` の STARTTLS（587 番）にした。work と ty07 で差出人も SMTP のサーバーも違うので、mu4e のコンテキストに持たせている。
-設定の正本は Org 文書（=org/personal.org=）で、=personal/ac1965.el= はそこから tangle した派生物だ。ty07 側の抜粋は次のとおり。
+設定の正本は Org 文書（ `org/personal.org=）で、 =personal/ac1965.el` はそこから tangle した派生物だ。ty07 側の抜粋は次のとおり。
 
 ```emacs-lisp
 (make-mu4e-context
@@ -107,8 +107,8 @@ Channels: 1    Boxes: 1    Far: +0 *0 #0 -0    Near: +1023 *0 #0 -0
          (mu4e-trash-folder  . "/ty07/Trash")))
 ```
 
-返信のときは、元のメールがあるフォルダーに合わせてコンテキストが選ばれる。新しく書くときは、そのとき選んでいる方になる（=;= で切り替える）。
-SMTP のパスワードは設定に書かず、auth-source（=~/.authinfo.gpg=）に `machine smtp.mail.me.com ... port 587` の 1 行を足して引かせた。
+返信のときは、元のメールがあるフォルダーに合わせてコンテキストが選ばれる。新しく書くときは、そのとき選んでいる方になる（ `;` で切り替える）。
+SMTP のパスワードは設定に書かず、auth-source（ `~/.authinfo.gpg` ）に `machine smtp.mail.me.com ... port 587` の 1 行を足して引かせた。
 
 
 ## 「From address is not one of your addresses」 {#from-address-is-not-one-of-your-addresses}
@@ -154,7 +154,7 @@ ty07 $B$NAw?.@_Dj$N%F%9%H$G$9!#(B
 ```
 
 これもスクリプトの問題で、文字コードを決めない作業用バッファーの内容をそのまま送ったためだ。
-mu4e が通る処理（=message-mode= の `message-encode-message-body=）を、何も読み込まない Emacs（`-Q=）で送らずに通すと、宣言と本文が合っていた。
+mu4e が通る処理（ `message-mode` の `message-encode-message-body` ）を、何も読み込まない Emacs（ `-Q` ）で送らずに通すと、宣言と本文が合っていた。
 
 ```text
 Subject: =?iso-2022-jp?B?GyRCRnxLXDhsJE43b0w+JUYlOSVIGyhC?=
@@ -175,21 +175,21 @@ Emacs のデーモンをウィンドウなしで再起動したあと、同じ�
 
 ## 添付は inline で送られていた {#添付は-inline-で送られていた}
 
-添付付きのメールを送ると、=a.c= という C のソースが、添付ではなく本文の続きとして送られていた。
+添付付きのメールを送ると、 `a.c` という C のソースが、添付ではなく本文の続きとして送られていた。
 
 ```text
 Content-Type: text/plain
 Content-Disposition: inline; filename=a.c
 ```
 
-`mml-content-disposition-alist` の標準では、=text/\*= が `inline` になる。同じ操作で付けた PDF は `attachment` だった。
+`mml-content-disposition-alist` の標準では、 `text/*` が `inline` になる。同じ操作で付けた PDF は `attachment` だった。
 全部を添付にしたかったので、設定を次のようにした。
 
 ```emacs-lisp
 mml-content-disposition-alist '((t . "attachment"))
 ```
 
-何も読み込まない Emacs で、=a.c= が `attachment` になることを確かめてある。日本語のファイル名の PDF は、受け取った側で元のファイルと同じ内容だった（バイト列を比べた）。
+何も読み込まない Emacs で、 `a.c` が `attachment` になることを確かめてある。日本語のファイル名の PDF は、受け取った側で元のファイルと同じ内容だった（バイト列を比べた）。
 
 
 ## 「Client host rejected: Access denied」 {#client-host-rejected-access-denied}
@@ -218,7 +218,7 @@ Error: channel work: far side box Sent Messages cannot be opened anymore.
 
 ## 送信済みの控えがごみ箱に入っていた件 {#送信済みの控えがごみ箱に入っていた件}
 
-ty07 で送ったテストメール 2 通の控えが、=/ty07/Sent Messages= ではなく `/ty07/Trash` にあった（フラグは `S` と `T=）。
+ty07 で送ったテストメール 2 通の控えが、 `/ty07/Sent Messages` ではなく `/ty07/Trash` にあった（フラグは `S` と `T=）。
 mu4e の既定は、控えを =Sent Messages` に保存する動きで、画面の `Fcc` も `/ty07/Sent Messages/...` を指していた。
 そのあとにもう 1 通、何も触らずに送ると、控えは `Sent Messages` に入った。
 `T` のフラグは、保存のときではなく、削除の操作で付く印だ。なので、手で削除したのだろうと考えているが、その操作を見たわけではなく、確かめていない。
@@ -230,3 +230,5 @@ mu4e の既定は、控えを =Sent Messages` に保存する動きで、画面�
 -   ty07 は受信専用の同期なので、送った控えはこの Mac の `Sent Messages` にしか残らず、iCloud には上がらない。
 -   時間切れ（初回の取得）と `Client host rejected` の原因は、調べていない。
 -   設定は、[ac1965/.emacs.d](https://github.com/ac1965/.emacs.d) の `org/personal.org` にある。受信の `~/.mbsyncrc` は、リポジトリの管理外だ。
+
+（追記 2026-12-29） Apple が公開している[iCloud メールのサーバー設定](https://support.apple.com/en-us/102525)も、IMAP は `imap.mail.me.com` の993番（SSL）、SMTP は `smtp.mail.me.com` の587番（STARTTLS か TLS）で、どちらもアプリ用パスワードを使う。ユーザー名の扱いは二つで違い、SMTP はメールアドレス全体、IMAP は通常 @ より前の部分で、つながらなければ全体を試す、と案内されている。これは `@icloud.com` を例にした説明なので、カスタムドメインでは本文の設定のように、実際につながる形を確かめるのがよい。

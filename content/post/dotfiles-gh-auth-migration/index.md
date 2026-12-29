@@ -2,7 +2,7 @@
 title = "dotfilesのGitHub操作スクリプトを gh 認証に寄せた"
 author = ["YAMASHITA Takao"]
 date = 2026-09-13T11:25:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:34+09:00
 tags = ["GitHub-CLI", "zsh", "dotfiles", "認証", "セキュリティ"]
 categories = ["Tech"]
 draft = false
@@ -127,3 +127,5 @@ echo '{"url":"abc"}' | jq '. as $item | (["x","abc","y"] | index($item.url))'
 最後にひとつ、運用面での学びを書いておく。手元の dotfiles は `~/.local/bin/` にシンボリックリンクを張る運用ではなく、 `dotfiles.zsh deploy` というコマンドでリポジトリから `$HOME` へファイルを同期する運用になっている。そのため、リポジトリ側のスクリプトを直しただけでは `$HOME` 上の実行ファイルには反映されない。
 
 最初のテストで「あれ、直したはずなのに GITHUB_TOKEN のエラーがまだ出る」と一瞬混乱した。原因は単純で、 `~/.local/bin/hub-repos.sh` が更新前の内容のまま残っていただけだった。 `./dotfiles.zsh deploy -n` でドライラン確認してから実際に deploy する、という手順を徹底することで解決した。地味だが、実行ファイルの実体がどこにあるかを見失うと、直したはずのバグがいつまでも直らないように見えてしまう、という良い教訓になった。
+
+（追記 2026-12-29） `gh api --paginate` は、ページごとに別々の JSON 配列（またはオブジェクト）を出力する。全ページを一つの配列にまとめて扱いたいときは `--slurp` を付けると、外側の配列に包んで返してくれる（ [gh api の説明](https://cli.github.com/manual/gh_api) ）。 `jq` で件数を数えたり差分を取ったりする前に、どちらの形で受けているかを確かめておくと安全だ。

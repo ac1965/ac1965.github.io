@@ -2,7 +2,7 @@
 title = "Claude on Safari"
 author = ["YAMASHITA Takao"]
 date = 2026-07-05T16:38:00+09:00
-lastmod = 2026-12-29T15:28:01+09:00
+lastmod = 2026-12-29T17:36:32+09:00
 tags = ["Safari", "Claude"]
 categories = ["Tech"]
 draft = false
@@ -90,6 +90,8 @@ macOS デスクトップアプリ版の Claude で、たまにチャット入力
 
 気になる人向けに、仕組みをもう少し詳しく書いておく。
 
+（追記 2026-12-29）原因のうち、WebKit の不具合として確認できたのは「Safari は `compositionend` を、確定に使った Enter の `keydown` より先に発火する」という順序の違いだ（[WebKit Bug 165004](https://bugs.webkit.org/show_bug.cgi?id=165004)）。前半で「イベントの取りこぼし」と書いたが、正しくはこの順序の問題で、下の「仕組みの詳細」の「確定直後の猶予期間」がその対策にあたる。
+
 {{<details "仕組みの詳細">}}
 このスクリプトは、Safari版claude.aiのDOMにJavaScriptを注入して、ブラウザ標準のEnterキー処理を「横取り」する方式。claude.ai本体のページ実装は一切いじらず、ブラウザ拡張機能側でイベントを先に受け取ってキャンセルしているだけだ。
 
@@ -100,3 +102,5 @@ macOS デスクトップアプリ版の Claude で、たまにチャット入力
 3. キャプチャフェーズでの割り込み
    addEventListener('keydown', fn, true)の第3引数trueでキャプチャフェーズに登録する。これでclaude.ai本体のイベントリスナー（バブリングフェーズで動作）より先にこのスクリプトが実行され、event.stopImmediatePropagation()とevent.preventDefault()で送信処理そのものへの到達をブロックできる、という仕組み。
 {{</details>}}
+
+（追記 2026-12-29）時間で区切る方法のほかに、 `keydown` の `event.keyCode` が `229` かどうかを見る方法もある。上の WebKit の不具合の報告には、Safari では確定の Enter で `isComposing` が `false` になるため、 `keyCode ==` 229= を比べるのが確実だ、というコメントがある。スクリプトに当てはめるなら、判定の条件に `event.isComposing || event.keyCode ==` 229= を足す形になる。ただし `keyCode` は非推奨とされている属性で、この形は自分の環境では試していない。

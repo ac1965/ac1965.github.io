@@ -2,7 +2,7 @@
 title = "gh auth login が効かないと思ったら GITHUB_TOKEN に邪魔されていた話"
 author = ["YAMASHITA Takao"]
 date = 2026-09-13T09:41:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:34+09:00
 tags = ["GitHub-CLI", "Git", "Shell", "Authentication"]
 categories = ["Tech"]
 draft = false
@@ -32,14 +32,14 @@ gh auth status
 ```
 
 `echo $GITHUB_TOKEN` で値が出てくるということは、どこかのシェル設定ファイルでこの環境変数を
-export している。=gh auth status= の出力を見ると、同じユーザー名 `ac1965` に対して認証情報が
+export している。 `gh auth status` の出力を見ると、同じユーザー名 `ac1965` に対して認証情報が
 二重に存在していた。
 
 -   `ac1965=(GITHUB_TOKEN 由来・=github_pat_` プレフィックス・Active: true)
 -   `ac1965=(keyring 由来・=gho_` プレフィックス・Active: false)
 
 つまり手元には **ファイングレイン個人アクセストークン(環境変数経由)** と **OAuth トークン
-(keyring 保存、過去に `gh auth login` したときのもの)** の2つが共存していて、=gh= は常に
+(keyring 保存、過去に `gh auth login` したときのもの)** の2つが共存していて、 `gh` は常に
 前者を優先しているという状態だった。
 
 
@@ -70,7 +70,7 @@ grep -n "GITHUB_TOKEN" \
 ```
 
 例えば `~/.zshrc` に `export GITHUB_TOKEN=ghp_xxxxxxxxx` のような行が見つかったら、それを
-削除するかコメントアウトして `source ~/.zshrc` すればいい。=echo $GITHUB_TOKEN= で何も
+削除するかコメントアウトして `source ~/.zshrc` すればいい。 `echo $GITHUB_TOKEN` で何も
 出なくなれば完了。
 
 
@@ -126,12 +126,12 @@ OAuth アプリに対して発行される。個人アクセストークンの�
 
 ### 更新手続きも別物 {#更新手続きも別物}
 
-重要なのは、=gh= は `GITHUB_TOKEN` / `GH_TOKEN` が設定されている限りそれを常に優先する
-ため、=gh auth login= や `gh auth refresh` を叩いても **GITHUB_TOKEN 経由の認証には
+重要なのは、 `gh` は `GITHUB_TOKEN` / `GH_TOKEN` が設定されている限りそれを常に優先する
+ため、 `gh auth login` や `gh auth refresh` を叩いても **GITHUB_TOKEN 経由の認証には
 一切影響しない** という点。更新の手順もトークンの種類によって完全に別物になる。
 
 -   GITHUB_TOKEN(github_pat\_)の更新: GitHub の設定画面でトークンを再発行し、環境変数の
-    値を新しいものに上書きする。=gh auth refresh= は効かない
+    値を新しいものに上書きする。 `gh auth refresh` は効かない
 -   keyring(gho_)の更新: スコープ変更や期限切れ間近の更新なら `gh auth refresh=(ブラウザが
         開いて再認証)。完全に失効している場合は =gh auth login` で再ログイン
 
@@ -181,3 +181,7 @@ GitHub 側のリソース(リポジトリ本体・PR・Issue・Actions)の作成
 -   ファイングレイン PAT には必ず有効期限があり、OAuth トークン(keyring)には基本的にない
 -   個人開発機では `GITHUB_TOKEN` を常時 export せず、必要なプロセスにだけ渡す方が事故が
     少ない
+
+（追記 2026-12-29）本文では「ファイングレイン PAT には必ず有効期限が設定される」と書いたが、これは正確ではなかった。2024年10月から、[有効期限なしのファイングレイン PAT も作れる](https://github.blog/changelog/2024-10-18-new-pat-rotation-policies-preview-and-optional-expiration-for-fine-grained-pats/)ようになっている。ただし組織や Enterprise のリソースを扱うトークンは、既定のポリシーで366日以内に制限される（管理者が変更できる）。
+
+（追記 2026-12-29） 優先順位も補っておく。github.com 向けのコマンドでは `GH_TOKEN` 、 `GITHUB_TOKEN` の順に読まれ、どちらも保存済みの認証情報より優先される（ [gh の環境変数の説明](https://cli.github.com/manual/gh_help_environment) ）。 `GITHUB_TOKEN` を消したのに状況が変わらないときは、 `GH_TOKEN` が残っていないかも見る。

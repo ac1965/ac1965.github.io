@@ -2,7 +2,7 @@
 title = ".emacs.d を Literate Configuration で管理する"
 author = ["YAMASHITA Takao"]
 date = 2026-03-20T19:19:00+09:00
-lastmod = 2026-12-29T15:28:00+09:00
+lastmod = 2026-12-29T17:36:32+09:00
 tags = ["Emacs", "Org-Mode", "Literate-Programming", "Ox-Hugo", "Claude-APIs"]
 categories = ["Tech"]
 draft = false
@@ -96,7 +96,7 @@ early-init → core → ui → auth → completion → orgx → vcs → dev → 
 
 ### ブログ記事キャプチャテンプレート（Fix AN） {#ブログ記事キャプチャテンプレート-fix-an}
 
-`C-c c b` で新しい記事のスケルトンを作れるようにした。
+`org-capture` でテンプレート `b` を選ぶと、新しい記事のスケルトンを作れるようにした。
 
 ox-hugo のサブツリーエクスポートは `* blog` 直下にエントリがないと動かないので、テンプレートのターゲットは `(file+olp my:f:capture-blog-file "blog")` にしてある。
 
@@ -104,7 +104,7 @@ ox-hugo のサブツリーエクスポートは `* blog` 直下にエントリ�
 
 | プロパティ               | 値                     |
 |---------------------|-----------------------|
-| `EXPORT_FILE_NAME`       | UUID（=org-id-new=）   |
+| `EXPORT_FILE_NAME`       | UUID（ `org-id-new` ） |
 | `EXPORT_DATE`            | 現在時刻               |
 | `EXPORT_HUGO_TAGS`       | インタラクティブ入力   |
 | `EXPORT_HUGO_CATEGORIES` | インタラクティブ入力   |
@@ -113,34 +113,19 @@ ox-hugo のサブツリーエクスポートは `* blog` 直下にエントリ�
 デフォルトの `blog.org` は実際には存在しないので、 `personal/ac1965.el` で `my:f:capture-blog-file` を `all-posts.org` にオーバーライドしている。これをやっておかないと、キャプチャ時に `org-find-olp: Heading not found` というエラーが出てしまう。
 
 
-### 保存時に自動で ox-hugo エクスポート（Fix AO） {#保存時に自動で-ox-hugo-エクスポート-fix-ao}
+### キャプチャ確定時に自動で ox-hugo エクスポート（Fix AO） {#キャプチャ確定時に自動で-ox-hugo-エクスポート-fix-ao}
 
-`orgx/orgx-auto-hugo.el` を追加して、 `all-posts.org` を保存したら `org-hugo-export-wim-to-md :all-subtrees` が自動で走るようにした。
+`orgx/orgx-auto-hugo.el` を追加して、 `all-posts.org` への `org-capture` が確定したら `org-hugo-export-wim-to-md :all-subtrees` が自動で走るようにした。
 
-`orgx-auto-tangle.el` と同じパターンで実装している。
+`orgx-auto-tangle.el` と同じパターンを基礎にしているが、トリガーは `after-save-hook` ではなく `org-capture-after-finalize-hook` に登録している。保存のたびに走ると、未完成のエントリが部分的にエクスポートされてしまうためだ。
 
--   **適格性述語** `orgx-auto-hugo--eligible-p` ： `file-truename` でシンボリックリンクも解決する
--   **ガードフラグ** `defvar-local orgx-auto-hugo--in-progress` ：ox-hugo が内部でバッファ保存を再トリガーして無限ループになるのを防ぐ
--   **ワーカー** `orgx-auto-hugo--maybe` ： `condition-case` 内で実行する
--   **フック登録** `orgx-auto-hugo--install-hook` ： `org-mode-hook` からバッファローカルに `after-save-hook` を設置する
+-   **適格性述語** `orgx-auto-hugo--blog-capture-p` ： `org-capture-last-stored-marker` が指すバッファのファイル名を `file-truename` で解決し、 `my:f:capture-blog-file` と一致するか確認する。シンボリックリンクも正しく扱え、無関係なキャプチャ（Todo・Note・Journal など）では発火しない
+-   **ガードフラグ** `orgx-auto-hugo--in-progress` ：ox-hugo が内部でバッファ保存を再トリガーして無限ループになるのを防ぐ
+-   **ワーカー** `orgx-auto-hugo--on-capture-finalize` ：中断（ `C-c C-k` ）したときは `org-note-abort` を見てスキップし、確定（ `C-c C-c` ）したときだけ `condition-case` 内でエクスポートする
 
-これで「 `C-c c b` でスケルトン作成 → 書く → 保存」だけで Hugo へのエクスポートまで完結するようになった。この記事自体も、そのフローで書いている。
+これで「 `org-capture` でスケルトン作成 → 書く → `C-c C-c` で確定」だけで Hugo へのエクスポートまで完結するようになった。この記事自体も、そのフローで書いている。
 
-{{< alert >}}
-訂正点：
-orgx/orgx-auto-hugo.el を追加して、all-posts.org への org-capture が確定したら org-hugo-export-wim-to-md :all-subtrees が自動で走るようにした。
-orgx-auto-tangle.el と同じパターンを基礎としているが、トリガーは after-save-hook ではなく org-capture-after-finalize-hook に登録している。保存のたびに走ると、未完成のエントリが部分的にエクスポートされてしまうためだ。
-{{< /alert >}}
-
-{{< alert >}}
-実装の要素：
-orgx-auto-hugo--blog-capture-p: org-capture-last-stored-marker が指すバッファのファイル名を file-truename で解決し、my:f:capture-blog-file と一致するか確認する。シンボリックリンクも正しく処理され、無関係なキャプチャ（Todo・Note・Journal など）では発火しない。
-ガードフラグ defvar orgx-auto-hugo--in-progress: ox-hugo が内部でバッファ保存を再トリガーして無限ループになるのを防ぐ。
-ワーカー orgx-auto-hugo--on-capture-finalize: org-capture-after-finalize-hook に登録。中断（C-c C-k）時は org-note-abort を見てスキップし、確定（C-c C-c）時のみ condition-case 内でエクスポートを実行する。
-
-org-capture でブログ用テンプレート（キー b）を選択してスケルトン作成 → 書く → C-c C-c で確定するだけで Hugo へのエクスポートまで完結するようになった。この記事もそのフローで書いている。
-「C-c c b でスケルトン作成」→「org-capture でテンプレート b を選択してスケルトン作成」。C-c c というキーシーケンスは設定されておらず、org-capture は ui-leader-o-map 経由で起動する。
-{{< /alert >}}
+（追記 2026-12-29）本文の後ろに置いていた「訂正点」を本文へ反映し、食い違っていた「保存時に自動エクスポート」と `C-c c b` の記述を直した。
 
 
 ## まとめ {#まとめ}
@@ -148,3 +133,5 @@ org-capture でブログ用テンプレート（キー b）を選択してスケ
 今月の更新で、Emacs の中で Claude を使う基盤（ `utils-claude` ）、それを使った個人ワークフロー（ `personal-ai` ）、そしてブログ執筆をゼロフリクションにするフロー（キャプチャ＋自動エクスポート）がひととおり揃った。
 
 Literate Configuration ＋ 階層アーキテクチャは、最初に組み上げるコストは高いけれど、長く使い続けるならやってよかったと思っている。「Emacs の設定が育てにくい」と感じている人の参考になれば嬉しい。
+
+（追記 2026-12-29）この記事を書いた後、構成は変わっている。現在は `README.org` が全体の説明を受け持ち、各層のモジュールは `org/<層>.org` に分かれている。層は `boot` ・ `core` ・ `ui` ・ `completion` ・ `orgx` ・ `auth` ・ `vcs` ・ `dev` ・ `tools` ・ `utils` ・ `personal` といった単位の文書になっていて、読み込みの順番はこれまでどおり `lisp/modules.el` の `my:modules` の並びで決まる。「下の層は上の層に依存しない」という考え方は変えていない。

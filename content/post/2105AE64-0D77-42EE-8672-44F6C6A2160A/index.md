@@ -2,7 +2,7 @@
 title = "Org インラインタグへの移行と Ox-Hugo 検証"
 author = ["YAMASHITA Takao"]
 date = 2026-08-03T22:46:00+09:00
-lastmod = 2026-12-29T15:28:01+09:00
+lastmod = 2026-12-29T17:36:33+09:00
 tags = ["Emacs", "Org-Mode", "Ox-Hugo", "Blog"]
 categories = ["Tech"]
 draft = false
@@ -139,3 +139,5 @@ matter が移行前と同じ `tags = [...]` になっているか(特に `Ox-Hug
 たが、実際に81種のタグでラウンドトリップ検証までやってもらったのは今回
 が初めてだ。「・」が唯一の例外として残った点と、末尾に放置された空の
 `TODO aa` 見出しの存在は、次回の掃除タスクとして覚えておきたい。
+
+（追記 2026-12-29）「・」が通らなかった理由を補う。Org のタグに使える文字は、英数字などの文字、数字と、 `_` ・ `@` ・ `#` ・ `%` だ（ [Org のマニュアル](https://orgmode.org/manual/Tags.html) ）。ハイフンと空白は使えないので、ox-hugo は既定で、タグの `_` を一つならハイフンに、二つ続きなら空白の指定（有効にしている場合）として書き出す。アンダースコアそのものを出したいときは三つ重ねる（ [ox-hugo の説明](https://ox-hugo.scripter.co/doc/tags-and-categories/) ）。

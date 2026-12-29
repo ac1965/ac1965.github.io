@@ -2,7 +2,7 @@
 title = "narou_dl を Python だけで EPUB まで完結させる、という実験"
 author = ["YAMASHITA Takao"]
 date = 2026-08-08T10:18:00+09:00
-lastmod = 2026-12-29T15:28:01+09:00
+lastmod = 2026-12-29T17:36:33+09:00
 tags = ["Python", "EPUB", "AozoraEpub3", "Claude"]
 categories = ["Tech"]
 draft = false
@@ -53,3 +53,5 @@ cover = ""
 {{< /details >}}
 
 地味な作業の積み重ねだったが、「実機で確認しないと分からないバグ」がこれだけ出てくるのは、EPUB×縦書きという組み合わせの厄介さを改めて実感させられた。
+
+（追記 2026-12-29）縦書きの EPUB では、向きの指定が二つに分かれることを補っておく。文字を縦に組むのは CSS の `writing-mode` で、ページをめくる向きは EPUB のパッケージ文書の `spine` にある `page-progression-direction` 属性で指定する（ [EPUB 3.3](https://www.w3.org/TR/epub-33/) ）。本文で苦しんだ HTML の `dir`"rtl"= は、右から左へ書く文字のための属性で、どちらの代わりにもならない。名前が似ているので混同しやすい。

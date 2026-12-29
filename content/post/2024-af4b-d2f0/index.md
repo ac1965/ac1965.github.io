@@ -2,7 +2,7 @@
 title = "備忘録(Emacsのショートカットキー)"
 author = ["YAMASHITA Takao"]
 date = 2024-11-16T02:25:00+09:00
-lastmod = 2026-12-29T15:28:00+09:00
+lastmod = 2026-12-29T17:36:32+09:00
 tags = ["Emacs"]
 categories = ["Tech"]
 draft = false

@@ -2,7 +2,7 @@
 title = "macOSで「Claude環境が使っているパッケージ」を再現する"
 author = ["YAMASHITA Takao"]
 date = 2026-08-08T20:03:00+09:00
-lastmod = 2026-12-29T15:28:01+09:00
+lastmod = 2026-12-29T17:36:33+09:00
 tags = ["macOS", "Python", "Node-js", "LibreOffice"]
 categories = ["Tech"]
 draft = false
@@ -126,3 +126,7 @@ xlwingsは以下2点でのみ必要になる。
 | Excel本体の計算エンジンでの厳密な検証(procurement文書の最終チェック等) | **xlwingsで実Excel**                 | LibreOfficeの数式エンジンは非互換関数がある(前述の `XLOOKUP` 等) |
 
 自分の環境(macOS Apple Silicon / WSL Ubuntu 22.04 / Emacs中心)であれば、 **コード資産をopenpyxl/pandas/LibreOfficeベースで統一しWSL側とも共通化** し、Excel本体でしかできない処理(マクロ呼び出し、UI連携)だけ xlwings 経由でmacOS側に残す、という構成が最も再現性・保守性が高くなる。
+
+（追記 2026-12-29）本文では、LibreOffice は `XLOOKUP` ・ `FILTER` ・ `UNIQUE` などに対応しないという趣旨で書いたが、これらの関数は[LibreOffice 24.8](https://wiki.documentfoundation.org/ReleaseNotes/24.8)（2024年8月）で追加されている。非互換の説明が当てはまるのは、それより前の版だ。結果が複数セルに広がる「スピル」の挙動が Excel と同じかは、確認していない。
+
+（追記 2026-12-29） `openpyxl` を使うときの注意を一つ足す。 `openpyxl` は数式を計算しない。 `load_workbook` の `data_only` を指定すると、数式の代わりに、Excel が最後に保存した計算結果を読む（ [openpyxl の説明](https://openpyxl.readthedocs.io/en/stable/tutorial.html) ）。 `openpyxl` で作っただけのファイルには、その値がまだ入っていない。LibreOffice による再計算が補助に入っているのは、この穴を埋めるためと考えると分かりやすい。

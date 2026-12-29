@@ -2,7 +2,7 @@
 title = "五月晴れの昼下がり"
 author = ["YAMASHITA Takao"]
 date = 2024-05-04T15:19:00+09:00
-lastmod = 2026-12-29T15:28:00+09:00
+lastmod = 2026-12-29T17:36:32+09:00
 tags = ["GW"]
 categories = ["Life"]
 draft = false

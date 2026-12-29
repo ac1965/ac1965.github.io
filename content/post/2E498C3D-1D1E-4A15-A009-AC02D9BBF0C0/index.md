@@ -2,7 +2,7 @@
 title = "2026年の生成AI、エンジニア的に気になるトレンド3選"
 author = ["YAMASHITA Takao"]
 date = 2026-03-20T16:46:00+09:00
-lastmod = 2026-12-29T15:28:00+09:00
+lastmod = 2026-12-29T17:36:32+09:00
 tags = ["LLM", "Trend"]
 categories = ["Tech"]
 draft = false
@@ -57,3 +57,16 @@ Gartnerによると、2026年末までに世界の企業の80%以上がGenAI API
 「使うかどうか」の議論はもう終わっていて、「いかに使い倒すか」のフェーズに入っている。実装レベルできちんと対応できるかどうかが、今年のエンジニアとしての市場価値に直結してくる気がする。
 
 引き続き、キャッチアップを続けていきたい。
+
+（追記 2026-12-29）本文で名前を挙げた予測の出どころを確認した。
+
+-   Gartner の「80%以上」は、[2023年10月のプレスリリース](https://www.gartner.com/en/newsroom/press-releases/2023-10-11-gartner-says-more-than-80-percent-of-enterprises-will-have-used-generative-ai-apis-or-deployed-generative-ai-enabled-applications-by-2026)にある。対象は「生成AIの API やモデルを使う、または生成AI対応アプリを本番環境に導入した」企業だ。
+-   Deloitte の「シリコンベースの労働力」は、[Tech Trends 2026](https://www.deloitte.com/content/dam/insights/articles/2025/us188546_tt-26/pdf/DI_Tech-trends-2026.pdf)の表現。
+-   Forrester は[2026年の予測](https://www.forrester.com/blogs/predictions-2026-trust-privacy-how-genai-deepfakes-and-privacy-tech-will-affect-trust-globally/)で、ディープフェイクが一般化し、脅威が評判の毀損から直接の金銭目的の悪用へ移るとしている。あわせて、検知技術への支出が2026年に40%増えると予測している。
+
+（追記 2026-12-29）本文で挙げた二つの仕様について、置き場所を補っておく。
+
+-   MCP（Model Context Protocol）は、AIアプリケーションを外部のデータやツールにつなぐためのオープンな仕様だ（ [公式の説明](https://modelcontextprotocol.io/docs/getting-started/intro) ）。Anthropic は2025年12月に、MCP を Linux Foundation 傘下の [Agentic AI Foundation へ寄贈](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation)している。
+-   A2A（Agent2Agent）は、エージェント同士がやり取りするための仕様だ。Google が作り、2025年6月に [Linux Foundation のプロジェクト](https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents)になった。
+
+大まかに言えば、MCP は「エージェントと道具」、A2A は「エージェントと別のエージェント」の間をつなぐ。設計するときは、まずどちらの境界の話をしているのかを分けておくと、混乱しにくい。

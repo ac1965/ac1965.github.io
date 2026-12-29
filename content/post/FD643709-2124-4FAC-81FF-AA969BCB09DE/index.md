@@ -2,7 +2,7 @@
 title = "org-capture 中に ox-hugo の記事をブラウザでプレビューできるようにした"
 author = ["YAMASHITA Takao"]
 date = 2026-08-11T09:55:00+09:00
-lastmod = 2026-12-29T15:28:01+09:00
+lastmod = 2026-12-29T17:36:33+09:00
 tags = ["Emacs", "Ox-Hugo", "Org-Capture", "Markdown-Preview-Mode"]
 categories = ["Tech"]
 draft = false
@@ -74,3 +74,5 @@ abort the capture, and never writes into the real Hugo content tree."
 (with-eval-after-load 'org-capture
   (keymap-set org-capture-mode-map "C-c C-p" #'orgx-auto-hugo-preview-capture))
 ```
+
+（追記 2026-12-29） このプレビューで見えるのは Markdown に変換した段階の姿で、Hugo のビルドは通っていない。Blowfish のショートコードやテーマの見た目は反映されないので、そこまで確かめたいときは `hugo server` で表示する。書いている途中の確認はこのキー、公開前の確認は =hugo server=、と使い分けるとよい。

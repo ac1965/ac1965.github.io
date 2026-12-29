@@ -2,7 +2,7 @@
 title = "condition-case と catch はバイトコードでどう動くのか"
 author = ["YAMASHITA Takao"]
 date = 2026-10-11T17:16:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:34+09:00
 tags = ["Emacs", "Elisp", "C"]
 categories = ["Tech"]
 draft = false
@@ -386,3 +386,5 @@ obsolete な `Bcatch` と `Bcondition_case` は、この `internal_catch` と `i
 -   スレッド切替時の `handlerlist` と `bc` の扱い
 
 このあたりは、また気が向いたら掘ってみることにする。
+
+（追記 2026-12-29） upstream の様子も見ておいた。読んだ時点（ `2743882114c` ）から2026年12月24日の `6e3df2a4b3e` までの `src/eval.c` の変更に、 `SKIP_CONDITIONS` や `HANDLER_BIND` に触れるものは見当たらなかった。実行して再現を確かめ直したわけではない。報告するときは、 `M-x report-emacs-bug` を使うと、版やビルドの情報が自動で付く。

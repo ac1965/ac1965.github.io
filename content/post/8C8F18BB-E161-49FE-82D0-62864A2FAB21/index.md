@@ -2,7 +2,7 @@
 title = "AIエージェントと一緒に、攻撃側/防御側のセキュリティツールを作った遅めの夏休み"
 author = ["YAMASHITA Takao"]
 date = 2026-09-25T16:30:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:34+09:00
 tags = ["PownForge", "RiskForge", "AIエージェント", "AGENTS-md", "セキュリティ"]
 categories = ["Tech"]
 draft = false
@@ -202,3 +202,5 @@ Vulhubの実チェックアウトを対象にlog4j（CVE-2021-44228）で実機
 初めて表に出てきた。AGENTS.mdでスコープや連携範囲をどれだけ厳密に
 縛っても、その内側で「ちゃんと動いているか」は結局実機で確認する
 しかない、というのが今回の夏休み工作の実感だった。
+
+（追記 2026-12-29） `AGENTS.md` を置くだけでは、読まれるとは限らない点を補っておく。Claude Code の今の版は、作業ディレクトリとその上に `CLAUDE.md` や `CLAUDE.local.md` が無いときに `AGENTS.md` を読む。どこかにあると、既定では `CLAUDE.md` だけが読まれる（ [Claude Code の説明](https://code.claude.com/docs/en/memory) ）。両方を効かせたいときは、 `CLAUDE.md` から `@AGENTS.md` で取り込むか、設定を変える。守らせたい決まりは、実際に読み込まれているかまで確かめたい。

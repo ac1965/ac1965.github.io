@@ -2,7 +2,7 @@
 title = "通常起動の Emacs だけ dark テーマの背景が崩れた話"
 author = ["YAMASHITA Takao"]
 date = 2026-10-12T07:48:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:35+09:00
 tags = ["Emacs", "Nano-Theme", "Debug"]
 categories = ["Tech"]
 draft = false
@@ -13,7 +13,6 @@ cover = ""
 
 daemon 経由の `emacsclient` で起動すると期待どおりの dark になるのに、daemon なしの通常起動だけ背景が崩れる。
 背景は明るいまま、文字色だけが dark 用の明るい色になっていて、判読しにくい状態だった。
-Eydaemon 経由の `emacsclient` で起動した場合は、期待どおりの dark になる。
 
 {{< figure src="nano-dark-expected.webp" caption="<span class=\"figure-number\">Figure 1: </span>emacsclient（daemon）で起動した場合。期待どおりの dark" >}}
 
@@ -107,3 +106,5 @@ fbm=dark default bg="#2E3440" fg="#ECEFF4" enabled=(nano)
 -   最初の仮説(フレームの色パラメータ)は、原因の一部しか押さえていなかった。
 -   起動順序によって結果が変わる問題は、実際に起動して値を取ると、どの値が食い違っているかが一目で分かる。
 -   今回の食い違いは、フレームの色ではなく `default` フェイスにあった。
+
+（追記 2026-12-29） 直接の書き込みが残った理由を、Emacs の説明で補う。 `set-face-attribute` は、FRAME に `nil` を渡すと、今あるすべてのフレームと、これから作るフレームの既定の両方を書き換える。この指定はフェイスの定義（face spec）より優先され、関数の説明には主に内部で使うためのものだと書かれている（Emacs 31.1 の `faces.el` ）。だから、一度 light の色を直接書き込むと、テーマ側を切り替えても自然には戻らず、同じ方法で戻すか `unspecified` にする必要がある。

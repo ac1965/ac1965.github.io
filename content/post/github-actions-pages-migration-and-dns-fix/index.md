@@ -2,7 +2,7 @@
 title = "ブログの公開をGitHub Actionsに移したら、10年前のDNSの古傷が出てきた話"
 author = ["YAMASHITA Takao"]
 date = 2026-09-21T14:27:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:34+09:00
 tags = ["Hugo", "GitHubPages", "Cloudflare", "DNS", "Ox-Hugo", "Deploy"]
 categories = ["Tech"]
 draft = false
@@ -121,3 +121,7 @@ flarectl dns create --zone=ty07.net --name=www --type=CNAME --content=ac1965.git
 一番印象に残ったのは、Cloudflareのプロキシが表面上の問題を何年も覆い隠していたという点だ。サイトは実際に正常に見えていたし、誰も困っていなかった。けれどその裏では、GitHub Pages側の設定が静かに腐っていた。プロキシやCDNを経由した構成のトラブルを追いかけるときは、見えている結果だけで判断せず、オリジン側に直接アクセスして実体を確認する、という手間を惜しんではいけないと思った。
 
 作業に使った一時的なAPIトークンは、当然だけど用が済んだらすぐに失効させておいた。
+
+（追記 2026-12-29）その後、Blowfish は Hugo Modules で読み込む形（v3.11.0）に切り替え、CI の Hugo は `0.170.1` に固定している。本文の `0.165.0` と対応範囲は、移行当時の値だ。
+
+（追記 2026-12-29） 裸のドメインには、IPv6 用の AAAA レコードも設定できる。GitHub Pages の値は `2606:50c0:8000::153` 、 `2606:50c0:8001::153` 、 `2606:50c0:8002::153` 、 `2606:50c0:8003::153` で、GitHub は AAAA を使う場合も A レコードを併せて置くことを勧めている（ [GitHub のドキュメント](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) ）。

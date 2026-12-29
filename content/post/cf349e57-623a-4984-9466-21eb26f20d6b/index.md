@@ -2,7 +2,7 @@
 title = "deploy.sh から push-and-watch.sh までの公開手順を読み解く"
 author = ["YAMASHITA Takao"]
 date = 2026-10-11T18:23:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:34+09:00
 tags = ["Hugo", "Git", "Deploy"]
 categories = ["Tech"]
 draft = false
@@ -94,3 +94,5 @@ flowchart LR
 ## 読んでいない部分 {#読んでいない部分}
 
 `gen-commit-msg.sh` は 271 行ある。この記事では、ロックファイルによる排他などの後半部分は読んでいない。
+
+（追記 2026-12-29） 監視の段階には前提が一つある。 `gh run watch` は、ファイングレインの個人アクセストークンで認証していると使えない（ [gh run watch の説明](https://cli.github.com/manual/gh_run_watch) ）。 `GITHUB_TOKEN` を環境変数に入れているシェルから実行すると、push は通っても監視で止まるはずなので、 `gh auth status` で使われる認証情報を確かめておく。

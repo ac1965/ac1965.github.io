@@ -2,7 +2,7 @@
 title = "PHPはまだ現役だった? 脆弱性ニュースと置き換え候補をAIに聞いてみた"
 author = ["YAMASHITA Takao"]
 date = 2026-10-22T22:40:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:35+09:00
 tags = ["PHP", "Security", "TypeScript", "Go", "Rust", "Elixir", "WebAssembly", "AI"]
 categories = ["Tech"]
 draft = false
@@ -133,3 +133,12 @@ PHPとの違いは、次のようにまとめられている。
 -   B: AI時代に、人間がコードを書くという前提自体を変えるような新しい言語・開発パラダイム
 
 この2つでは、注目すべき技術がかなり変わってくるそうだ。
+
+（追記 2026-12-29）回答の内容のうち、主なものを一次資料で確認した。
+
+-   2026年10月21日に、8.5.12・8.4.27・8.3.36・8.2.35 で、未認証の遠隔コード実行につながる脆弱性2件が修正された（[php.net の告知](https://www.php.net/index.php)、[CERT-EU の勧告](https://cert.europa.eu/publications/security-advisories/2026-018)）。
+-   2024年に兆候が見つかっていたこと、対応の停滞を組織の失敗と認めたことは、[PHP Foundation の説明](https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/)のとおり。
+-   開発経験の割合は、[Stack Overflow の2026年の調査](https://survey.stackoverflow.co/2026/technology)の数字と一致する。
+-   ENISA の呼びかけは確認していない。
+-   8.2 系のセキュリティ対応は2026年12月31日で終わる（ [サポート中の版の一覧](https://www.php.net/supported-versions.php) ）。8.2 を使っているなら、更新ではなく 8.3 以降への移行を考える時期だ。
+-   その後、2026年12月17日に 8.5.14・8.4.29・8.3.38・8.2.37 のセキュリティ修正版が出ている。更新するときは、本文の版ではなく最新版を確認してほしい。

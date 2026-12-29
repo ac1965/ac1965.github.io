@@ -2,7 +2,7 @@
 title = "PDF化のつづき、Chromiumに全部任せることにした"
 author = ["YAMASHITA Takao"]
 date = 2026-08-23T13:08:00+09:00
-lastmod = 2026-12-29T15:28:02+09:00
+lastmod = 2026-12-29T17:36:34+09:00
 tags = ["narou-dl", "Playwright", "Chromium", "PDF"]
 categories = ["Tech"]
 draft = false
@@ -90,3 +90,5 @@ pipでのインストールに続けて `playwright install chromium` を実行�
 286話ある大作で、生成されたPDFは9586ページになった。これだけの規模でも
 最初から最後まで落ちずに変換できたのを見て、地に足の着いた設計に
 なったという手応えを感じた。
+
+（追記 2026-12-29） Playwright の `page.pdf` には `prefer_css_page_size` という指定がある。CSS の `@page` で宣言した判型を、引数の `width` ・ `height` ・ `format` より優先させるもので、既定は `false` だ（ [Playwright の説明](https://playwright.dev/python/docs/api/class-page) ）。「EPUB 側の指定を尊重する」という本文の方針には、この指定が関わる。
