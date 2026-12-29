@@ -24,12 +24,14 @@ TZ_OFFSET    ?= +09:00
 PYTHON       ?= python3
 DEPLOY_FLAGS ?=
 
-.PHONY: help deps update-check update-config update-blowfish update-hugo update org2hugo-check org2hugo deploy-check deploy check clean-content
+.PHONY: verify verify-build help deps update-check update-config update-blowfish update-hugo update org2hugo-check org2hugo deploy-check deploy check clean-content
 
 .DEFAULT_GOAL := help
 
 help:
 	@echo "利用可能なターゲット:"
+	@echo "  make verify          - $(ORG_FILE) を検査し、HEAD より増えた指摘があれば失敗する（ox-hugo の前）"
+	@echo "  make verify-build    - ox-hugo の後に prepare-content.sh と Hugo ビルドで確認する"
 	@echo "  make deps            - hugo/go/git/rsync/zsh/pandoc の有無を確認する"
 	@echo "  make update-check    - Hugo/Blowfishの最新版とテーマのmin/max・互換性を確認する（読み取りのみ）"
 	@echo "  make update-config   - テーマのconfig/_defaultの差分を確認する（FROM=旧版 TO=新版、既定は現在→最新）"
@@ -52,6 +54,39 @@ help:
 	@echo ""
 	@echo "公開は make deploy の後、git add content && git commit && git push で行う。"
 	@echo "push後の実際のビルド・公開は GitHub Actions が行う(要: Pages Source切替)。"
+
+## --- 記事の検証パイプライン（AGENTS.md「記事生成から公開まで」） --------
+# 検査は既存の道具だけを使う: .emacs.d の check_emphasis.py と、Org 標準の org-lint。
+# 古い記事の指摘が残っているため、HEAD の内容より「増えた」指摘だけを失敗にする。
+EMACS_D_ROOT ?= $(HOME)/.emacs.d
+VERIFY_BASE  := .git/verify-base.org
+# 標準入力の Org 文書を org-lint にかけ、指摘の文面だけを出す（行番号は出さない）。
+ORG_LINT     := emacs -Q --batch --eval "(progn (require 'org-lint) (with-temp-buffer (insert-file-contents (getenv \"LINT_FILE\")) (setq default-directory (file-name-as-directory (getenv \"PWD\"))) (org-mode) (dolist (r (org-lint)) (princ (concat (aref (cadr r) 2) \"\n\")))))"
+
+verify: SHELL := /bin/bash
+verify:
+	@test -f "$(EMACS_D_ROOT)/scripts/check_emphasis.py" || { echo "check_emphasis.py がありません: $(EMACS_D_ROOT)" >&2; exit 2; }
+	@git show HEAD:$(ORG_FILE) > $(VERIFY_BASE)
+	@set -o pipefail; fail=0; \
+	emphasis() { out=$$($(PYTHON) "$(EMACS_D_ROOT)/scripts/check_emphasis.py" "$$1" 2>/dev/null); test $$? -le 1 || return 2; printf '%s\n' "$$out" | sed -n -E 's/^  .*:[0-9]+: //p' | sort; }; \
+	lint() { LINT_FILE="$$1" $(ORG_LINT) 2>/dev/null | sort; }; \
+	for check in emphasis lint; do \
+		old=$$($$check $(VERIFY_BASE)) || { echo "$$check を実行できません" >&2; exit 2; }; \
+		new=$$($$check $(ORG_FILE)) || { echo "$$check を実行できません" >&2; exit 2; }; \
+		added=$$(comm -13 <(printf '%s\n' "$$old") <(printf '%s\n' "$$new")); \
+		if [ -n "$$added" ]; then echo "[$$check] 増えた指摘:"; printf '%s\n' "$$added"; fail=1; fi; \
+	done; \
+	dup=$$(grep '^:EXPORT_HUGO_BUNDLE:' $(ORG_FILE) | sort | uniq -d); \
+	if [ -n "$$dup" ]; then echo "[bundle] 重複:"; printf '%s\n' "$$dup"; fail=1; fi; \
+	test $$fail -eq 0 && echo "verify: ok"
+
+# ox-hugo で書き出した後の検証。prepare-content.sh は content/ を更新する。
+# Hugo の出力はメモリ上に作り、public/ は書き換えない。
+verify-build: verify
+	@test -z "$$(git status --porcelain -- $(ORG_FILE))" -o -n "$$(find $(OUTDIR) -name index.md -newer $(ORG_FILE) | head -1)" \
+		|| { echo "$(ORG_FILE) を直したあと、書き出されていません。ox-hugo で書き出してください" >&2; exit 1; }
+	./prepare-content.sh $(DEPLOY_FLAGS)
+	hugo --minify --renderToMemory
 
 ## --- 依存ツールの確認 -------------------------------------------------
 # hugo/git/rsync は deploy.sh の require_cmd でも見ているが、
