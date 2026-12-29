@@ -109,7 +109,7 @@ org-modeサブツリーに変換してください。
 :EXPORT_HUGO_CATEGORIES: Tech
 :EXPORT_HUGO_LASTMOD:
 :END:
-息子が iPod nano を買ったところ、今まで使っていたPCでは容量が足りなくなってしまったので、私のPCと交換することにした。交換後に私が使うのは EeePC 901-X という少し古めのUMPCなので、外付けディスクを Linux 用に割り当てて、Live CD 作成マシンとして活用することにした。
+息子が iPod nano を買ったところ、今まで使っていたPCでは容量が足りなくなってしまったので、私のPCと交換することにした。交換後に私が使うのは Eee PC 901-X という少し古めのUMPCなので、外付けディスクを Linux 用に割り当てて、Live CD 作成マシンとして活用することにした。
 
 Live CD のイメージ作成には、以前は metro を使っていたのだけど、自分しか使わないものなので、もう少し手軽な方法に切り替えることにする。
 
@@ -142,6 +142,10 @@ Live CD のイメージ作成には、以前は metro を使っていたのだ�
 #+end_src
 
 *** Live CD の起動は Grub で行う
+#+begin_export hugo
+{{<details "grub.conf">}}
+#+end_export
+
 #+begin_src sh
   # This is a sample grub.conf for use with Genkernel, per the Gentoo handbook
   # http://www.gentoo.org/doc/en/handbook/handbook-x86.xml?part=1&chap=10#doc_chap2
@@ -212,11 +216,15 @@ Live CD のイメージ作成には、以前は metro を使っていたのだ�
   # vim:ft=conf:
 #+end_src
 
+#+begin_export hugo
+{{</details>}}
+#+end_export
+
 *** Live CD の作成は chroot 環境で行う
-- [[http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/in.sh][CHROOT環境設定]]
-- [[http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/in.sh][コンパイル用]]
-- [[http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/chroot.sh][CHROOT]]
-- [[http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/mkrootimg.sh][MAKE ROOT-IMAGE]]
+- CHROOT環境設定 (リンク切れ: =http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/in.sh=)
+- コンパイル用 (リンク切れ: =http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/in.sh=)
+- CHROOT (リンク切れ: =http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/chroot.sh=)
+- MAKE ROOT-IMAGE (リンク切れ: =http://github.com/ac1965/config-ac1965/blob/master/etc/skel/script/mkrootimg.sh=)
 
 こんな感じで使っている。CHROOT は私の環境では "/var/tmp/jail/squashfs-root" にしている。
 #+begin_src sh
@@ -234,9 +242,9 @@ Live CD のイメージ作成には、以前は metro を使っていたのだ�
 :EXPORT_HUGO_CATEGORIES: Tech
 :EXPORT_HUGO_LASTMOD:
 :END:
-[[http://awesome.naquadah.org/][awesome]] の設定を見直してみた。見た目にはあまり変わっていないように見えるかもしれないけど、tag（他のウィンドウマネージャでいうところのワークスペース）を動的に生成する shifty というのを使ってみている。
+[[https://awesomewm.org/][awesome]] (当時のURLはリンク切れ) の設定を見直してみた。見た目にはあまり変わっていないように見えるかもしれないけど、tag（他のウィンドウマネージャでいうところのワークスペース）を動的に生成する shifty というのを使ってみている。
 
-- git://github.com/bioe007/awesome-configs.git
+- =git://github.com/bioe007/awesome-configs.git= (リンク切れ)
 ** DONE Guruplug Std. :Guruplug:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-f5af-e341
@@ -250,11 +258,11 @@ Live CD のイメージ作成には、以前は metro を使っていたのだ�
 :CUSTOM_ID: 今なら2282010までjtagモジュールが無料の組み込み
 :END:
 
-今なら（2/28/2010まで）、JTAGモジュールが無料でついてくる組み込みLinuxキットの [[http://www.globalscaletechnologies.com/p-31-guruplug-server-standard.aspx][guruplug std.]] を注文した。4月から配送が始まるらしいので、5月までには届いてくれるだろうか。
+組み込みLinuxキットの GuruPlug Std. (リンク切れ: =http://www.globalscaletechnologies.com/p-31-guruplug-server-standard.aspx=) を注文した。JTAGモジュールも無料でついてくる。4月から配送が始まるらしいので、5月までには届いてくれるだろうか。
 
-- [[http://www.plugcomputer.org/]]
-- [[http://plugcomputer.org/plugwiki/index.php?title=Main_Page]]
-- [[http://www.openplug.org/data/]]
+- =http://www.plugcomputer.org/= (リンク切れ)
+- =http://plugcomputer.org/plugwiki/index.php?title=Main_Page= (リンク切れ)
+- =http://www.openplug.org/data/= (リンク切れ)
 ** DONE xmonad window manager :Xmonad:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-1620-4255
@@ -274,9 +282,9 @@ awesome が最高だと思っていたけど、[[http://xmonad.org/][Xmonad]] �
 :EXPORT_HUGO_CATEGORIES: Tech
 :EXPORT_HUGO_LASTMOD:
 :END:
-backtrack4 に xmonad を入れてみた。
+BackTrack 4 に xmonad を入れてみた。
 
-[[http://www.lares.dti.ne.jp/~jargon/uploads/backtrack4-xmonad.png]]
+=http://www.lares.dti.ne.jp/~jargon/uploads/backtrack4-xmonad.png= (リンク切れ)
 
 - $HOME/.xmonad/xmonad.hs
 
@@ -324,9 +332,11 @@ backtrack4 に xmonad を入れてみた。
 :EXPORT_HUGO_CATEGORIES: Tech
 :EXPORT_HUGO_LASTMOD:
 :END:
-[[http://www.backtrack-linux.org/forums/][backtrack4のフォーラム]]を読んでいたら、質問だけして自分では調べようとしない人を見かけたのでフォローしておいた。内容は distro の iso を更新する方法についてだったのだけど、[[http://www.offensive-security.com/blog/backtrack/customising-backtrack-live-cd-the-easy-way/][bt4-customise.sh]]を使えばできるとのこと。
+BackTrack 4のフォーラム (リンク切れ: =http://www.backtrack-linux.org/forums/=)を読んでいたら、質問だけして自分では調べようとしない人を見かけたのでフォローしておいた。内容は distro の ISO を更新する方法についてだったのだけど、bt4-customise.sh (リンク切れ: =http://www.offensive-security.com/blog/backtrack/customising-backtrack-live-cd-the-easy-way/=)を使えばできるとのこと。
 
 さらに手を加えたものをここに置いておく。squashfs を LUKS で暗号化するものになっている。
+
+（追記 2026-12-29）BackTrack はその後、後継の [[https://www.kali.org/docs/introduction/press-release/][Kali Linux]] に引き継がれた（2013年3月発表）。
 
 #+begin_export HUGO
 {{<details "bt4-customise.sh">}}
@@ -380,7 +390,7 @@ backtrack4 に xmonad を入れてみた。
   echo "[*] Entering livecd. "
   echo "##############################################################"
   echo "[*] Now you can modify the LiveCD. At minimum, we recommend :"
-  echo "[*] apt-get update && apt-get upgrade & apt-get clean"
+  echo "[*] apt-get update && apt-get upgrade && apt-get clean"
   echo "##############################################################"
   echo "[*] If you are running a large update, you might need to stop"
   echo "[*] services like crond, udev, cups, etc in the chroot"
@@ -494,17 +504,16 @@ backtrack4 に xmonad を入れてみた。
 :CUSTOM_ID: 日目
 :END:
 
-クロスコンパイル環境やルートファイルシステムまわりの作業メモ。[[http://www.plugcomputer.org/plugwiki/index.php/GuruPlug%22][GuruPlug Wiki]] に自分なりの補足を加えたものも含んでいる。
+クロスコンパイル環境やルートファイルシステムまわりの作業メモ。GuruPlug Wiki (リンク切れ: =http://www.plugcomputer.org/plugwiki/index.php/GuruPlug%22=) に自分なりの補足を加えたものも含んでいる。
 
 **** 参考にしたポイント
 :PROPERTIES:
 :CUSTOM_ID: 参考にしたポイント
 :END:
 
-- [[http://www.gentoo.org/proj/en/base/embedded/cross-development.xml][cross-development]]
-- [[http://computingplugs.com/index.php/Building_a_custom_kernel][Building
-  Kernel]]
-- [[http://www.plugcomputer.org/plugwiki/index.php/GuruPlug][GuruPlug]]
+- [[https://wiki.gentoo.org/wiki/Cross_build_environment][Cross build environment]] (当時の cross-development のURLはリンク切れ)
+- Building Kernel (リンク切れ: =http://computingplugs.com/index.php/Building_a_custom_kernel=)
+- GuruPlug (リンク切れ: =http://www.plugcomputer.org/plugwiki/index.php/GuruPlug=)
 
 クロスコンパイルは [[http://www.gnu.org/software/hurd/][GNU Hurd]] で遊んで以来ずっと触っていなかったけれど、Gentoo だとかなり楽にできる。
 
@@ -527,7 +536,7 @@ backtrack4 に xmonad を入れてみた。
 
 #+begin_src sh
   sudo git clone git://git.denx.de/u-boot-marvell.git u-boot-marvell.git
-  sudo cd u-boot-marvell.git
+  cd u-boot-marvell.git
   sudo git checkout -b testing origin/testing
   sudo make mrproper
   sudo make guruplug_config
@@ -536,8 +545,8 @@ backtrack4 に xmonad を入れてみた。
   sudo wget http://www.plugcomputer.org/plugwiki/images/8/81/Guruplug-patchset.tar.bz2
   sudo tar xfj Guruplug-patchset.tar.bz2
   sudo git clone git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-2.6.33.y.git
-  sudo for p in guruplug-patchset/*; do patch -p1 -E -d linux-2.6.33.y.git < $p; done
-  sudo cd linux-2.6.33.y.git
+  for p in guruplug-patchset/*; do sudo patch -p1 -E -d linux-2.6.33.y.git < $p; done
+  cd linux-2.6.33.y.git
   sudo make CROSS_COMPILE=armv5tel-softfloat-linux-gnueabi- ARCH=arm clean
   sudo make CROSS_COMPILE=armv5tel-softfloat-linux-gnueabi- ARCH=arm guruplug_defconfig
   sudo make CROSS_COMPILE=armv5tel-softfloat-linux-gnueabi- ARCH=arm uImage
@@ -545,7 +554,9 @@ backtrack4 に xmonad を入れてみた。
   sudo make CROSS_COMPILE=armv5tel-softfloat-linux-gnueabi- ARCH=arm modules_install INSTALL_MOD_PATH=/usr/armv5tel-softfloat-linux-gnueabi
 #+end_src
 
-**** mtd-toolsのセットアップ
+注: 上のコマンドのうち、Guruplug-patchset.tar.bz2 と linux-2.6.33.y.git の取得先はリンク切れ。
+
+**** mtd-utilsのセットアップ
 :PROPERTIES:
 :CUSTOM_ID: mtd-toolsのセットアップ
 :END:
@@ -563,7 +574,7 @@ git リポジトリ（git://git.infradead.org/mtd-utils.git）を使ってみる
 :CUSTOM_ID: ルートファイルシステムのセットアップ
 :END:
 
-crossdev で作ったクロスコンパイラで基本システム（stage1）を構築しようとしたところ、`cpio' のコンパイルで失敗してしまった。
+crossdev で作ったクロスコンパイラで基本システム（stage1）を構築しようとしたところ、 =cpio= のコンパイルで失敗してしまった。
 
 今日は眠いのでここまでにしておく。
 
@@ -586,7 +597,6 @@ crossdev で作ったクロスコンパイラで基本システム（stage1）�
   # NEVER change this
   CHOST="armv5tel-softfloat-linux-gnueabi"
   CBUILD=i686-pc-linux-gnu
-  CHOST=${CAHOST}
   ARCH="arm"
   ROOT=/usr/${CHOST}/
   ACCEPT_KEYWORDS="arm ~arm"
@@ -600,7 +610,7 @@ crossdev で作ったクロスコンパイラで基本システム（stage1）�
           idn glibc-omitfp \
           dvd dvdr cdda cddb \
 
-          mp3 vorbis wavepack wma mpeg ogg rtsp x264 win32codecs libv412 v4l2 v4l \
+          mp3 vorbis wavepack wma mpeg ogg rtsp x264 win32codecs libv4l2 v4l2 v4l \
           wifi bluetooth curl git -dso subversion lzma"
 
   APACHE2_MODULES=" \
@@ -629,6 +639,8 @@ crossdev で作ったクロスコンパイラで基本システム（stage1）�
 {{</details >}}
 #+end_export
 
+注: make.conf の GENTOO_MIRRORS に指定している gentoo.gg3.net はリンク切れ。
+
 *** 2日目
 :PROPERTIES:
 :CUSTOM_ID: 日目-1
@@ -641,7 +653,7 @@ crossdev で作ったクロスコンパイラで基本システム（stage1）�
 
 野良ebuildを挟んで解決。
 
-- src/filtypes.h の patch
+- src/filetypes.h の patch
 
 #+begin_example
   diff -urN cpio-2.11-/src/filetypes.h cpio-2.11/src/filetypes.h
@@ -714,7 +726,7 @@ crossdev で作ったクロスコンパイラで基本システム（stage1）�
 :CUSTOM_ID: クロス環境での-stage1-がエラーで出来ていない状態
 :END:
 
-肝心のguruplug本体がまだ届いていないので、焦らずゆっくり進めることにする。あとで distcc を使ってホストマシン側でコンパイルできるように、クロスコンパイル環境を作り直しておこう。
+肝心の GuruPlug 本体がまだ届いていないので、焦らずゆっくり進めることにする。あとで distcc を使ってホストマシン側でコンパイルできるように、クロスコンパイル環境を作り直しておこう。
 
 一度クロス環境を消して、ホスト環境とバージョンを合わせておくことにする。
 
@@ -742,15 +754,14 @@ SYSROOT を検索する必要があるため、binutils は 2.19.51.0.12 より�
 :CUSTOM_ID: 日目-3
 :END:
 
-**** クロスコンパイル環境で ARM(armv5tel)用の gentoo stage1
-ができたので動作確認をした
+**** クロスコンパイル環境で ARM(armv5tel)用の gentoo stage1 ができたので動作確認をした
 :PROPERTIES:
 :CUSTOM_ID: クロスコンパイル環境で-armarmv5tel用の-gentoo-stage1-ができたので動作確認をした
 :END:
 
 perl と Linux-PAM についてはクロスコンパイルがうまくいかなかったので、こちらは別途自分で用意することにする。
 
-**** [[http://www.gentoo.org/proj/en/base/embedded/handbook/?part=1&chap=5]]
+**** [[https://wiki.gentoo.org/wiki/Embedded_Handbook][Embedded Handbook]] (当時のURLはリンク切れ)
 :PROPERTIES:
 :CUSTOM_ID: httpwww.gentoo.orgprojenbaseembeddedhandbookpart1chap5
 :END:
@@ -798,8 +809,8 @@ perl と Linux-PAM についてはクロスコンパイルがうまくいかな�
    (i684:/ ) mount --bind /usr/portage /usr/armv5tel-softfloat-linux-gnueabi/usr/portage
    (i684:/ ) mount --bind /proc /usr/armv5tel-softfloat-linux-gnueabi/proc
    (i684:/ ) mount --bind /sys /usr/armv5tel-softfloat-linux-gnueabi/sys
-   (i684:/ ) chroot /usr/armv5tel-softfloat-linux-gnueab /bin/busybox mdev -s
-   (i684:/ ) chroot /usr/armv5tel-softfloat-linux-gnueab /bin/bash --login
+   (i684:/ ) chroot /usr/armv5tel-softfloat-linux-gnueabi /bin/busybox mdev -s
+   (i684:/ ) chroot /usr/armv5tel-softfloat-linux-gnueabi /bin/bash --login
    # export PS1="(`uname -m`:chroot:\W) "
    (arm:chroot: /) env-update
    (arm:chroot: /) exit
@@ -820,12 +831,14 @@ perl と Linux-PAM についてはクロスコンパイルがうまくいかな�
 :END:
 GuruPlug がなかなか届かないので、待っている間に Funtoo と xorg-1.8 まわりを整理してみた。
 
+（追記 2026-12-29）Funtoo Linux プロジェクトはその後終了し、コミュニティも解散した（[[https://funtoo.org/][公式の告知]]）。
+
 *** boot-update
 :PROPERTIES:
 :CUSTOM_ID: boot-update
 :END:
 
-grubの設定を助けてくれるツールのようだ。[[http://www.funtoo.org/en/funtoo/core/boot/][boot-update]] というもので、grub-1.97+を試してみたけれど、multiboot にはまだきちんと対応していないみたい。/etc/boot.conf に次のように書いておいて `boot-update` と打つだけで済むので楽ではあるものの、"Backtrack 4" のほうは利用側の root-fs が無理やり埋め込まれてしまっているので、少し手直しが必要になる。/boot/grub/grub.cfg を手で修正すれば大丈夫。
+grubの設定を助けてくれるツールのようだ。boot-update (リンク切れ: =http://www.funtoo.org/en/funtoo/core/boot/=) というもので、grub-1.97+を試してみたけれど、multiboot にはまだきちんと対応していないみたい。/etc/boot.conf に次のように書いておいて `boot-update` と打つだけで済むので楽ではあるものの、"Backtrack 4" のほうは利用側の root-fs が無理やり埋め込まれてしまっているので、少し手直しが必要になる。/boot/grub/grub.cfg を手で修正すれば大丈夫。
 
 #+begin_src sh
   boot {
@@ -869,7 +882,7 @@ grubの設定を助けてくれるツールのようだ。[[http://www.funtoo.or
   echo 'x11-base/xorg-server * ~* **' >> /etc/portage/package.keywords/x11-base
 #+end_src
 
-*** emege xorg-server
+*** emerge xorg-server
 :PROPERTIES:
 :CUSTOM_ID: emege-xorg-server
 :END:
@@ -938,7 +951,7 @@ MASKを外して、udev をアップデートする。
 
 もしかすると Plus の注文と間違われていたのかもしれない。一昨日 GlobalScale 社に「まだ発送されないんですか？」というメールを送った際、「自分が頼んだのは Plus じゃないですよ」と付け加えたところ、翌日には「明日発送します」という返信が届いた。
 
-熱くなりやすいのは Plus と同じかもしれない。どこまで熱くなるかはまた次回試してみようと思う（週末にでも。でも、何かイベントがあったような気もするけど……）。
+本体が熱くなりやすいのは Plus と同じかもしれない。どこまで熱くなるかはまた次回試してみようと思う（週末にでも。でも、何かイベントがあったような気もするけど……）。
 
 *** おきまりの first impression ということで、お写真を
 :PROPERTIES:
@@ -956,7 +969,7 @@ MASKを外して、udev をアップデートする。
   usb 2-2: FTDI USB Serial Device converter now attached to ttyUSB0
 #+end_src
 
-=screen /dev/ttyUSB0 115200= として `screen` コマンドでターミナルを立ち上げておく。
+=screen /dev/ttyUSB0 115200= を実行して、ターミナルを立ち上げておく。
 
 #+begin_export HUGO
 {{< details "U-Bootの確認">}}
@@ -1342,8 +1355,8 @@ MASKを外して、udev をアップデートする。
 {{</details>}}
 #+end_export
 
-[fn:1] 先行予約だと JTAG ボードが無料でついてくるのだけど、PC-BOX に JTAG ボードが必需品になっている。後発で買った人は自分で工作するか、諦めるかのどちらか。とはいえ必要ない人だっているので、一概にどちらがいいとは言えない。
-** DONE Guruplug Subquent :Guruplug:
+[fn:1] 先行予約だと JTAG ボードが無料でついてくるのだけど、PC に JTAG ボードが必需品になっている。後発で買った人は自分で工作するか、諦めるかのどちらか。とはいえ必要ない人だっているので、一概にどちらがいいとは言えない。
+** DONE Guruplug Subsequent :Guruplug:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2010-4ca5-ca76
 :EXPORT_FILE_NAME: index
@@ -1367,7 +1380,7 @@ wiki に書いてあることで十分だった。Gentoo RFS については、s
 
 参考にしたポイント
 
-- [[http://mark.ossdl.de/2009/09/gentoo-on-the-sheevaplug/]]
+- =http://mark.ossdl.de/2009/09/gentoo-on-the-sheevaplug/= (リンク切れ)
 
 *** 進行形
 :PROPERTIES:
@@ -1376,7 +1389,7 @@ wiki に書いてあることで十分だった。Gentoo RFS については、s
 
 - Pyblosxom + Paste + Nginx
 
-python アプリ関係のソフトに "arm" や "~arm" の KEYWORD がついていなくて、ちょっと困ってしまった。
+Python アプリ関係のソフトに "arm" や "~arm" の KEYWORD がついていなくて、ちょっと困ってしまった。
 
 KEYWORD のチェックを無効にしてから Nginx をインストールし、動作するところまでは確認できた。ただ、評判どおりの（軽い/速い）動作にはなっていないので、いまも調整中。
 
@@ -1389,9 +1402,9 @@ Nginx + paster + Pyblosxom の組み合わせでは動作を確認できたの�
 :CUSTOM_ID: 将来
 :END:
 
-- HoneyPod の実装
+- honeypot の実装
 
-GuruPlug を使ったアイデアとして、やりたいのは HoneyPod の実装だ。体感的にはそんなに遅いマシンでもないので期待しているのだけど、Nginx がうまく動作していない分、まだ実現には遠い。
+GuruPlug を使ったアイデアとして、やりたいのは honeypot の実装だ。体感的にはそんなに遅いマシンでもないので期待しているのだけど、Nginx がうまく動作していない分、まだ実現には遠い。
 
 あとは、カーネルが変わっても iptables がきちんと動作してくれるかどうか。
 
@@ -1406,14 +1419,14 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
 
 耐久テストとしては、届いてから（今週月曜日）カーネルを変更したりしていたので実質4日間くらいの稼働になるけれど、いまのところ全く問題ない。熱暴走はまだ起きていないものの、USBスティックのほうが熱くなっている感じがする。
 
-本体の発熱については、某掲示板で騒がれているほどひどくはない。話題になっているのは GuruPlug PLUS（ethx2 + eSTA のほう）だけのようだ。
+本体の発熱については、某掲示板で騒がれているほどひどくはない。話題になっているのは GuruPlug PLUS（ethx2 + eSATA のほう）だけのようだ。
 
 
 #+begin_export HUGO
 {{< details "[現在の GuruPlug Std.]">}}
 - U-Boot
 
-#+BEGIN_SRC sh
+```sh
   U-Boot 2010.03-01266-g42f7128 (Jul 14 2010 - 10:09:06)
   Marvell-GuruPlug
 
@@ -1544,11 +1557,11 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
       |
       |+-3  Mass Storage (480 Mb/s, 200mA)
            TDKMedia Transit 079C0903D5C8B88A
-#+END_SRC
+```
 
 - Kernel Boot
 
-#+BEGIN_SRC sh
+```sh
   U-Boot 2010.03-01266-g42f7128 (Jul 14 2010 - 10:09:06)
   Marvell-GuruPlug
 
@@ -1723,11 +1736,11 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
 
   INIT: version 2.87 booting
   .... (SNIP) ...
-#+END_SRC
+```
 
 - Running System
 
-#+BEGIN_EXAMPLE
+```text
   HumptyDumpty ~ # uname -a
   Linux HumptyDumpty 2.6.33.2-dirty #1 PREEMPT Wed Jul 14 10:28:55 JST 2010 armv5tel Feroceon 88FR131 rev 1 (v5l) Marvell GuruPlug Reference Board GNU/Linux
 
@@ -1863,11 +1876,11 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
   root      1464     1  0 08:51 ttyS0    00:00:00 /bin/login --
   root      1470  1464  0 08:52 ttyS0    00:00:00 -bash
   root      1483  1470  0 08:53 ttyS0    00:00:00 ps -ef
-#+END_EXAMPLE
+```
 
 - Installed Packages
 
-#+BEGIN_EXAMPLE
+```text
   app-admin/eselect-1.2.10
   app-admin/eselect-ctags-1.13
   app-admin/eselect-emacs-1.13
@@ -2084,7 +2097,7 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
   x11-proto/xextproto-7.1.1
   x11-proto/xf86bigfontproto-1.2.0
   x11-proto/xproto-7.0.16
-#+END_EXAMPLE
+```
 {{</details>}}
 #+end_export
 # NOTE: このタグ("四季・ユートピアノ")には Org のインラインタグで許容されない文字(・)が含まれるため、他記事と異なりインライン化せず :EXPORT_HUGO_TAGS: プロパティのまま残している。
@@ -2102,7 +2115,7 @@ iptables は問題なく動作した。honeyd も動いている。あとはル�
 
 #+begin_export HUGO
 {{<details "「四季・ユートピアノ」とは">}}
-NHKで20年ほど前に放映された作品。演出は世界的に知られる[佐々木昭一郎](http://ja.wikipedia.org/wiki/%E4%BD%90%E3%80%85%E6%9C%A8%E6%98%AD%E4%B8%80%E9%83%8E)氏で、中尾さんにとっては2作目にあたる。中尾さんについては[微音空間 中尾幸世](http://www.utopiano.com/)に詳しいので、気になったら覗いてみてほしい。
+NHKで30年ほど前（1980年）に放映された作品。演出は世界的に知られる[佐々木昭一郎](http://ja.wikipedia.org/wiki/%E4%BD%90%E3%80%85%E6%9C%A8%E6%98%AD%E4%B8%80%E9%83%8E)氏で、中尾さんにとっては2作目にあたる。中尾さんについては[微音空間 中尾幸世](http://www.utopiano.com/)に詳しいので、気になったら覗いてみてほしい。
 {{</details>}}
 #+end_export
 
@@ -2118,6 +2131,8 @@ YouTubeでしか再生できないので、「YouTubeで見る」をクリック
 #+end_export
 
 [[https://github.com/yt-dlp/yt-dlp][yt-dlp]] みたいなダウンローダーで映像を落とすのは、たしか違法だったはず🤔　アップロードしたり売ったりするのが違法だというのは覚えているんだけど、細かいところはあやふやになってしまった。
+
+（追記 2026-12-29）[[https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/online.html][文化庁の案内]]では、2012年10月から刑罰の対象になったのは、販売や有料配信されている音楽・映像が違法に配信されているものを、そうと知りながら録音・録画する行為とされている。
 
 ** DONE Hexo でハロー :Hexo:
 :PROPERTIES:
@@ -2146,12 +2161,14 @@ Welcome to [[http://hexo.io][Hexo]]!
   v0.12.2
 #+end_src
 
+（追記 2026-12-29）GitHub は [[https://github.blog/security/application-security/improving-git-protocol-security-github/][=git://= での接続を廃止]]したので、1行目のコマンドは今は使えない。nvm のリポジトリは [[https://github.com/nvm-sh/nvm][nvm-sh/nvm]] にある。
+
 *** 前準備
 :PROPERTIES:
 :CUSTOM_ID: 前準備
 :END:
 
-github にリポジトリを作っておく。中身は空っぽで構わない。
+GitHub にリポジトリを作っておく。中身は空っぽで構わない。
 
 例：Mac の brew で hub をインストールしている場合
 
@@ -2199,7 +2216,7 @@ hexo init フォルダ名、という形で使う。
 
 この状態でウェブブラウザから[[http://localhost:4000/][http://localhost:4000]]にアクセスして確認してみる。
 
-**** Github にデプロイしてみる
+**** GitHub にデプロイしてみる
 :PROPERTIES:
 :CUSTOM_ID: github-にデプロイしてみる
 :END:
@@ -2239,10 +2256,12 @@ Hexo の 3.0 以降は、ぐぐって出てきた情報とはデプロイの仕�
   $ git clone https://github.com/joyceim/hexo-theme-apollo.git themes/apollo
 #+end_src
 
-参考：_config.ymlの languageとthemes 部分
+注: 上のコマンドの取得先はリンク切れ。
+
+参考：_config.ymlの languageとtheme 部分
 
 #+begin_example
-  language: defualt
+  language: default
   ...
   theme: apollo
 #+end_example
@@ -2257,7 +2276,7 @@ Hexo の 3.0 以降は、ぐぐって出てきた情報とはデプロイの仕�
   INFO  Created: ~/Documents/site/source/_posts/My-New-Post.md
 #+end_src
 
-source/_posts/My-New-Post.md をエディタで編集する（[[https://help.github.com/articles/github-flavored-markdown/][GFM]]：Github Flavored Markdown 形式）。
+source/_posts/My-New-Post.md をエディタで編集する（[[https://help.github.com/articles/github-flavored-markdown/][GFM]]：GitHub Flavored Markdown 形式）。
 
 詳しくは： [[http://hexo.io/docs/writing.html][Writing]]
 
@@ -2273,7 +2292,7 @@ source/_posts/My-New-Post.md をエディタで編集する（[[https://help.git
 #+end_src
 
 詳しくは： [[http://hexo.io/docs/generating.html][Generating]]
-** DONE Using Packer for Archassult :ArchAssault:Packer:
+** DONE Using Packer for ArchAssault :ArchAssault:Packer:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2015-92a5-278e
 :EXPORT_FILE_NAME: index
@@ -2291,11 +2310,13 @@ source/_posts/My-New-Post.md をエディタで編集する（[[https://help.git
 :CUSTOM_ID: 前提
 :END:
 
-- base は ArchLinux ISO からつくる
+- base は Arch Linux ISO からつくる
 - ArchAssault の環境は repository 掘るところ位まで
 - もちろん
-  [[https://www.virtualbox.org][virtualbox]]、[[https://www.vagrantup.com][vagrant]]、[[https://www.vagrantup.com][packer]]
+  [[https://www.virtualbox.org][VirtualBox]]、[[https://www.vagrantup.com][Vagrant]]、[[https://developer.hashicorp.com/packer][Packer]]
   の環境は作成済み
+
+（追記 2026-12-29）ArchAssault は2016年に [[https://archstrike.org/][ArchStrike]] へ[[https://linux.softpedia.com/blog/arch-linux-based-archassault-ethical-hacking-distro-changes-name-to-archstrike-504673.shtml][改称した]]。
 
 *** じつのところ
 :PROPERTIES:
@@ -2304,6 +2325,8 @@ source/_posts/My-New-Post.md をエディタで編集する（[[https://help.git
 
 Packer の細かい設定はまだよくわかっていない。Vagrant の box を作るためのパッケージだということは知っているけれど。というわけで、ベースの box さえ作ってしまえば、あとは =vagrant up= でどんどん環境をデプロイしていくほうが良さそうだと思い始めている。
 
+（追記 2026-12-29）[[https://developer.hashicorp.com/packer/docs/intro][公式の説明]]では、Packer は1つの設定から複数のプラットフォーム向けに同じ内容のマシンイメージを作るツールで、用途は Vagrant の box に限らない。
+
 *** 作成
 :PROPERTIES:
 :CUSTOM_ID: 作成
@@ -2311,12 +2334,14 @@ Packer の細かい設定はまだよくわかっていない。Vagrant の box 
 
 #+begin_src sh
   $ git clone https://github.com/ac1965/archassault-packer.git
-  $ cd archassult-packer
+  $ cd archassault-packer
   $ packer build -only=virtualbox-iso template.json
   $ vagrant box add archassault packer_archassault_virtualbox.box
-  $ vagrant init archassult
+  $ vagrant init archassault
   $ vagrant up
 #+end_src
+
+注: 上のコマンドの ac1965/archassault-packer はリンク切れ。
 
 **** 手をつけているところ
 :PROPERTIES:
@@ -2325,7 +2350,7 @@ Packer の細かい設定はまだよくわかっていない。Vagrant の box 
 
 Cuckoo環境の半自動生成
 - [[http://www.cuckoosandbox.org][Cuckoo]]で簡易マルウェア自動解析をしてみたい
-- [[http://cuckoo.readthedocs.org/en/latest/installation/guest/][ゲストOSの準備]]としては、あらかじめ [[https://www.modern.ie/ja-jp][ModernIE]] から Linux 版の Virtualbox イメージをダウンロードしておき、[[https://www.python.org/getit/][Python]] と [[http://www.pythonware.com/products/pil/][PIL(Python Image Library)]] をインストールしておく。cuckoo の agent.py は起動時に自動実行できるよう agent.pyw にリネームしておく。
+- [[http://cuckoo.readthedocs.org/en/latest/installation/guest/][ゲストOSの準備]]としては、あらかじめ ModernIE (リンク切れ: =https://www.modern.ie/ja-jp=) から Linux 版の VirtualBox イメージをダウンロードしておき、[[https://www.python.org/getit/][Python]] と [[http://www.pythonware.com/products/pil/][PIL(Python Imaging Library)]] をインストールしておく。cuckoo の agent.py は起動時に自動実行できるよう agent.pyw にリネームしておく。
 
 #+begin_src sh
   reg.exe ADD "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run" -v "Agent" -t REG_SZ -d "C:\Python27\agent.pyw"
@@ -2336,10 +2361,10 @@ Cuckoo環境の半自動生成
 :CUSTOM_ID: 参考
 :END:
 
-- [[https://www.archlinux.org][Archlinux]]
-- [[https://www.archassault.org][ArchAssault]]
-- [[https://github.com/elasticdog/packer-arch][Archlinux用のPackerテンプレ]]
-- [[https://github.com/ac1965/archassault-packer][オレオレ Packer]]
+- [[https://www.archlinux.org][Arch Linux]]
+- ArchAssault (リンク切れ: =https://www.archassault.org=)
+- [[https://github.com/elasticdog/packer-arch][Arch Linux用のPackerテンプレ]]
+- オレオレ Packer (リンク切れ: =https://github.com/ac1965/archassault-packer=)
 ** DONE 健康診断 :健康診断:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2016-fbf9-cc8d
@@ -2394,14 +2419,14 @@ Cuckoo環境の半自動生成
 :PROPERTIES:
 :CUSTOM_ID: hexo-から-hugo
 :END:
-サイトジェネレータを [[https://gohugo.io][Hugo]] に変えてみた。インストールといっても homebrew を使うので簡単 :grin:
+サイトジェネレータを [[https://gohugo.io][Hugo]] に変えてみた。インストールといっても Homebrew を使うので簡単 :grin:
 
 [[https://www.webfx.com/tools/emoji-cheat-sheet/][EMOJI-CHEAT-SHEET]]
 *** インストール
 :PROPERTIES:
 :CUSTOM_ID: インストール
 :END:
-[[https://brew.sh/index_ja][Homebrew]] はインストール済みという前提で進める。
+[[https://brew.sh/ja/][Homebrew]] (当時のURLはリンク切れ) はインストール済みという前提で進める。
 #+begin_src sh
   $ brew update
   $ brew install hugo
@@ -2413,7 +2438,7 @@ Cuckoo環境の半自動生成
   $ git clone https://github.com/conao3/anatole-ext themes/anatole-ext
   $ hugo new posts/first-article.md
 #+end_src
-これで hoge ディレクトリーが作成され、その配下に雛形が作成される。
+これで hoge ディレクトリが作成され、その配下に雛形が作成される。
 *** 自分用のメモ
 **** 展開
 #+begin_src sh
@@ -2422,11 +2447,14 @@ Cuckoo環境の半自動生成
   $ git clone git@github.com:ac1965/anatole-ext themes/anatole-ext
   $ hugo
 #+end_src
-hugo コマンドを実行すると、public ディレクトリの下にコンテンツが生成される。
-**** `deploy.sh'
-hexo と大きく違うのは、デプロイの仕組みが利用者まかせになっているところ。
 
-私の環境では本体用と公開用でリポジトリを分けていて、本体は hugo-blog、公開用は ac1965.github.com として管理している。
+注: 上のコマンドの ac1965/hugo と ac1965/anatole-ext は、公開ページがない（リンク切れ）。
+
+hugo コマンドを実行すると、public ディレクトリの下にコンテンツが生成される。
+**** =deploy.sh=
+Hexo と大きく違うのは、デプロイの仕組みが利用者まかせになっているところ。
+
+私の環境では本体用と公開用でリポジトリを分けていて、本体は hugo-blog、公開用は ac1965.github.io として管理している。
 #+begin_export HUGO
 {{<details "deploy.sh">}}
 ```sh
@@ -2450,7 +2478,7 @@ hexo と大きく違うのは、デプロイの仕組みが利用者まかせに
       echo -e "\033[1;30m>\033[0;33m>\033[1;33m> \033[0m${@}\n"
   }
 
-  test -d ${hugo} && cd ${hugo} || abort "${hogo} directory not found."
+  test -d ${hugo} && cd ${hugo} || abort "${hugo} directory not found."
   # clean public
   rm -fr public
 
@@ -2479,13 +2507,13 @@ hexo と大きく違うのは、デプロイの仕組みが利用者まかせに
 :EXPORT_HUGO_CATEGORIES: Life
 :EXPORT_HUGO_LASTMOD:
 :END:
-機種変更のタイミングということで、iPhone を 8plus から 12pro に変えた。長らく8plusを使い倒してきたので、正直このタイミングを逃したらズルズル使い続けていた気がする。
+機種変更のタイミングで、iPhone を 8 Plus から 12 Pro に変えた。8 Plus を長らく使い倒してきたので、このタイミングを逃したらズルズル使い続けていた気がする。
 
-8plus からの変化で大きいのは、なんといっても顔認証になったことだ。Touch ID に体が慣れきっていたせいで、最初の数日はついホームボタンを探して指を当てようとしてしまい、そのたびに「あ、もう無いんだった」と思い出す羽目になった。それでも数日も使えばすっかり慣れて、今ではロック解除のたびに画面を見るだけで済むのがむしろ自然になっている。
+8 Plus からの変化で大きいのは、なんといっても顔認証になったことだ。Touch ID に体が慣れきっていて、最初の数日はついホームボタンを探してしまい、そのたびに「あ、もう無いんだった」と思い出す羽目になった。それでも数日ですっかり慣れて、今では画面を見るだけでロックが解除できるのがむしろ自然になっている。
 
-それより地味に嬉しいのは、ひとまわり小さくなって持ちやすくなった点で、これがなかなかいい感じだ。8plus はどうしても片手操作がしんどい場面が多かったんだけど、12pro はポケットへの収まりも手のひらへのフィット感も良くなって、日常のちょっとした場面でのストレスが減った気がする。
+地味に嬉しいのは、ひとまわり小さくなって持ちやすくなった点で、これがなかなかいい感じだ。8 Plus は片手操作がしんどい場面が多かったんだけど、12 Pro はポケットにも手のひらにも収まりが良くて、日常のストレスが減った気がする。
 
-アプリと Wallet はひととおり復元できたけど、一番面倒だったのは ○○Pay 系のアプリで、これは再認証が必要なものがいくつかあった。バックアップから機種変更すればそのまま使えるだろうと高を括っていたら、決済系だけは律儀に本人確認を求めてくるあたり、セキュリティ的には妥当なんだろうけど地味に手間だった。
+アプリと Wallet はひととおり復元できたけど、一番面倒だったのは ○○Pay 系のアプリで、再認証が必要なものがいくつかあった。バックアップから移せばそのまま使えるだろうと高を括っていたら、決済系だけは律儀に本人確認を求めてくる。セキュリティ的には妥当なんだろうけど、地味に手間だった。
 
 *** 箱から開けた
 
@@ -2552,6 +2580,8 @@ hexo と大きく違うのは、デプロイの仕組みが利用者まかせに
 
 元ネタというか、もう体に染みついているんだろうな。ここは「パクリ」なんて言ってはいけない（笑）
 
+以下、見出しごとに大瀧さんの曲と、元ネタの洋楽を並べる。
+
 *** 君は天然色
 
 #+begin_export HUGO
@@ -2596,9 +2626,7 @@ The Shirelles - Foolish Little Girl
 
 
 The Rivingtons - Papa Oom Mow Mow
-#+begin_export HUGO
-{{< youtube EQrQjNNZCAo >}}
-#+end_export
+=https://www.youtube.com/watch?v=EQrQjNNZCAo= (リンク切れ)
 ** DONE 2021 GW なろう系小説 :なろう系小説:GW:
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2021-4317-c611
@@ -2642,7 +2670,7 @@ The Rivingtons - Papa Oom Mow Mow
 *** これから
 GW はこれからが本番 :laughing:
 
-何を次に読もうかはまだ決めていない。この前届いた「[ダンジョンに出会いを求めるのは間違っているだろうか](https://www.amazon.co.jp/gp/product/B08XM5PBMJ/1)」でも読もうかな。Kindle本はまだ読んでいないものも積み上がっているし :laughing:
+何を次に読もうかはまだ決めていない。この前届いた「[[https://www.amazon.co.jp/gp/product/B08XM5PBMJ/1][ダンジョンに出会いを求めるのは間違っているだろうか]]」でも読もうかな。Kindle本はまだ読んでいないものも積み上がっているし :laughing:
 #+begin_export HUGO
 {{< amazon asin="B08XM5PBMJ" title="ダンジョンに出会いを求めるのは間違っているだろうか 17" >}}
 #+end_export
@@ -2651,10 +2679,10 @@ GW はこれからが本番 :laughing:
 ここから下は本文と関係なし。備忘録。
 
 :scream: :boom: :musical_note: :musical_note: :hankey:
-[絵文字チート](https://www.webfx.com/tools/emoji-cheat-sheet/)
+[[https://www.webfx.com/tools/emoji-cheat-sheet/][絵文字チート]]
 
 TODO<->DONE (C-c C-t / s-<- ->)
-[Orgチート](https://emacsclub.github.io/html/org_tutorial.html)
+[[https://emacsclub.github.io/html/org_tutorial.html][Orgチート]]
 ** DONE ひさしぶりに :Things:
 CLOSED: [2023-12-03 Sun 09:31]
 :PROPERTIES:
@@ -2679,13 +2707,13 @@ CLOSED: [2024-03-16 Sat 13:14]
 :EXPORT_HUGO_CATEGORIES: Life
 :EXPORT_HUGO_LASTMOD:
 :END:
-イヤフォンは、それまで常用していた SHURE SE215（無印）のコネクター部分が壊れてしまったうえに、落として音がシャリシャリになった Apple AirPods Pro もあり、[[https://www.amazon.co.jp/dp/B09CZHN9VF/ref=sspa_dk_detail_0?pd_rd_i=B09CZHN9VF&pd_rd_w=rUZbI&content-id=amzn1.sym.f293be60-50b7-49bc-95e8-931faf86ed1e&pf_rd_p=f293be60-50b7-49bc-95e8-931faf86ed1e&pf_rd_r=J7R8B10MRFQNY5X13CEZ&pd_rd_wg=mIVsH&pd_rd_r=89b7d26a-db8f-4b66-9e1d-d0d1e9643baf&s=musical-instruments&sp_csd=d2lkZ2V0TmFtZT1zcF9kZXRhaWw&th=1][SHURE AONIC 215]] もMMXコネクタの接点不良で片耳が聴こえなくなってしまった。
+イヤフォンは、それまで常用していた SHURE SE215（無印）のコネクター部分が壊れてしまったうえに、落として音がシャリシャリになった Apple AirPods Pro もあり、[[https://www.amazon.co.jp/dp/B09CZHN9VF/ref=sspa_dk_detail_0?pd_rd_i=B09CZHN9VF&pd_rd_w=rUZbI&content-id=amzn1.sym.f293be60-50b7-49bc-95e8-931faf86ed1e&pf_rd_p=f293be60-50b7-49bc-95e8-931faf86ed1e&pf_rd_r=J7R8B10MRFQNY5X13CEZ&pd_rd_wg=mIVsH&pd_rd_r=89b7d26a-db8f-4b66-9e1d-d0d1e9643baf&s=musical-instruments&sp_csd=d2lkZ2V0TmFtZT1zcF9kZXRhaWw&th=1][SHURE AONIC 215]] もMMCXコネクタの接点不良で片耳が聴こえなくなってしまった。
 
-そんな状況の中、中華イヤフォンとしては初めて、昨年（2023年10月）に[[https://www.amazon.co.jp/1DDダイナミック型HiFiイヤホン-リケーブル可能のデザイン-0-78mm2pinコネクタの採用-バランスな音質表現を持ちハイエンドイヤホン-ミキシング用の中華製イヤホン/dp/B0C39PK494?pd_rd_w=BuYlF&content-id=amzn1.sym.a8cbdd54-57d2-48f2-94b3-7515d6146573&pf_rd_p=a8cbdd54-57d2-48f2-94b3-7515d6146573&pf_rd_r=GH16TVWVRCJ4GN9KA0JJ&pd_rd_wg=rGYXP&pd_rd_r=38b3f7a9-4f01-4a75-86d8-395986f247d3&pd_rd_i=B0C39PK494&psc=1&ref_=pd_bap_d_grid_rp_0_16_i][LINKSOULのKiwi Ears Dolce]] を購入したところ、有線イヤフォンの奥深い世界にすっかりはまってしまった。
+そんな状況の中、中華イヤフォンとしては初めて、昨年（2023年10月）に[[https://www.amazon.co.jp/1DDダイナミック型HiFiイヤホン-リケーブル可能のデザイン-0-78mm2pinコネクタの採用-バランスな音質表現を持ちハイエンドイヤホン-ミキシング用の中華製イヤホン/dp/B0C39PK494?pd_rd_w=BuYlF&content-id=amzn1.sym.a8cbdd54-57d2-48f2-94b3-7515d6146573&pf_rd_p=a8cbdd54-57d2-48f2-94b3-7515d6146573&pf_rd_r=GH16TVWVRCJ4GN9KA0JJ&pd_rd_wg=rGYXP&pd_rd_r=38b3f7a9-4f01-4a75-86d8-395986f247d3&pd_rd_i=B0C39PK494&psc=1&ref_=pd_bap_d_grid_rp_0_16_i][LINSOULのKiwi Ears Dolce]] を購入したところ、有線イヤフォンの奥深い世界にすっかりはまってしまった。
 
 ただ、リケーブルして Dolce を使っていたのだけど、左耳がコネクタから外れて紛失してしまった🥲
 
-その次に買ったのは、同じ KiwiEars の [[https://www.amazon.co.jp/Linsoul-リケーブル可能のデザイン-0-78mm2pinコネクタの採用-バランスな音質表現を持ちハイエンドイヤホン-ミキシング用の中華製イヤホン/dp/B0C48QLNSQ?pd_rd_w=BuYlF&content-id=amzn1.sym.a8cbdd54-57d2-48f2-94b3-7515d6146573&pf_rd_p=a8cbdd54-57d2-48f2-94b3-7515d6146573&pf_rd_r=GH16TVWVRCJ4GN9KA0JJ&pd_rd_wg=rGYXP&pd_rd_r=38b3f7a9-4f01-4a75-86d8-395986f247d3&pd_rd_i=B0C48QLNSQ&psc=1&ref_=pd_bap_d_grid_rp_0_17_i][Linsoul Kiwi Ears Quartet]] だったのだけど、サイズが大きくステムも太めで、常用するには向いていなかった。
+その次に買ったのは、同じ Kiwi Ears の [[https://www.amazon.co.jp/Linsoul-リケーブル可能のデザイン-0-78mm2pinコネクタの採用-バランスな音質表現を持ちハイエンドイヤホン-ミキシング用の中華製イヤホン/dp/B0C48QLNSQ?pd_rd_w=BuYlF&content-id=amzn1.sym.a8cbdd54-57d2-48f2-94b3-7515d6146573&pf_rd_p=a8cbdd54-57d2-48f2-94b3-7515d6146573&pf_rd_r=GH16TVWVRCJ4GN9KA0JJ&pd_rd_wg=rGYXP&pd_rd_r=38b3f7a9-4f01-4a75-86d8-395986f247d3&pd_rd_i=B0C48QLNSQ&psc=1&ref_=pd_bap_d_grid_rp_0_17_i][Linsoul Kiwi Ears Quartet]] だったのだけど、サイズが大きくステムも太めで、常用するには向いていなかった。
 
 そこで、ネーミングとコストの両方に惹かれて Amazon でポチったのが [[https://www.amazon.co.jp/dp/B097XTBYV8?linkCode=sl1&tag=ymr1107-22&linkId=01d6a9862f87a25980ed8c8ccafc40b0&language=ja_JP&ref_=as_li_ss_tl&th=1][Yinyoo CCZ Coffee Bean]] 👇
 
@@ -2702,7 +2730,7 @@ CLOSED: [2024-03-23 Sat 10:27]
 :EXPORT_HUGO_LASTMOD:
 :EXPORT_HUGO_CUSTOM_FRONT_MATTER: :pin false :cover "custom/2024-3ec3-22af.jpg"
 :END:
-「葬送のフリーレン」は日本の漫画で、テレビアニメ版が2023年11月から2024年3月にかけて放映された。漫画のほうはまだ連載中。
+「葬送のフリーレン」は日本の漫画で、テレビアニメ版が2023年9月から2024年3月にかけて放映された。漫画のほうはまだ連載中。
 
 最初は正直よくわからなかったけど、見進めるうちにどんどん引き込まれる、本当に面白い作品だった。
 
@@ -2726,6 +2754,8 @@ CLOSED: [2024-03-23 Sat 10:27]
 
 アニメのほうはこれで終わった。続きはあるのだろうか🤔
 
+（追記 2026-12-29）続きの第2期は2026年1月から3月まで放送された。第3期は2027年10月から放送予定（[[https://ja.wikipedia.org/wiki/%E8%91%AC%E9%80%81%E3%81%AE%E3%83%95%E3%83%AA%E3%83%BC%E3%83%AC%E3%83%B3_(%E3%82%A2%E3%83%8B%E3%83%A1)][Wikipedia]]）。
+
 オイサーストで開催された一級魔法使いの試験で出会った、不合格になった受験生との別れのあと、フェルンとシュタルクから「さっぱりした別れ方だね」と言われる。フリーレンが遠い目をしていたその先には、かつての勇者一行、ヒンメルの言葉が思い出されていた。このシーンにこそ、このアニメが伝えたかったことが詰まっている気がする。
 
 また会ったときに、恥ずかしい思いをしたくないからね。
@@ -2745,16 +2775,16 @@ CLOSED: [2024-03-30 Sat 14:52]
 :EXPORT_HUGO_LASTMOD:
 :EXPORT_HUGO_CUSTOM_FRONT_MATTER: :pin true
 :END:
-世の中にはたくさんのブログサービスがあって、そのお手軽さもそれはそれで魅力的だけど、静的サイトジェネレータには静的サイトジェネレータならではの良さがある。動的サイトのようにレンダリング処理が要らないぶん、表示が速いのもポイント。メモ帳程度の文章をつらつら書くだけなので、あまり凝る必要もない。そんな理由から静的サイトジェネレータを選んでいる。
+世の中にはたくさんのブログサービスがあって、お手軽さも魅力的だけど、静的サイトジェネレータには静的サイトジェネレータならではの良さがある。動的サイトのようなレンダリング処理が要らないぶん、表示が速いのもポイント。メモ帳程度の文章をつらつら書くだけなので、あまり凝る必要もない。
 
-ドメインは自分で取得したものだけど、サイト自体はあちこち渡り歩いてきた。いまは GitHub Pages を使っている。これまでは作ったコンテンツをローカルの[[https://github.com/ac1965/ac1965.github.io][GitHub Pages]]のリポジトリに =rsync= してから =git push= していたのだけど、それすら面倒に感じるくらいのオッさんになってきたので、Post を作って =git push= したら自動でデプロイされる方向に切り替えたいと思い始めた。
+ドメインは自分で取得したものだけど、サイト自体はあちこち渡り歩いて、いまは GitHub Pages を使っている。これまでは作ったコンテンツをローカルの[[https://github.com/ac1965/ac1965.github.io][GitHub Pages]]のリポジトリに =rsync= してから =git push= していたのだけど、それすら面倒に感じるくらいのオッさんになってきたので、Post を作って =git push= したら自動でデプロイされる方向に切り替えたいと思い始めた。
 
-以下、git アカウントの作成や Hugo サイトの構築、git まわりの設定はすでに済んでいる前提で進める。
+以下、GitHub アカウントの作成や Hugo サイトの構築、git まわりの設定はすでに済んでいる前提で進める。
 
 *** GitHub Pagesでデプロイ
 - [[https://docs.github.com/ja/pages/getting-started-with-github-pages/about-github-pages][GitHub Pages について]]
 - [[https://pages.github.com][GitHub Pages]]
-- [[https://github.com/actions/deploy-pages][deploy-page]]
+- [[https://github.com/actions/deploy-pages][deploy-pages]]
 
 これによると、 *GitHub Pages* には2つのタイプがあるらしい。
 
@@ -2765,7 +2795,7 @@ CLOSED: [2024-03-30 Sat 14:52]
 
 リポジトリ名が =username.github.io= 以外の場合は後者になるということがわかった。たぶん、その理解で合っていると思う。
 
-つまり [[https://gohugo.io/hosting-and-deployment/hosting-on-github/]] のやり方をそのままやると、[[https://www.ty07.net/hugo-mysite/]] のようなURLで公開されてしまう。期待どおり [[https://www.ty07.net]] のURLで公開しようとすると、結局 [[https://github.com/ac1965/ac1965.github.io][GitHub Pages]] のリポジトリに =rsync= してから =git push= する方法しかないのだろうか😓
+つまり [[https://gohugo.io/hosting-and-deployment/hosting-on-github/]] のやり方をそのままやると、 =https://www.ty07.net/hugo-mysite/= のようなURLで公開されてしまう。期待どおり [[https://www.ty07.net]] のURLで公開しようとすると、結局 [[https://github.com/ac1965/ac1965.github.io][GitHub Pages]] のリポジトリに =rsync= してから =git push= する方法しかないのだろうか😓
 
 *** すこしたった後に思ったこと。
 
@@ -2800,7 +2830,7 @@ CLOSED: [2024-03-30 Sat 14:52]
       echo -e "\033[1;30m>\033[0;33m>\033[1;33m> \033[0m${@}\n"
   }
 
-  test -d ${hugo} && cd ${hugo} || abort "${hogo} directory not found."
+  test -d ${hugo} && cd ${hugo} || abort "${hugo} directory not found."
   # clean public
   rm -fr public
 
@@ -2820,7 +2850,10 @@ CLOSED: [2024-03-30 Sat 14:52]
 ```
 {{</details>}}
 #+end_export
-** DONE ThemaをBlowfishにした :Hugo:Blowfish:
+
+（追記 2026-12-29）このサイトは、いまは GitHub Actions でビルドして GitHub Pages に公開している。
+
+** DONE ThemeをBlowfishにした :Hugo:Blowfish:
 CLOSED: [2024-04-17 Wed 22:49]
 :PROPERTIES:
 :EXPORT_HUGO_BUNDLE: 2024-abf9-45ae
@@ -2830,7 +2863,7 @@ CLOSED: [2024-04-17 Wed 22:49]
 :EXPORT_HUGO_LASTMOD:
 :EXPORT_HUGO_CUSTOM_FRONT_MATTER: :pin false
 :END:
-表現したかったことは、たぶん全部実現できた 🤫
+テーマを Blowfish に変えた。表現したかったことは、たぶん全部実現できた 🤫
 
 #+begin_export HUGO
 {{< github repo="nunocoracao/blowfish" >}}
@@ -2867,6 +2900,8 @@ CLOSED: [2024-04-21 Sun 01:12]
 
 日本のCMに出演していたのはいつ頃だったか。VANとTDKのCMがあったな。VANのCMはとにかくかっこよくて、真似したりもした🤣　TDKのほうはうろ覚えなのだけど、亡くなる少し前くらいだったと思う。
 
+（追記 2026-12-29）調べると、VAN は三楽の焼酎の CM で1985年（1987年とする資料もある）。TDK はカセットテープの CM で、亡くなる少し前の1989〜1990年ごろのようだ（[[https://ja.wikipedia.org/wiki/%E3%83%9E%E3%82%A4%E3%83%AB%E3%82%B9%E3%83%BB%E3%83%87%E3%82%A4%E3%83%B4%E3%82%A3%E3%82%B9][Wikipedia]]、[[https://www.insidehook.com/music/miles-davis-japan-shochu-commercial][InsideHook]]）。
+
 Bitches Brew のジャケットアートワークなんかも好きだった。
 
 #+begin_export HUGO
@@ -2876,7 +2911,7 @@ Bitches Brew のジャケットアートワークなんかも好きだった。
 {{< webcard "http://www.matiklarweinart.com" >}}
 #+end_export
 
-高校生になる頃からは他のジャズプレイヤーや違うジャンルの音楽を聴くようになっていて、Miles が晩年にファンクやロックを取り入れたアルバムは当時は買わなかった。その代わり、最近はYouTubeやサブスク[fn:1]で改めて聴き直している。
+高校生になる頃からは他のジャズプレイヤーや違うジャンルの音楽を聴くようになっていて、Miles が後期にファンクやロックを取り入れたアルバムは当時は買わなかった。その代わり、最近はYouTubeやサブスク[fn:1]で改めて聴き直している。
 
 #+begin_export HUGO
 {{< youtubeLite id="XIOZHH8rtZ0" label="Hannibal" >}}
@@ -2928,11 +2963,13 @@ CLOSED: [2024-04-28 Sun 13:42]
 季節は春。皇太子・若宮の后を選ぶ「登殿の儀」が始まった。南家の姫・浜木綿、西家の姫・真赭の薄、北家の姫・白珠、そして病の姉に代わり急きょ登殿した東家の姫・あせび。
 
 山内の統治者・次期“金烏”たる若宮の妻に選ばれるのは、四人のうちただ一人だけ。張り詰めた空気が漂う女の園で、あせびはまだ見ぬ若宮への想いを募らせていく。
+
+（Prime Video の第1話紹介より）
 {{</details>}}
 #+end_export
-阿部智里さんの和風ファンタジー「八咫烏シリーズ」第二弾を原作に、4月6日からNHKでアニメ化された作品。
+阿部智里さんの和風ファンタジー「八咫烏シリーズ」の第一弾『烏に単は似合わない』と第二弾『烏は主を選ばない』などを原作に、4月6日からNHKでアニメ化された作品。
 
-人間の姿に変身できる一族が、異世界・山内を舞台に繰り広げる物語。魅力的な登場人物たち、周到に張られた謎、迫力あるバトルなど、壮大な世界観が魅力的な作品だ。
+人間の姿に変身できる一族が、異世界・山内を舞台に繰り広げる物語。魅力的な登場人物たち、周到に張られた謎、迫力あるバトルなど、壮大な世界観が楽しめる作品だ。
 
 原作小説のほうは文藝春秋のウェブサイトで、㊗アニメ化を記念して第一章が全文無料公開されている。
 
@@ -2968,7 +3005,7 @@ CLOSED: [2024-05-12 Sun 16:48]
 :EXPORT_HUGO_LASTMOD:
 :EXPORT_HUGO_CUSTOM_FRONT_MATTER: :pin false
 :END:
-emacsのコンパイルでエラーが出ているのだけど、これは一体どうしたことか。
+Emacs のコンパイルでエラーが出ているのだけど、これは一体どうしたことか。
 
 native-compilation[fn:1] は libgccjit を使っているのだけど、libgcc_s.1.1.dylib は gcc の動的ライブラリのはず。
 
@@ -3383,6 +3420,8 @@ Don’t rely on it for testing whether a feature you want to use is available.
 ```
 {{</details>}}
 
+修正版では、手作業の `ln -s` はコメントアウトして、`configure` を実行するときに `LIBRARY_PATH` を指定するようにした。
+
 {{<details "[修正] build-emacs.sh">}}
 ```sh
 #! /usr/bin/env bash
@@ -3560,7 +3599,9 @@ make distclean && ./autogen.sh  && \
 {{</details>}}
 #+end_export
 
-[fn:1] Emacsのエディタ機能は大量のLispで作られているため処理速度は遅く重たい。ネイティブコードとは実行する都度読んで解釈していたLispコードをバイナリコードにバックグラウンドで自動的にコンパイルする機能で、次回から最速で動作することが期待される。
+（追記 2026-12-29） =LIBRARY_PATH= はリンク時の検索先なので、このエラーが直ったのはシンボリックリンクの効果と思われる。また、このスクリプトは =APPS= が未定義のまま =rm -fr "${APPS}"= を実行するので、そのまま使わないこと。
+
+[fn:1] Emacs のエディタ機能は大量の Lisp で作られているため処理速度は遅く重たい。ネイティブコンパイルとは Lisp の関数をネイティブコード（機械語）に変換する機能で、実行中にバックグラウンドで自動的にコンパイルすることもでき、動作が速くなることが期待される。
 ** DONE ボクが満足するような最強のエディタを作って :Emacs:ChatGPT:
 CLOSED: [2024-07-30 Tue 16:48]
 :PROPERTIES:
@@ -3702,6 +3743,8 @@ killall Dock
 #+end_export
 
 ざっと聞いた感じ、GUIでちまちま設定し直すよりは断然速そうだ。ただ =defaults export= はドメイン単位でしか吐き出せないので、乗り換えのたびに何のドメインをエクスポートすべきか調べるのが地味に面倒そうではある。とりあえずこの記事をメモ代わりに残しておいて、次に環境を作り直すタイミングで実際に試してみようと思う。
+
+（追記 2026-12-29）上の引用にある iTunes は、[[https://www.apple.com/newsroom/2019/06/apple-previews-macos-catalina/][macOS Catalina]] でミュージックなどのアプリに置き換えられている。「システム環境設定」は、いまの macOS では[[https://support.apple.com/guide/mac-help/mh15217/mac][システム設定]]という名前になっている。
 ** DONE EmacsでLLM :Emacs:Ollama:Ellama:LLM:
 CLOSED: [2024-11-10 Sun 22:33]
 :PROPERTIES:
@@ -3820,7 +3863,7 @@ GPT（特にGPT-3やGPT-4）はOpenAIが開発したLLMで、この分野を大�
 {{<details "Ollamaのインストールとellamaの設定">}}
 OllamaをmacOSに入れて、EmacsからEllamaを使えるようにするまでの手順をざっとまとめておく。
 
-#### Ollamaのインストール[fn:Ollama]
+#### Ollamaのインストール
 
 1. **Homebrewを使ってインストール**:
    ターミナルを開いて、以下を実行する。
@@ -3870,7 +3913,7 @@ OllamaをmacOSに入れて、EmacsからEllamaを使えるようにするまで�
 {{</details>}}
 #+end_export
 
-私は[[https://github.com/conao3/leaf.el][ leaf ]]を使っているので、それに合わせて書き換えたものを貼っておく。
+私は [[https://github.com/conao3/leaf.el][leaf]] を使っているので、それに合わせて書き換えたものを貼っておく。
 
 #+begin_src emacs-lisp
   (leaf ellama
@@ -4026,6 +4069,8 @@ CLOSED: [2024-11-16 Sat 02:25]
 :EXPORT_HUGO_LASTMOD:
 :EXPORT_HUGO_CUSTOM_FRONT_MATTER: :pin false
 :END:
+2024年11月時点の、自分の Emacs 設定で使っているキーバインドのメモ。
+
 *** 機能別キーバインド
 **** 基本編集操作
 | キーバインド    | 機能                         |
